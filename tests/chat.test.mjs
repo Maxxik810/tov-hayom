@@ -77,6 +77,11 @@ test('extraction: values outside the lists become null, keywords cut to 3 x 20',
   assert.equal(r.request.area, null);
   assert.deepEqual(r.request.keywords, ['א'.repeat(20), 'ב', 'ג']);
 });
+test('extraction: out_of_area only when no listed area was found', () => {
+  assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [], out_of_area: true }).request.out_of_area, true);
+  assert.equal(checkExtraction({ understood: true, category: 'none', area: 'ashdod', keywords: [], out_of_area: true }).request.out_of_area, false);
+  assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [] }).request.out_of_area, false);
+});
 test('extraction: bad output is understood = false', () => {
   for (const o of [null, 'text', {}, { understood: 'yes' }]) {
     const r = checkExtraction(o);
@@ -131,8 +136,16 @@ test('chat: area with no verified match returns the no-match line', async () => 
   const res = await r.promise;
   assert.deepEqual(res, { understood: true, reply: NO_MATCH, places: [] });
 });
-test('chat: "משהו באילת" (nothing usable extracted) is not understood', async () => {
-  const r = run({ message: 'משהו באילת' }, extracted({ understood: true, category: null, area: null, keywords: ['אילת'] }));
+test('chat: "משהו באילת" (area outside the product) returns the no-match line, no places', async () => {
+  const r = run({ message: 'משהו באילת' }, extracted({ understood: true, category: null, area: null, keywords: ['אילת'], out_of_area: true }));
+  assert.deepEqual(await r.promise, { understood: true, reply: NO_MATCH, places: [] });
+});
+test('chat: "מוזיאון באילת" does not return museums from Ashdod', async () => {
+  const r = run({ message: 'מוזיאון באילת' }, extracted({ understood: true, category: 'museums', area: null, keywords: [], out_of_area: true }));
+  assert.deepEqual(await r.promise, { understood: true, reply: NO_MATCH, places: [] });
+});
+test('chat: nothing usable extracted is not understood', async () => {
+  const r = run({ message: 'משהו' }, extracted({ understood: true, category: null, area: null, keywords: ['משהו'], out_of_area: false }));
   assert.deepEqual(await r.promise, { understood: false });
 });
 test('chat: off-topic message is not understood', async () => {
