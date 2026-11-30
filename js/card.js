@@ -34,7 +34,7 @@ export function renderCard(place, { variant, sentence = '' }) {
     card.dataset.placeId = place.id;
     const body = el('div', 'card__body');
     const check = el('div', 'card__check');
-    check.append(renderBadge(place.verification_level), el('span', 'caption', `נבדק לאחרונה: ${date}`));
+    check.append(renderBadge(place.verification_level, { interactive: true }), el('span', 'caption', `נבדק לאחרונה: ${date}`));
     body.append(
       el('span', 'tag-today', 'טיול היום'),
       el('h2', 'card__title', place.name),

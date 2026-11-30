@@ -23,12 +23,25 @@ function icon(level) {
   return root;
 }
 
-// Returns a badge element. The explanation dialog comes in Milestone 7.
-export function renderBadge(level) {
-  const el = document.createElement('span');
+// Returns a badge element. With { interactive: true } it is a <button> that asks for the
+// explanation dialog (js/levelinfo.js listens for the event). The shelf card is itself a button,
+// so there the badge stays a plain <span>; the explanation is one tap away in place details.
+export function renderBadge(level, { interactive = false } = {}) {
+  const el = document.createElement(interactive ? 'button' : 'span');
   el.className = `badge badge--${level}`;
   const text = document.createElement('span');
   text.textContent = levelLabel(level);
   el.append(icon(level), text);
+  if (interactive) {
+    el.type = 'button';
+    el.classList.add('badge--button');
+    el.setAttribute('aria-haspopup', 'dialog');
+    el.setAttribute('aria-label', `${levelLabel(level)}. מה אומר התג?`);
+    el.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('open-level-info', { detail: { from: el } }));
+    });
+  }
   return el;
 }
+
+export { icon as levelIcon };

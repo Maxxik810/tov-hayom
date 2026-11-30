@@ -33,6 +33,15 @@
     <div class="sheet__body"></div>
   </dialog>
 
+  <dialog id="level-info" class="sheet" aria-labelledby="level-info-title">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button type="button" class="close-btn" aria-label="סגירה">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="level-info-title" class="sheet__title">מה אומר התג?</h2>
+    <ul class="level-rows"></ul>
+  </dialog>
+
   <button type="button" id="chat-open" class="chat-fab" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>
     <span>מה עושים היום?</span>
@@ -60,6 +69,7 @@
   </dialog>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/levelinfo.js"></script>
   <script type="module" src="js/chat.js"></script>
 </body>
 </html>

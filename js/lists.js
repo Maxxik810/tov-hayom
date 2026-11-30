@@ -21,6 +21,7 @@ const label = (map, id) => map?.get(id)?.label ?? id;
 export const categoryLabel = id => label(lists?.categories, id);
 export const areaLabel = id => label(lists?.areas, id);
 export const levelLabel = id => label(lists?.levels, id);
+export const allLevels = () => [...(lists?.levels.values() ?? [])];
 
 // YYYY-MM-DD -> dd.mm.yyyy
 export function formatDate(iso) {
