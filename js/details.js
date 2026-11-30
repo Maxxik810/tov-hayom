@@ -23,7 +23,8 @@ const ICONS = {
   clock: [['circle', { cx: 12, cy: 12, r: 9 }], ['path', { d: 'M12 7v5l3 2' }]],
   star: [['path', { d: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z' }]],
   flag: [['path', { d: 'M5 21V4' }], ['path', { d: 'M5 4h11l-2 4 2 4H5' }]],
-  pin: [['path', { d: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' }], ['circle', { cx: 12, cy: 9.5, r: 2.5 }]]
+  pin: [['path', { d: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' }], ['circle', { cx: 12, cy: 9.5, r: 2.5 }]],
+  nav: [['path', { d: 'M3 11 21 3l-8 18-2-8z' }]]
 };
 function icon(name) {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -64,6 +65,35 @@ function ratingView(rating) {
   return frag;
 }
 
+// Navigation buttons (F24): plain links, no API and no key.
+// Shown only when the place has both coordinates.
+const hasCoords = place => Number.isFinite(place.lat) && Number.isFinite(place.lng);
+
+function navLink(text, href, placeName) {
+  const a = el('a', 'nav-btn');
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.setAttribute('aria-label', `ניווט ל${placeName} ב-${text}, נפתח בחלון חדש`);
+  const svg = icon('nav');
+  svg.setAttribute('aria-hidden', 'true');
+  const label = el('span', '', text);
+  label.dir = 'ltr';
+  a.append(svg, label);
+  return a;
+}
+
+function navButtons(place) {
+  if (!hasCoords(place)) return null;
+  const ll = `${place.lat},${place.lng}`;
+  const box = el('div', 'nav-row');
+  box.append(
+    navLink('Waze', `https://waze.com/ul?ll=${ll}&navigate=yes`, place.name),
+    navLink('Google Maps', `https://www.google.com/maps/dir/?api=1&destination=${ll}`, place.name)
+  );
+  return box;
+}
+
 async function loadRating(place, valueBox, id) {
   let view;
   try {
@@ -101,7 +131,8 @@ export function openDetails(place, from) {
   const flag = icon('flag');
   flag.setAttribute('aria-hidden', 'true');
   report.append(flag, el('span', '', 'דווחו על טעות'));
-  const details = [head, rows, report];
+  const nav = navButtons(place);
+  const details = nav ? [head, rows, nav, report] : [head, rows, report];
   const backToDetails = () => {
     body.replaceChildren(...details);
     report.focus();
