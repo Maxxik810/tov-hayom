@@ -246,7 +246,64 @@ button { font: inherit; color: inherit; }
 .done-sub { font-size: 14px; color: var(--text-2); }
 .report-done .btn { margin-top: 8px; }
 
+/* ---------- צ'אטבוט (מסכים 15 ו-16) ---------- */
+.page { padding-bottom: 96px; } /* room for the floating button */
+.chat-fab {
+  position: fixed; bottom: 16px; left: 16px; z-index: 6;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 52px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: var(--green); color: #fff; font-weight: 700; cursor: pointer;
+  box-shadow: var(--shadow-lg);
+}
+.chat-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.sheet--chat { padding: 0; overflow: hidden; }
+.sheet--chat[open] { height: 85vh; height: 85dvh; display: flex; }
+.chat-inner { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 16px 12px; }
+.chat-title { margin-bottom: 12px; min-height: 44px; display: flex; align-items: center; }
+.chat-log {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 4px 0 12px;
+}
+.bubble { max-width: 92%; border-radius: 16px; padding: 10px 14px; overflow-wrap: anywhere; }
+.bubble--user { align-self: flex-start; background: var(--blue-tint); color: var(--text); }
+.bubble--bot {
+  align-self: flex-end; width: 92%;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+}
+.bubble--waiting { flex-direction: row; align-items: center; width: auto; color: var(--text-2); }
+.typing { display: inline-flex; gap: 4px; }
+.typing span { width: 6px; height: 6px; border-radius: 999px; background: var(--muted); animation: blink 1s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: .3; } }
+.chat-ring { width: 28px; height: 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 40px; padding: 6px 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.chip:hover { border-color: var(--blue); color: var(--blue-text); }
+.chat-shelf { width: 100%; margin: 0; padding: 2px 0 8px; scroll-padding: 0; }
+.chat-shelf .card--shelf { flex-basis: 70%; }
+.chat-form { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.chat-row { display: flex; gap: 8px; align-items: center; }
+.chat-row input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 12px; font: inherit; background: var(--surface);
+}
+.chat-row input:focus { border-color: var(--blue); outline: none; }
+.chat-send {
+  flex: none; width: 48px; height: 48px; border-radius: 999px; border: 0;
+  background: var(--green); color: #fff; display: grid; place-items: center; cursor: pointer;
+}
+.chat-send svg { width: 22px; height: 22px; fill: currentColor; transform: scaleX(-1); } /* points left in RTL */
+.chat-send:disabled { opacity: .5; cursor: wait; }
+
 @media (prefers-reduced-motion: reduce) {
+  .typing span { animation: none; }
   .sheet[open] { animation: none; }
   .dots span { transition: none; }
 }

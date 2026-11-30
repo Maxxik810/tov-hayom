@@ -33,6 +33,33 @@
     <div class="sheet__body"></div>
   </dialog>
 
+  <button type="button" id="chat-open" class="chat-fab" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    <span>מה עושים היום?</span>
+  </button>
+
+  <dialog id="chat" class="sheet sheet--chat" aria-labelledby="chat-title">
+    <div class="chat-inner">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <h2 id="chat-title" class="sheet__title chat-title">מה עושים היום?</h2>
+      <button type="button" class="close-btn" aria-label="סגירה">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="chat-log" class="chat-log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <label for="chat-input" class="sr-only">מה בא לכם?</label>
+        <div class="chat-row">
+          <input id="chat-input" type="text" maxlength="200" placeholder="למשל: משהו בטבע באשקלון" aria-describedby="chat-help" enterkeyhint="send">
+          <button type="submit" id="chat-send" class="chat-send" aria-label="שליחה">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12 4 4l3 8-3 8z"/></svg>
+          </button>
+        </div>
+        <p id="chat-help" class="caption">בלי פרטים אישיים, בבקשה</p>
+      </form>
+    </div>
+  </dialog>
+
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/chat.js"></script>
 </body>
 </html>
