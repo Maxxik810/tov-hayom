@@ -77,6 +77,17 @@ test('extraction: values outside the lists become null, keywords cut to 3 x 20',
   assert.equal(r.request.area, null);
   assert.deepEqual(r.request.keywords, ['א'.repeat(20), 'ב', 'ג']);
 });
+test('extraction: city and area names are dropped from keywords', () => {
+  const r = checkExtraction({ understood: true, category: 'none', area: 'ashdod', keywords: ['אשדוד', 'באשדוד', 'באר שבע', 'ילדים'], out_of_area: false });
+  assert.deepEqual(r.request.keywords, ['ילדים']);
+});
+test('chat: a general question in an area returns places of every category there', async () => {
+  const r = run({ message: 'מה אפשר לעשות באשדוד היום' }, extracted({ understood: true, category: null, area: 'ashdod', keywords: ['לעשות'], out_of_area: false }));
+  const res = await r.promise;
+  assert.equal(res.understood, true);
+  assert.deepEqual(res.places.map(p => p.name).sort(), ['מוזיאון ב אשדוד', 'פארק באשדוד'].sort());
+  assert.equal(res.reply, 'מצאתי 2 מקומות מאומתים באשדוד');
+});
 test('extraction: out_of_area only when no listed area was found', () => {
   assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [], out_of_area: true }).request.out_of_area, true);
   assert.equal(checkExtraction({ understood: true, category: 'none', area: 'ashdod', keywords: [], out_of_area: true }).request.out_of_area, false);
