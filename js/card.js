@@ -1,6 +1,6 @@
 // The shared card component: renderCard(place, { variant: 'today' | 'shelf', sentence })
 // Every text from the data goes in with textContent only.
-import { categoryLabel, areaLabel, formatDate } from './lists.js';
+import { categoryLabel, areaLabel, formatDate, imageCredit } from './lists.js';
 import { renderBadge } from './badge.js';
 
 function el(tag, className, text) {
@@ -10,9 +10,9 @@ function el(tag, className, text) {
   return node;
 }
 
-// Category tile with its icon. Place photos come in Milestone 7, with their credits.
-function media(place) {
-  const box = el('div', 'card__media');
+// Category tile with its icon. It shows when there is no photo, when the photo has no recorded
+// source, or when the photo file does not load.
+function tileEl(place) {
   const tile = el('div', `tile tile--${place.category}`);
   tile.setAttribute('aria-hidden', 'true');
   const img = el('img');
@@ -20,7 +20,25 @@ function media(place) {
   img.alt = '';
   img.onerror = () => img.remove();
   tile.append(img);
-  box.append(tile);
+  return tile;
+}
+
+// The photo comes from img/places/. Fixed width and height, so the page does not jump while it loads.
+function media(place, { eager }) {
+  const box = el('div', 'card__media');
+  if (!imageCredit(place.image_file)) {
+    box.append(tileEl(place));
+    return box;
+  }
+  const img = el('img', 'card__img');
+  img.src = `img/places/${place.image_file}`;
+  img.alt = `${place.name}, ${categoryLabel(place.category)}`;
+  img.width = 1600;
+  img.height = 900;
+  img.loading = eager ? 'eager' : 'lazy';
+  img.decoding = 'async';
+  img.onerror = () => img.replaceWith(tileEl(place));
+  box.append(img);
   return box;
 }
 
@@ -46,7 +64,7 @@ export function renderCard(place, { variant, sentence = '' }) {
     more.type = 'button';
     more.dataset.details = '';
     body.append(more);
-    card.append(media(place), body);
+    card.append(media(place, { eager: true }), body);
     return card;
   }
 
@@ -62,6 +80,6 @@ export function renderCard(place, { variant, sentence = '' }) {
     renderBadge(place.verification_level),
     el('span', 'caption', `נבדק: ${date}`)
   );
-  card.append(media(place), label);
+  card.append(media(place, { eager: false }), label);
   return card;
 }

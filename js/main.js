@@ -1,5 +1,5 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists } from './lists.js';
+import { loadLists, imageCredit } from './lists.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 
@@ -103,6 +103,28 @@ function renderShelf(places) {
   update();
 }
 
+// Credits for the photos that are on the screen now (Wikimedia Commons, free licenses).
+const creditsList = document.getElementById('credits-list');
+const creditsBox = document.querySelector('.credits');
+function renderCredits(places) {
+  const seen = new Set();
+  const items = [];
+  for (const p of places) {
+    const c = imageCredit(p.image_file);
+    if (!c || seen.has(p.image_file)) continue;
+    seen.add(p.image_file);
+    const li = el('li');
+    const link = el('a', '', 'Wikimedia Commons');
+    link.href = c.source_url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    li.append(`${p.name}: ${c.author}, ${c.license}, `, link);
+    items.push(li);
+  }
+  creditsList.replaceChildren(...items);
+  creditsBox.hidden = items.length === 0;
+}
+
 async function load() {
   showLoading();
   try {
@@ -119,6 +141,7 @@ async function load() {
       showNoCard();
     }
     renderShelf(data.shelf ?? []);
+    renderCredits([...(data.today ? [data.today.place] : []), ...(data.shelf ?? [])]);
   } catch (err) {
     console.error(err);
     showError();
