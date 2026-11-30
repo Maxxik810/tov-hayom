@@ -1,0 +1,157 @@
+// Tests for action "chat" (lib/chat.js). Run: npm test
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkChatInput, checkExtraction, filterPlaces, replyLine, runChat, NO_MATCH, MAX_PLACES } from '../lib/chat.js';
+
+const today = new Date().toISOString().slice(0, 10);
+const old = '2020-01-01';
+let n = 0;
+const place = (o = {}) => ({
+  id: `11111111-1111-4111-8111-${String(++n).padStart(12, '0')}`,
+  name: 'מקום בדוי', category: 'museums', area: 'ashdod',
+  verification_level: 'verified', last_verified_at: today, opening_hours: 'א׳-ה׳ 10:00-16:00',
+  google_place_id: null, image_file: null, lat: null, lng: null, is_blocked: false, ...o
+});
+
+const ROWS = [
+  place({ name: 'מוזיאון א באר שבע', area: 'beer_sheva' }),
+  place({ name: 'מוזיאון ב אשדוד' }),
+  place({ name: 'פארק באשדוד', category: 'nature_parks' }),
+  place({ name: 'מוזיאון חסום', area: 'beer_sheva', is_blocked: true }),
+  place({ name: 'מוזיאון נבדק', area: 'beer_sheva', verification_level: 'checked' }),
+  place({ name: 'מוזיאון ישן', area: 'beer_sheva', last_verified_at: old }),
+  place({ name: 'מוזיאון לא מאומת', area: 'beer_sheva', verification_level: 'unverified' }),
+  place({ name: 'מוזיאון לא בטוח', area: 'beer_sheva', verification_level: 'unsafe' })
+];
+
+// A fake database that returns the rows as the query would (is_blocked false, verified)
+function fakeDb(rows = ROWS) {
+  let reads = 0;
+  const db = {
+    from: () => ({
+      select: () => ({
+        eq: (c1, v1) => ({
+          eq: async (c2, v2) => {
+            reads++;
+            return { data: rows.filter(r => r[c1] === v1 && r[c2] === v2), error: null };
+          }
+        })
+      })
+    })
+  };
+  return { db, reads: () => reads };
+}
+function run(body, extractResult) {
+  const f = fakeDb();
+  let calls = 0;
+  const deps = { db: f.db, extract: async () => { calls++; return extractResult; } };
+  return { promise: runChat(body, deps), calls: () => calls };
+}
+const extracted = request => ({ output: {}, valid: true, reason: 'ok', request });
+
+const orig = console.error;
+const logged = [];
+console.error = (...a) => logged.push(a.join(' '));
+test.after(() => { console.error = orig; });
+
+// ---------- input ----------
+test('input: message up to 200 characters is accepted, 201 is 400', () => {
+  assert.deepEqual(checkChatInput({ message: 'א'.repeat(200) }), { message: 'א'.repeat(200) });
+  assert.throws(() => checkChatInput({ message: 'א'.repeat(201) }), e => e.status === 400);
+});
+test('input: empty, wrong type, unknown field, both fields, unknown category are 400', () => {
+  for (const body of [{}, { message: '' }, { message: '   ' }, { message: 5 }, { message: 'x', extra: 1 },
+    { message: 'x', category: 'museums' }, { category: 'eilat' }, { category: 5 }, null, []]) {
+    assert.throws(() => checkChatInput(body), e => e.status === 400, JSON.stringify(body));
+  }
+});
+test('input: control characters and line breaks are cleaned', () => {
+  assert.deepEqual(checkChatInput({ message: ' מוזיאון\nבבאר\u0007שבע ' }), { message: 'מוזיאון בבאר שבע' });
+});
+
+// ---------- extraction check ----------
+test('extraction: values outside the lists become null, keywords cut to 3 x 20', () => {
+  const r = checkExtraction({ understood: true, category: 'casino', area: 'eilat', keywords: ['א'.repeat(30), 'ב', 'ג', 'ד', 5] });
+  assert.equal(r.valid, true);
+  assert.equal(r.request.category, null);
+  assert.equal(r.request.area, null);
+  assert.deepEqual(r.request.keywords, ['א'.repeat(20), 'ב', 'ג']);
+});
+test('extraction: bad output is understood = false', () => {
+  for (const o of [null, 'text', {}, { understood: 'yes' }]) {
+    const r = checkExtraction(o);
+    assert.equal(r.valid, false);
+    assert.equal(r.request.understood, false);
+  }
+});
+
+// ---------- filter ----------
+test('filter: only verified, unblocked, fresh places', () => {
+  const list = filterPlaces(ROWS, { category: 'museums', area: 'beer_sheva', keywords: [] }, today);
+  assert.deepEqual(list.map(p => p.name), ['מוזיאון א באר שבע']);
+  assert.ok(list.every(p => p.verification_level === 'verified'));
+});
+test('filter: keyword narrows by name only when something is left', () => {
+  assert.deepEqual(filterPlaces(ROWS, { category: null, area: 'ashdod', keywords: ['פארק'] }, today).map(p => p.name), ['פארק באשדוד']);
+  assert.equal(filterPlaces(ROWS, { category: null, area: 'ashdod', keywords: ['כלבים'] }, today).length, 2);
+});
+test('filter: at most 5 places', () => {
+  const many = Array.from({ length: 9 }, (_, i) => place({ name: `מוזיאון ${i}` }));
+  assert.equal(filterPlaces(many, { category: 'museums', area: null, keywords: [] }, today).length, MAX_PLACES);
+});
+test('filter: only public fields reach the browser', () => {
+  const [p] = filterPlaces(ROWS, { category: 'nature_parks', area: null, keywords: [] }, today);
+  assert.deepEqual(Object.keys(p).sort(), ['area', 'category', 'has_rating', 'id', 'image_file', 'last_verified_at', 'lat', 'lng', 'name', 'opening_hours', 'verification_level'].sort());
+});
+
+// ---------- reply line ----------
+test('reply line: by count and area, "באשדוד והסביבה" when no area', () => {
+  assert.equal(replyLine(3, 'beer_sheva'), 'מצאתי 3 מקומות מאומתים בבאר שבע');
+  assert.equal(replyLine(1, 'ashdod'), 'מצאתי מקום מאומת אחד באשדוד');
+  assert.equal(replyLine(2, null), 'מצאתי 2 מקומות מאומתים באשדוד והסביבה');
+  assert.equal(replyLine(0, 'ashdod'), NO_MATCH);
+});
+
+// ---------- the whole action ----------
+test('chat: "מוזיאון בבאר שבע" returns one verified museum in Beer Sheva', async () => {
+  const r = run({ message: 'מוזיאון בבאר שבע' }, extracted({ understood: true, category: 'museums', area: 'beer_sheva', keywords: ['מוזיאון'] }));
+  const res = await r.promise;
+  assert.equal(res.understood, true);
+  assert.equal(res.reply, 'מצאתי מקום מאומת אחד בבאר שבע');
+  assert.deepEqual(res.places.map(p => p.name), ['מוזיאון א באר שבע']);
+});
+test('chat: chip category does not call the model', async () => {
+  const r = run({ category: 'museums' }, null);
+  const res = await r.promise;
+  assert.equal(r.calls(), 0);
+  assert.equal(res.reply, 'מצאתי 2 מקומות מאומתים באשדוד והסביבה');
+});
+test('chat: area with no verified match returns the no-match line', async () => {
+  const r = run({ message: 'תיאטרון בלטרון' }, extracted({ understood: true, category: 'theaters', area: 'latrun', keywords: [] }));
+  const res = await r.promise;
+  assert.deepEqual(res, { understood: true, reply: NO_MATCH, places: [] });
+});
+test('chat: "משהו באילת" (nothing usable extracted) is not understood', async () => {
+  const r = run({ message: 'משהו באילת' }, extracted({ understood: true, category: null, area: null, keywords: ['אילת'] }));
+  assert.deepEqual(await r.promise, { understood: false });
+});
+test('chat: off-topic message is not understood', async () => {
+  const r = run({ message: 'מה מזג האוויר' }, extracted({ understood: false, category: null, area: null, keywords: [] }));
+  assert.deepEqual(await r.promise, { understood: false });
+});
+test('chat: Gemini down is not understood, and the message is not in the log', async () => {
+  logged.length = 0;
+  const secret = 'הודעה סודית 0501234567';
+  const r = run({ message: secret }, { output: null, valid: false, reason: 'timeout', request: null });
+  assert.deepEqual(await r.promise, { understood: false });
+  assert.ok(logged.length > 0);
+  assert.ok(logged.every(l => !l.includes('סודית') && !l.includes('0501234567')));
+});
+test('chat: no answer ever contains a checked, unverified, unsafe, blocked or old place', async () => {
+  const r = run({ message: 'הכל' }, extracted({ understood: true, category: 'museums', area: null, keywords: ['מוזיאון'] }));
+  const res = await r.promise;
+  const names = res.places.map(p => p.name);
+  for (const bad of ['מוזיאון חסום', 'מוזיאון נבדק', 'מוזיאון ישן', 'מוזיאון לא מאומת', 'מוזיאון לא בטוח']) {
+    assert.ok(!names.includes(bad), bad);
+  }
+});
