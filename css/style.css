@@ -159,6 +159,13 @@ button.badge--button:hover { filter: brightness(0.97); }
 .sk-media { aspect-ratio: 16 / 9; border-radius: 0; }
 .sk-line { height: 14px; }
 .sk-lg { height: 24px; }
+.sk-w30 { width: 30%; } .sk-w40 { width: 40%; } .sk-w50 { width: 50%; } .sk-w60 { width: 60%; }
+.sk-w70 { width: 70%; } .sk-w80 { width: 80%; } .sk-w90 { width: 90%; }
+.card__body > .loading-text { align-self: center; margin-top: 8px; }
+.skeleton-shelf { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.skeleton-shelf__row { display: flex; gap: 12px; overflow: hidden; }
+.skeleton-shelf .card--shelf { cursor: default; pointer-events: none; }
+.skeleton-shelf .sk-media { width: 100%; }
 .loading-text { text-align: center; color: var(--text-2); font-size: 14px; margin-top: 8px; }
 
 /* ---------- חלונות שעולים מלמטה ---------- */

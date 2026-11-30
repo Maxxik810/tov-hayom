@@ -17,10 +17,36 @@ function el(tag, className, text) {
   return node;
 }
 
+// Loading (DESIGN.md screen 6): grey skeleton of today's card, "טוען..." under it, and a skeleton
+// of the shelf title with three shelf cards. The grey boxes are hidden from the screen reader.
+function skeleton(...classes) {
+  const node = el('div', ['sk', ...classes].join(' '));
+  node.setAttribute('aria-hidden', 'true');
+  return node;
+}
+
 function showLoading() {
   main.setAttribute('aria-busy', 'true');
   shelfSection.hidden = true;
-  todayBox.replaceChildren(el('p', 'loading-text', 'טוען...'));
+
+  const today = el('div', 'card card--today skeleton');
+  const body = el('div', 'card__body');
+  body.append(skeleton('sk-line', 'sk-w30'), skeleton('sk-lg', 'sk-w70'), skeleton('sk-line', 'sk-w50'),
+    skeleton('sk-line', 'sk-w90'), skeleton('sk-line', 'sk-w80'), el('p', 'loading-text', 'טוען...'));
+  today.append(skeleton('sk-media'), body);
+
+  const shelfSk = el('div', 'skeleton-shelf');
+  shelfSk.append(skeleton('sk-lg', 'sk-w40'));
+  const row = el('div', 'skeleton-shelf__row');
+  for (let i = 0; i < 3; i += 1) {
+    const card = el('div', 'card card--shelf skeleton');
+    const text = el('div', 'card__body');
+    text.append(skeleton('sk-lg', 'sk-w80'), skeleton('sk-line', 'sk-w60'), skeleton('sk-line', 'sk-w40'));
+    card.append(skeleton('sk-media'), text);
+    row.append(card);
+  }
+  shelfSk.append(row);
+  todayBox.replaceChildren(today, shelfSk);
 }
 
 function showNoCard() {
