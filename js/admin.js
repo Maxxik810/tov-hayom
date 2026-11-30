@@ -314,6 +314,7 @@ function openEdit(id) {
   $('f-source').value = place.verification_source ?? '';
   $('f-hours').value = place.opening_hours ?? '';
   $('f-coords').value = place.lat != null && place.lng != null ? `${place.lat}, ${place.lng}` : '';
+  $('f-navaddr').value = place.nav_address ?? '';
   $('f-gplace').value = place.google_place_id ?? '';
   $('f-image').value = place.image_file ?? '';
   $('f-url').value = place.source_url ?? '';
@@ -348,6 +349,7 @@ function readForm() {
     last_verified_at: $('f-date').value || null,
     verification_source: textOrNull($('f-source').value),
     opening_hours: textOrNull($('f-hours').value),
+    nav_address: textOrNull($('f-navaddr').value),
     google_place_id: textOrNull($('f-gplace').value),
     image_file: textOrNull($('f-image').value),
     source_url: textOrNull($('f-url').value)

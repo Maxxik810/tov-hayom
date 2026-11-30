@@ -11,6 +11,7 @@ create table public.places (
   area                text not null,
   lat                 numeric(9,6),
   lng                 numeric(9,6),
+  nav_address         text,
   verification_level  text not null default 'unverified',
   last_verified_at    date,
   verification_source text,
@@ -32,6 +33,8 @@ create table public.places (
     check (verification_level in ('unverified','unsafe') or last_verified_at is not null),
   constraint places_image_file_check
     check (image_file is null or image_file ~ '^[a-z0-9-]+\.(jpg|webp)$'),
+  constraint places_nav_address_check
+    check (nav_address is null or char_length(nav_address) between 2 and 200),
   constraint places_source_url_check
     check (source_url is null or source_url ~ '^https://'),
   constraint places_reports_array_check

@@ -149,7 +149,7 @@ test('filter: at most 5 places', () => {
 });
 test('filter: only public fields reach the browser', () => {
   const [p] = filterPlaces(ROWS, { category: 'nature_parks', area: null, keywords: [] }, today);
-  assert.deepEqual(Object.keys(p).sort(), ['area', 'category', 'has_rating', 'id', 'image_file', 'last_verified_at', 'lat', 'lng', 'name', 'opening_hours', 'verification_level'].sort());
+  assert.deepEqual(Object.keys(p).sort(), ['area', 'category', 'has_rating', 'id', 'image_file', 'last_verified_at', 'lat', 'lng', 'name', 'nav_address', 'opening_hours', 'verification_level'].sort());
 });
 
 // ---------- reply line ----------

@@ -66,8 +66,10 @@ function ratingView(rating) {
 }
 
 // Navigation buttons (F24): plain links, no API and no key.
-// Shown only when the place has both coordinates.
+// Coordinates win when the place has both. Otherwise the official address is used.
+// A place with neither shows no buttons.
 const hasCoords = place => Number.isFinite(place.lat) && Number.isFinite(place.lng);
+const hasAddress = place => typeof place.nav_address === 'string' && place.nav_address.trim() !== '';
 
 function navLink(text, href, placeName) {
   const a = el('a', 'nav-btn');
@@ -83,13 +85,31 @@ function navLink(text, href, placeName) {
   return a;
 }
 
+export function navUrls(place) {
+  if (hasCoords(place)) {
+    const ll = `${place.lat},${place.lng}`;
+    return {
+      waze: `https://waze.com/ul?ll=${ll}&navigate=yes`,
+      maps: `https://www.google.com/maps/dir/?api=1&destination=${ll}`
+    };
+  }
+  if (hasAddress(place)) {
+    const q = encodeURIComponent(place.nav_address.trim());
+    return {
+      waze: `https://waze.com/ul?q=${q}&navigate=yes`,
+      maps: `https://www.google.com/maps/dir/?api=1&destination=${q}`
+    };
+  }
+  return null;
+}
+
 function navButtons(place) {
-  if (!hasCoords(place)) return null;
-  const ll = `${place.lat},${place.lng}`;
+  const urls = navUrls(place);
+  if (!urls) return null;
   const box = el('div', 'nav-row');
   box.append(
-    navLink('Waze', `https://waze.com/ul?ll=${ll}&navigate=yes`, place.name),
-    navLink('Google Maps', `https://www.google.com/maps/dir/?api=1&destination=${ll}`, place.name)
+    navLink('Waze', urls.waze, place.name),
+    navLink('Google Maps', urls.maps, place.name)
   );
   return box;
 }
