@@ -106,6 +106,14 @@ function renderShelf(places) {
 // Credits for the photos that are on the screen now (Wikimedia Commons, free licenses).
 const creditsList = document.getElementById('credits-list');
 const creditsBox = document.querySelector('.credits');
+// Link to the license text, as CC BY-SA requires
+function licenseLink(license) {
+  const m = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(license);
+  if (m) return `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/`;
+  if (license === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  return null;
+}
+
 function renderCredits(places) {
   const seen = new Set();
   const items = [];
@@ -118,7 +126,18 @@ function renderCredits(places) {
     link.href = c.source_url;
     link.target = '_blank';
     link.rel = 'noopener';
-    li.append(`${p.name}: ${c.author}, ${c.license}, `, link);
+    li.append(`${p.name}: ${c.author}, `);
+    const licenseUrl = licenseLink(c.license);
+    if (licenseUrl) {
+      const lic = el('a', '', c.license);
+      lic.href = licenseUrl;
+      lic.target = '_blank';
+      lic.rel = 'noopener';
+      li.append(lic);
+    } else {
+      li.append(c.license);
+    }
+    li.append(', ', link);
     items.push(li);
   }
   creditsList.replaceChildren(...items);
