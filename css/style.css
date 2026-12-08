@@ -265,10 +265,10 @@ button.badge--button:hover { filter: brightness(0.97); }
 .choice:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
 .field textarea {
   width: 100%; padding: 10px 12px; resize: vertical; min-height: 96px;
-  border: 1px solid var(--border); border-radius: 12px;
+  border: 1px solid var(--muted); border-radius: 12px;
   background: var(--surface); color: var(--text); font: inherit;
 }
-.field textarea:focus { border-color: var(--blue); outline: none; }
+.field textarea:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
 .field-help { display: flex; justify-content: space-between; gap: 8px; }
 .report-done { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 24px 0 8px; }
 .done-icon { width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 800; }
@@ -324,9 +324,9 @@ button.badge--button:hover { filter: brightness(0.97); }
 .chat-row { display: flex; gap: 8px; align-items: center; }
 .chat-row input {
   flex: 1; min-width: 0; height: 48px; padding: 0 14px;
-  border: 1px solid var(--border); border-radius: 12px; font: inherit; background: var(--surface);
+  border: 1px solid var(--muted); border-radius: 12px; font: inherit; background: var(--surface);
 }
-.chat-row input:focus { border-color: var(--blue); outline: none; }
+.chat-row input:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
 .chat-send {
   flex: none; width: 48px; height: 48px; border-radius: 999px; border: 0;
   background: var(--green); color: #fff; display: grid; place-items: center; cursor: pointer;
@@ -357,9 +357,11 @@ button.badge--button:hover { filter: brightness(0.97); }
 .field label { font-size: 14px; font-weight: 700; }
 .field input, .field select {
   height: 44px; padding: 0 12px; width: 100%;
-  border: 1px solid var(--border); border-radius: 10px;
+  border: 1px solid var(--muted); border-radius: 10px;
   background: var(--surface); color: var(--text); font: inherit;
 }
+.field input:focus, .field select:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .field input[dir="ltr"] { text-align: left; }
 .field input.is-invalid { border: 2px solid var(--error); }
 .field-row { display: flex; gap: 8px; }
