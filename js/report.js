@@ -39,7 +39,9 @@ function renderDone(body, place, limited, onBack) {
   if (!limited) box.append(el('p', 'done-sub', 'אנחנו בודקים כל דיווח מול המקור הרשמי.'));
   box.append(back);
   body.replaceChildren(box);
-  back.focus();
+  // Focus the title so a screen reader reads "תודה, נבדוק" first; "חזרה למקום" is the next Tab
+  title.tabIndex = -1;
+  title.focus();
 }
 
 export function renderReportForm(body, place, onBack) {
@@ -73,7 +75,7 @@ export function renderReportForm(body, place, onBack) {
   area.id = 'report-text';
   area.maxLength = MAX;
   area.rows = 4;
-  area.setAttribute('aria-describedby', 'report-hint report-count');
+  area.setAttribute('aria-describedby', 'report-hint report-count report-error');
   const helper = el('div', 'field-help');
   const hint = el('span', 'caption', 'בלי שם, טלפון או מייל');
   hint.id = 'report-hint';
@@ -85,10 +87,12 @@ export function renderReportForm(body, place, onBack) {
   field.append(textLabel, area, helper, countLive);
 
   const error = el('p', 'form-error');
+  error.id = 'report-error';
   error.setAttribute('role', 'alert');
+  // Always enabled: a missing choice is explained in words on submit (WCAG 3.3.1)
   const send = el('button', 'btn btn--primary btn--full', 'שליחה');
   send.type = 'submit';
-  send.disabled = true;
+  let sending = false;
 
   const selected = () => form.querySelector('input[name="type"]:checked')?.value ?? null;
   const update = () => {
@@ -100,14 +104,33 @@ export function renderReportForm(body, place, onBack) {
     count.textContent = `${len}/${MAX}`;
     // Read out only when 20 characters are left
     countLive.textContent = MAX - len <= 20 ? `נשארו ${MAX - len} תווים` : '';
-    send.disabled = !type || (isOther && area.value.trim() === '');
+    // Clear a "missing" message once the user fixed it
+    if (type) set.removeAttribute('aria-invalid');
+    if (!isOther || area.value.trim() !== '') area.removeAttribute('aria-invalid');
+    const kind = error.dataset.kind;
+    if ((kind === 'type' && type) || (kind === 'text' && (!isOther || area.value.trim() !== ''))) {
+      error.textContent = '';
+      delete error.dataset.kind;
+    }
+  };
+  const missing = (kind, msg, target, invalidEl) => {
+    error.textContent = msg;
+    error.dataset.kind = kind;
+    invalidEl.setAttribute('aria-invalid', 'true');
+    target.focus();
   };
   form.addEventListener('change', update);
   area.addEventListener('input', update);
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (send.disabled) return;
+    if (sending) return;
+    const type = selected();
+    if (!type) return missing('type', 'בחרו מה לא נכון', set.querySelector('input'), set);
+    if (type === 'other' && area.value.trim() === '') {
+      return missing('text', "כשבוחרים 'אחר', כתבו מה לא נכון", area, area);
+    }
+    sending = true;
     send.disabled = true;
     send.textContent = 'שולח...';
     error.textContent = '';
@@ -126,7 +149,10 @@ export function renderReportForm(body, place, onBack) {
     }
     if (!form.isConnected) return;
     if (status === 'error') {
+      sending = false;
+      send.disabled = false;
       error.textContent = 'משהו השתבש. נסו שוב';
+      delete error.dataset.kind;
       send.textContent = 'שליחה';
       update();
       return;
