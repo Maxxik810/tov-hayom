@@ -39,6 +39,11 @@ function media(place, { eager }) {
   img.decoding = 'async';
   img.onerror = () => img.replaceWith(tileEl(place));
   box.append(img);
+  // An illustration, not a photo of the place: say so on the image
+  if (imageCredit(place.image_file).illustration) {
+    img.alt = `איור: ${img.alt}`;
+    box.append(el('span', 'card__illus', 'איור'));
+  }
   return box;
 }
 

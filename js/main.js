@@ -122,6 +122,11 @@ function renderCredits(places) {
     if (!c || seen.has(p.image_file)) continue;
     seen.add(p.image_file);
     const li = el('li');
+    if (c.illustration) {
+      li.append(`${p.name}: ${c.author}. ${c.license}`);
+      items.push(li);
+      continue;
+    }
     const link = el('a', '', 'Wikimedia Commons');
     link.href = c.source_url;
     link.target = '_blank';
