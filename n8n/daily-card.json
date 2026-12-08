@@ -2,12 +2,42 @@
   "name": "Tov Hayom – daily card",
   "nodes": [
     {
-      "parameters": { "rule": { "interval": [ { "triggerAtHour": 20 } ] } },
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      },
       "id": "a1111111-0000-4000-8000-000000000001",
       "name": "Every evening 20:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [0, 0]
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "a1111111-0000-4000-8000-000000000004",
+      "name": "Every morning 06:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -192
+      ]
     },
     {
       "parameters": {
@@ -17,15 +47,49 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{}",
-        "options": { "timeout": 60000 }
+        "jsonBody": "={{ JSON.stringify({ date: $now.setZone('Asia/Jerusalem').toISODate() }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "a1111111-0000-4000-8000-000000000005",
+      "name": "Make sure today card exists",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        256,
+        -192
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://tov-hayom.vercel.app/api/trip?action=daily",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ date: $now.setZone('Asia/Jerusalem').plus({ days: 1 }).toISODate() }) }}",
+        "options": {
+          "timeout": 60000
+        }
       },
       "id": "a1111111-0000-4000-8000-000000000002",
       "name": "Create tomorrow card",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [256, 0],
-      "onError": "continueErrorOutput"
+      "position": [
+        256,
+        0
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {},
@@ -33,7 +97,10 @@
       "name": "On failure (email goes here)",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
-      "position": [512, 128]
+      "position": [
+        512,
+        128
+      ]
     },
     {
       "parameters": {
@@ -44,16 +111,75 @@
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [768, 128],
+      "position": [
+        768,
+        128
+      ],
       "id": "68770f1d-d08b-4d96-92e3-0457f91216c7",
       "name": "Send a message"
     }
   ],
   "connections": {
-    "Every evening 20:00": { "main": [ [ { "node": "Create tomorrow card", "type": "main", "index": 0 } ] ] },
-    "Create tomorrow card": { "main": [ [], [ { "node": "On failure (email goes here)", "type": "main", "index": 0 } ] ] },
-    "On failure (email goes here)": { "main": [ [ { "node": "Send a message", "type": "main", "index": 0 } ] ] }
+    "Every evening 20:00": {
+      "main": [
+        [
+          {
+            "node": "Create tomorrow card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create tomorrow card": {
+      "main": [
+        [],
+        [
+          {
+            "node": "On failure (email goes here)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On failure (email goes here)": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every morning 06:00": {
+      "main": [
+        [
+          {
+            "node": "Make sure today card exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make sure today card exists": {
+      "main": [
+        [],
+        [
+          {
+            "node": "On failure (email goes here)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "timezone": "Asia/Jerusalem" },
+  "settings": {
+    "timezone": "Asia/Jerusalem"
+  },
   "pinData": {}
 }
