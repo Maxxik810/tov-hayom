@@ -106,3 +106,12 @@ test('daily: no verified place is a failure (409), so n8n sends the email', asyn
   await assert.rejects(runDaily({ date: D }, { db }), err => err.status === 409 && err.code === 'no_verified_place');
   assert.equal(db.logs.at(-1).success, false);
 });
+
+test('home: today card shows only a place still verified on that date', async () => {
+  const { todayCardPlace } = await import('../lib/home.js');
+  assert.equal(todayCardPlace(place('a'), D).id, 'a');
+  assert.equal(todayCardPlace(place('a', { verification_level: 'checked' }), D), null);
+  assert.equal(todayCardPlace(place('a', { last_verified_at: addDays(D, -91) }), D), null);
+  assert.equal(todayCardPlace(place('a', { is_blocked: true }), D), null);
+  assert.equal(todayCardPlace(null, D), null);
+});
