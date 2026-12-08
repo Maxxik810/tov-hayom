@@ -78,3 +78,31 @@ test('date: isDateString rejects bad dates', () => {
   assert.ok(!isDateString('2026-02-30'));
   assert.ok(!isDateString('08/12/2026'));
 });
+
+// A fake database for runDaily: no card yet, the given places, no history.
+function fakeDb(places) {
+  const logs = [];
+  const result = data => ({ data, error: null });
+  const chain = rows => {
+    const q = {
+      select: () => q, eq: () => q, lt: () => q,
+      maybeSingle: async () => result(null),
+      then: (ok, bad) => Promise.resolve(result(rows)).then(ok, bad)
+    };
+    return q;
+  };
+  return {
+    logs,
+    from: table => {
+      if (table === 'source_log') return { upsert: async row => { logs.push(row); return result(null); } };
+      return chain(table === 'places' ? places : []);
+    }
+  };
+}
+
+test('daily: no verified place is a failure (409), so n8n sends the email', async () => {
+  const { runDaily } = await import('../lib/daily.js');
+  const db = fakeDb([place('a', { verification_level: 'checked' })]);
+  await assert.rejects(runDaily({ date: D }, { db }), err => err.status === 409 && err.code === 'no_verified_place');
+  assert.equal(db.logs.at(-1).success, false);
+});
