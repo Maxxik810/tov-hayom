@@ -26,3 +26,11 @@ test('forbidden word still rejected', () => {
 test('happy tone: one emoji and "!" at the end pass the check', () => {
   assert.equal(checkSentence({ sentence: 'ערב של הצגה מחכה לכם בהיכל התרבות אשקלון 🎭!' }, {}).valid, true);
 });
+
+test('a park sentence with "אוויר פתוח" passes (fix 9.12.2026)', () => {
+  assert.equal(checkSentence({ sentence: 'בואו ליהנות מאוויר פתוח והליכה נעימה בפארק אשדוד ים 🌳!' }, {}).valid, true);
+});
+
+test('"פתוח בכל יום" is still about opening times and is rejected', () => {
+  assert.equal(checkSentence({ sentence: 'פארק אשדוד ים פתוח בכל יום לכל המשפחה 🌳!' }, {}).reason, 'mentions_hours');
+});
