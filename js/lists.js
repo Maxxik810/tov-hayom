@@ -26,6 +26,7 @@ const label = (map, id) => map?.get(id)?.label ?? id;
 
 export const categoryLabel = id => label(lists?.categories, id);
 export const areaLabel = id => label(lists?.areas, id);
+export const areaInLabel = id => lists?.areas?.get(id)?.in_label ?? '';
 export const levelLabel = id => label(lists?.levels, id);
 export const imageCredit = file => (file ? credits.get(file) ?? null : null);
 export const allCredits = () => [...credits.entries()];

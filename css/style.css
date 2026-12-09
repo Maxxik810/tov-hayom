@@ -78,6 +78,7 @@ button { font: inherit; color: inherit; }
 .card__check { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .caption { font-size: 13px; color: var(--text-2); }
 .card__sentence { margin-top: 4px; }
+.card__ai-note { margin-top: 2px; }
 
 .tile { width: 100%; height: 100%; display: grid; place-items: center; }
 .tile img { width: 48px; height: 48px; }
@@ -291,7 +292,8 @@ button.badge--button:hover { filter: brightness(0.97); }
 .sheet--chat { padding: 0; overflow: hidden; }
 .sheet--chat[open] { height: 85vh; height: 85dvh; display: flex; }
 .chat-inner { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 16px 12px; }
-.chat-title { margin-bottom: 12px; min-height: 44px; display: flex; align-items: center; }
+.chat-title { margin-bottom: 4px; min-height: 44px; display: flex; align-items: center; }
+.chat-ai-note { margin: 0 0 12px; }
 .chat-log {
   flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column; gap: 12px;

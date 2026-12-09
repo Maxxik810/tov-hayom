@@ -1,6 +1,6 @@
 // The shared card component: renderCard(place, { variant: 'today' | 'shelf', sentence })
 // Every text from the data goes in with textContent only.
-import { categoryLabel, areaLabel, formatDate, imageCredit } from './lists.js';
+import { categoryLabel, areaLabel, areaInLabel, formatDate, imageCredit } from './lists.js';
 import { renderBadge } from './badge.js';
 
 function el(tag, className, text) {
@@ -49,6 +49,10 @@ function media(place, { eager }) {
 
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
 
+// The backup sentence from lib/template.js: "{name}, {category} {in_area}". It is not written by AI.
+const isTemplateSentence = (place, sentence) =>
+  sentence === `${place.name}, ${categoryLabel(place.category)} ${areaInLabel(place.area)}`.trim();
+
 export function renderCard(place, { variant, sentence = '' }) {
   const date = formatDate(place.last_verified_at);
 
@@ -65,6 +69,9 @@ export function renderCard(place, { variant, sentence = '' }) {
       check,
       el('p', 'card__sentence', sentence)
     );
+    if (sentence && !isTemplateSentence(place, sentence)) {
+      body.append(el('p', 'caption card__ai-note', 'המשפט נוסח בעזרת בינה מלאכותית'));
+    }
     const more = el('button', 'link-btn', 'לפרטים ‹');
     more.type = 'button';
     more.dataset.details = '';
