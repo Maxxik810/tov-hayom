@@ -26,3 +26,14 @@ test('forbidden word still rejected', () => {
 test('happy tone: one emoji and "!" at the end pass the check', () => {
   assert.equal(checkSentence({ sentence: 'ערב של הצגה מחכה לכם בהיכל התרבות אשקלון 🎭!' }, {}).valid, true);
 });
+
+test('"open air" in a park sentence is not about hours', () => {
+  const park = { name: 'פארק אשדוד ים', opening_hours: 'כל השבוע 07:00-23:00' };
+  const r = checkSentence({ sentence: 'בפארק אשדוד ים אפשר ליהנות מאוויר פתוח ומהליכה נעימה עם המשפחה.' }, park);
+  assert.deepEqual(r, { valid: true, reason: 'ok' });
+});
+
+test('"the park is open" is still rejected', () => {
+  const park = { name: 'פארק אשדוד ים', opening_hours: 'כל השבוע 07:00-23:00' };
+  assert.equal(checkSentence({ sentence: 'פארק אשדוד ים פתוח כל השבוע לכל המשפחה.' }, park).reason, 'mentions_hours');
+});
