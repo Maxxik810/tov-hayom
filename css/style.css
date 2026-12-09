@@ -29,7 +29,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Varela Round", "Heebo", system-ui, sans-serif;
+  font-family: "Varela Round", system-ui, sans-serif;
+  font-synthesis-weight: none; /* רך: בלי הדגשה מלאכותית, ל-Varela Round יש משקל אחד */
   font-size: 16px;
   line-height: 1.5;
 }
