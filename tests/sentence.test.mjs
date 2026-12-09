@@ -1,0 +1,24 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkSentence } from '../lib/sentence.js';
+
+const input = { name: 'מוזיאון אשדוד לאמנות', opening_hours: 'א-ה 10:00-18:00' };
+
+test('a sentence about the experience passes', () => {
+  const r = checkSentence({ sentence: 'במוזיאון אשדוד לאמנות אפשר לעצור את היום ולהסתובב בין תערוכות.' }, input);
+  assert.deepEqual(r, { valid: true, reason: 'ok' });
+});
+
+test('a sentence about opening days is rejected', () => {
+  const r = checkSentence({ sentence: 'מוזיאון אשדוד לאמנות הפתוח בימי ראשון עד שבת.' }, input);
+  assert.equal(r.reason, 'mentions_hours');
+});
+
+test('a sentence about opening hours is rejected', () => {
+  const r = checkSentence({ sentence: 'אפשר להגיע למוזיאון בשעות הבוקר ולהנות מהאמנות.' }, input);
+  assert.equal(r.reason, 'mentions_hours');
+});
+
+test('forbidden word still rejected', () => {
+  assert.equal(checkSentence({ sentence: 'מקום מומלץ לכל המשפחה באשדוד.' }, input).reason, 'forbidden_word');
+});
