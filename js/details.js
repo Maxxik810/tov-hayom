@@ -133,6 +133,7 @@ export function openDetails(place, from) {
   const head = el('div', 'sheet__head');
   const title = el('h2', 'sheet__title', place.name);
   title.id = 'details-title';
+  dialog.setAttribute('aria-labelledby', 'details-title');
   const check = el('div', 'card__check');
   check.append(renderBadge(place.verification_level, { interactive: true }),
     el('span', 'caption', `נבדק לאחרונה: ${formatDate(place.last_verified_at)}`));
