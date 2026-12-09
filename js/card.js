@@ -63,7 +63,7 @@ export function renderCard(place, { variant, sentence = '' }) {
     const check = el('div', 'card__check');
     check.append(renderBadge(place.verification_level, { interactive: true }), el('span', 'caption', `נבדק לאחרונה: ${date}`));
     body.append(
-      el('span', 'tag-today', 'טיול היום'),
+      el('span', 'tag-today', '☀ טיול היום'),
       el('h2', 'card__title', place.name),
       el('p', 'card__meta', metaText(place)),
       check,

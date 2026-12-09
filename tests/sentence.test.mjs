@@ -22,3 +22,7 @@ test('a sentence about opening hours is rejected', () => {
 test('forbidden word still rejected', () => {
   assert.equal(checkSentence({ sentence: 'מקום מומלץ לכל המשפחה באשדוד.' }, input).reason, 'forbidden_word');
 });
+
+test('happy tone: one emoji and "!" at the end pass the check', () => {
+  assert.equal(checkSentence({ sentence: 'ערב של הצגה מחכה לכם בהיכל התרבות אשקלון 🎭!' }, {}).valid, true);
+});

@@ -86,7 +86,7 @@ test('chat: a general question in an area returns places of every category there
   const res = await r.promise;
   assert.equal(res.understood, true);
   assert.deepEqual(res.places.map(p => p.name).sort(), ['מוזיאון ב אשדוד', 'פארק באשדוד'].sort());
-  assert.equal(res.reply, 'מצאתי 2 מקומות מאומתים באשדוד');
+  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד. בואו נבחר:');
 });
 test('extraction: out_of_area only when no listed area was found', () => {
   assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [], out_of_area: true }).request.out_of_area, true);
@@ -125,7 +125,7 @@ test('chat: a simple message does not call the model', async () => {
   const r = run({ message: 'מוזיאון בבאר שבע' }, null);
   const res = await r.promise;
   assert.equal(r.calls(), 0);
-  assert.equal(res.reply, 'מצאתי מקום מאומת אחד בבאר שבע');
+  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם מקום מאומת אחד בבאר שבע.');
 });
 test('chat: a message that is not simple still calls the model once', async () => {
   const r = run({ message: 'מה אפשר לעשות באשדוד היום' }, extracted({ understood: true, category: null, area: 'ashdod', keywords: [], out_of_area: false }));
@@ -154,9 +154,9 @@ test('filter: only public fields reach the browser', () => {
 
 // ---------- reply line ----------
 test('reply line: by count and area, "באשדוד והסביבה" when no area', () => {
-  assert.equal(replyLine(3, 'beer_sheva'), 'מצאתי 3 מקומות מאומתים בבאר שבע');
-  assert.equal(replyLine(1, 'ashdod'), 'מצאתי מקום מאומת אחד באשדוד');
-  assert.equal(replyLine(2, null), 'מצאתי 2 מקומות מאומתים באשדוד והסביבה');
+  assert.equal(replyLine(3, 'beer_sheva'), 'יש! 🎉 מצאתי לכם 3 מקומות מאומתים בבאר שבע. בואו נבחר:');
+  assert.equal(replyLine(1, 'ashdod'), 'יש! 🎉 מצאתי לכם מקום מאומת אחד באשדוד.');
+  assert.equal(replyLine(2, null), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
   assert.equal(replyLine(0, 'ashdod'), NO_MATCH);
 });
 
@@ -165,14 +165,14 @@ test('chat: "מוזיאון בבאר שבע" returns one verified museum in Beer
   const r = run({ message: 'מוזיאון בבאר שבע' }, extracted({ understood: true, category: 'museums', area: 'beer_sheva', keywords: ['מוזיאון'] }));
   const res = await r.promise;
   assert.equal(res.understood, true);
-  assert.equal(res.reply, 'מצאתי מקום מאומת אחד בבאר שבע');
+  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם מקום מאומת אחד בבאר שבע.');
   assert.deepEqual(res.places.map(p => p.name), ['מוזיאון א באר שבע']);
 });
 test('chat: chip category does not call the model', async () => {
   const r = run({ category: 'museums' }, null);
   const res = await r.promise;
   assert.equal(r.calls(), 0);
-  assert.equal(res.reply, 'מצאתי 2 מקומות מאומתים באשדוד והסביבה');
+  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
 });
 test('chat: area with no verified match returns the no-match line', async () => {
   const r = run({ message: 'תיאטרון בלטרון' }, extracted({ understood: true, category: 'theaters', area: 'latrun', keywords: [] }));
