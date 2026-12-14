@@ -3,5 +3,6 @@
   { "id": "nature_parks",   "label": "פארק או שמורת טבע" },
   { "id": "theaters",       "label": "תיאטרון" },
   { "id": "heritage_sites", "label": "אתר מורשת והיסטוריה" },
-  { "id": "leisure",        "label": "מקום בילוי ופנאי" }
+  { "id": "leisure",        "label": "מקום בילוי ופנאי" },
+  { "id": "food",           "label": "מקום אוכל" }
 ]

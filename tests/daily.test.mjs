@@ -107,6 +107,12 @@ test('daily: no verified place is a failure (409), so n8n sends the email', asyn
   assert.equal(db.logs.at(-1).success, false);
 });
 
+test('daily: food places are never the daily card (14.12.2026)', async () => {
+  const { runDaily } = await import('../lib/daily.js');
+  const db = fakeDb([place('food1', { category: 'food' }), place('food2', { category: 'food' })]);
+  await assert.rejects(runDaily({ date: D }, { db }), err => err.status === 409 && err.code === 'no_verified_place');
+});
+
 test('home: today card shows only a place still verified on that date', async () => {
   const { todayCardPlace } = await import('../lib/home.js');
   assert.equal(todayCardPlace(place('a'), D).id, 'a');

@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; }
 .tile--leisure { background: #FFF1DC; }
 .tile--theaters { background: #EFE6FA; }
 .tile--heritage_sites { background: #E8F2FE; }
+.tile--food { background: #E0F5F3; }
 
 .tag-today {
   background: #FFF1DC; color: #A15C00;
@@ -121,6 +122,19 @@ button.badge--button:hover { filter: brightness(0.97); }
 /* ---------- מדף ---------- */
 #shelf-section { margin-top: 28px; }
 .section-title { font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+/* Shelf filter (14.12.2026): two pill buttons, the pressed one is light blue */
+.shelf-filter { display: flex; gap: 8px; margin-bottom: 12px; }
+.shelf-filter[hidden], .shelf[hidden], .dots[hidden], .shelf-empty[hidden] { display: none; }
+.filter-btn {
+  position: relative; height: 36px; padding: 0 16px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+}
+/* 44px touch target around the 36px pill */
+.filter-btn::after { content: ''; position: absolute; inset: -4px 0; }
+.filter-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; font-weight: 700; }
+.filter-btn:hover { border-color: #0A57D0; }
+.shelf-empty { color: var(--muted); font-size: 16px; padding: 12px 0; }
 .shelf {
   display: flex; gap: 12px;
   overflow-x: auto; scroll-snap-type: x mandatory;

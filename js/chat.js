@@ -41,7 +41,7 @@ function add(node) {
 
 const botBubble = () => el('div', 'bubble bubble--bot');
 
-// The five category chips. A chip sends the category without text, so the model is not called.
+// The six category chips (food added 14.12.2026). A chip sends the category without text, so the model is not called.
 function chips() {
   const row = el('div', 'chips');
   row.setAttribute('role', 'group');

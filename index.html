@@ -20,6 +20,11 @@
 
     <section id="shelf-section" aria-labelledby="shelf-title" hidden>
       <h2 id="shelf-title" class="section-title">מקומות נוספים</h2>
+      <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
+        <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true">מקומות לבקר</button>
+        <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
+      </div>
+      <p id="shelf-empty" class="shelf-empty" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
       <div id="shelf" class="shelf" role="region" aria-labelledby="shelf-title" tabindex="0"></div>
       <div id="shelf-dots" class="dots" aria-hidden="true"></div>
     </section>

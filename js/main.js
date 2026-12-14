@@ -74,18 +74,54 @@ function showError() {
   todayBox.replaceChildren(box);
 }
 
+// The shelf filter (14.12.2026): "מקומות לבקר" shows everything except food, "אוכל" shows only food.
+// The server sends all shelf places once. The filter works on the screen, without another request.
+const FOOD = 'food';
+const filterBox = document.getElementById('shelf-filter');
+const shelfEmpty = document.getElementById('shelf-empty');
+let shelfPlaces = [];
+let shelfFilter = 'visit';
+const matchesFilter = p => (shelfFilter === 'food') === (p.category === FOOD);
+
+function setShelfPlaces(places) {
+  shelfPlaces = places;
+  // No food place at all: the filter is not shown, and the shelf is as before
+  filterBox.hidden = !places.some(p => p.category === FOOD);
+  if (filterBox.hidden) shelfFilter = 'visit';
+  if (places.length === 0) {
+    observer?.disconnect();
+    shelfSection.hidden = true;
+    return;
+  }
+  shelfSection.hidden = false;
+  renderShelf(places.filter(matchesFilter));
+}
+
+filterBox.addEventListener('click', e => {
+  const button = e.target.closest('[data-filter]');
+  if (!button || button.dataset.filter === shelfFilter) return;
+  shelfFilter = button.dataset.filter;
+  filterBox.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  renderShelf(shelfPlaces.filter(matchesFilter));
+  // The shelf starts again from its beginning (the right side)
+  shelf.scrollTo({ left: 0 });
+});
+
 // One dot per card. The dot of the card nearest the start (right side) of the view is "on".
 let observer = null;
 function renderShelf(places) {
   observer?.disconnect();
+  shelfEmpty.hidden = places.length > 0;
+  shelf.hidden = places.length === 0;
+  dots.hidden = places.length === 0;
   if (places.length === 0) {
-    shelfSection.hidden = true;
+    shelf.replaceChildren();
+    dots.replaceChildren();
     return;
   }
   const cards = places.map(p => renderCard(p, { variant: 'shelf' }));
   shelf.replaceChildren(...cards);
   dots.replaceChildren(...cards.map(() => el('span')));
-  shelfSection.hidden = false;
 
   const visible = new Set();
   const update = () => {
@@ -127,6 +163,16 @@ function renderCredits(places) {
       items.push(li);
       continue;
     }
+    // A food place (14.12.2026): a free Pexels photo of the style, not of the place itself
+    if (c.stock) {
+      const link = el('a', '', 'Pexels');
+      link.href = c.source_url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      li.append(`${p.name}: תמונה להמחשה, ${c.author}, `, link);
+      items.push(li);
+      continue;
+    }
     const link = el('a', '', 'Wikimedia Commons');
     link.href = c.source_url;
     link.target = '_blank';
@@ -164,7 +210,7 @@ async function load() {
     } else {
       showNoCard();
     }
-    renderShelf(data.shelf ?? []);
+    setShelfPlaces(data.shelf ?? []);
     renderCredits([...(data.today ? [data.today.place] : []), ...(data.shelf ?? [])]);
   } catch (err) {
     console.error(err);
