@@ -1,7 +1,7 @@
 // Tests for action "chat" (lib/chat.js). Run: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkChatInput, checkExtraction, filterPlaces, replyLine, runChat, fastExtract, NO_MATCH, MAX_PLACES } from '../lib/chat.js';
+import { checkChatInput, checkExtraction, filterPlaces, replyLine, runChat, fastExtract, NO_MATCH, MAX_PLACES, FOOD_REPLY, FOOD_NONE } from '../lib/chat.js';
 
 const today = new Date().toISOString().slice(0, 10);
 const old = '2020-01-01';
@@ -103,7 +103,7 @@ test('extraction: bad output is understood = false', () => {
 
 // ---------- fast path (no model) ----------
 test('fast path: category and area words are understood without the model', () => {
-  assert.deepEqual(fastExtract('מוזיאון בבאר שבע'), { understood: true, category: 'museums', area: 'beer_sheva', keywords: [], out_of_area: false });
+  assert.deepEqual(fastExtract('מוזיאון בבאר שבע'), { understood: true, category: 'museums', area: 'beer_sheva', keywords: [], out_of_area: false, food: false });
   assert.equal(fastExtract('תיאטרון באשקלון').category, 'theaters');
   assert.equal(fastExtract('תיאטרון באשקלון').area, 'ashkelon');
   assert.equal(fastExtract('בא לי הצגה').category, 'theaters');
@@ -210,4 +210,55 @@ test('chat: no answer ever contains a checked, unverified, unsafe, blocked or ol
   for (const bad of ['מוזיאון חסום', 'מוזיאון נבדק', 'מוזיאון ישן', 'מוזיאון לא מאומת', 'מוזיאון לא בטוח']) {
     assert.ok(!names.includes(bad), bad);
   }
+});
+
+// ---------- food request (14.12.2026) ----------
+const LEISURE_ROWS = [
+  ...ROWS,
+  place({ name: 'קולנוע בדוי אשדוד', category: 'leisure' }),
+  place({ name: 'באולינג בדוי נבדק', category: 'leisure', verification_level: 'checked' })
+];
+function runFood(body, extractResult) {
+  const f = fakeDb(LEISURE_ROWS);
+  let calls = 0;
+  const deps = { db: f.db, extract: async () => { calls++; return extractResult; } };
+  return { promise: runChat(body, deps), calls: () => calls };
+}
+
+test('food: fast path finds food words, "אוכל" alone goes to the model', () => {
+  assert.equal(fastExtract('מסעדה באשדוד').food, true);
+  assert.equal(fastExtract('מסעדה באשדוד').area, 'ashdod');
+  assert.equal(fastExtract('בא לי לאכול').food, true);
+  assert.equal(fastExtract('בית קפה').food, true);
+  assert.equal(fastExtract('מוזיאון').food, false);
+  assert.equal(fastExtract('מסעדה ומוזיאון'), null);
+  assert.equal(fastExtract('איפה אוכל לבלות'), null);
+});
+
+test('food: a simple food message needs no model call and shows verified leisure places', async () => {
+  const { promise, calls } = runFood({ message: 'מסעדה באשדוד' });
+  const res = await promise;
+  assert.equal(calls(), 0);
+  assert.equal(res.understood, true);
+  assert.equal(res.reply, FOOD_REPLY);
+  assert.deepEqual(res.places.map(p => p.name), ['קולנוע בדוי אשדוד']);
+});
+
+test('food: no verified leisure place in the area gives only the honest line', async () => {
+  const { promise } = runFood({ message: 'מסעדה בבאר שבע' });
+  const res = await promise;
+  assert.equal(res.reply, FOOD_NONE);
+  assert.deepEqual(res.places, []);
+});
+
+test('food: the model flag leads to the food reply, out of area still wins', async () => {
+  const req = o => extracted({ understood: true, category: null, area: null, keywords: [], out_of_area: false, food: true, ...o });
+  const a = runFood({ message: 'מה יש לאכול שטעים' }, req({}));
+  const resA = await a.promise;
+  assert.equal(a.calls(), 1);
+  assert.equal(resA.reply, FOOD_REPLY);
+  const b = runFood({ message: 'מסעדה טובה באילת' }, req({ out_of_area: true }));
+  assert.equal((await b.promise).reply, NO_MATCH);
+  assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [], out_of_area: false, food: true }).request.food, true);
+  assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [], out_of_area: false }).request.food, false);
 });
