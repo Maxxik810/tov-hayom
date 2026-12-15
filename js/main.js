@@ -1,5 +1,6 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists, imageCredit } from './lists.js';
+import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder } from './lists.js';
+import { filterShelf, chipValues } from './shelf-filter.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
@@ -83,7 +84,38 @@ const filterBox = document.getElementById('shelf-filter');
 const shelfEmpty = document.getElementById('shelf-empty');
 let shelfPlaces = [];
 let shelfFilter = 'visit';
-const matchesFilter = p => (shelfFilter === 'food') === (p.category === FOOD);
+// City and type chips (15.12.2026). 'all' = no limit. Works on the screen only, nothing is saved.
+const areasBox = document.getElementById('shelf-areas');
+const catsBox = document.getElementById('shelf-cats');
+let shelfArea = 'all';
+let shelfCat = 'all';
+const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
+const NO_MATCH = 'אין מקומות מאומתים שמתאימים לבחירה';
+
+function chipRow(box, values, current, labelOf, key) {
+  const all = ['all', ...values];
+  box.replaceChildren(...all.map(v => {
+    const b = el('button', 'filter-btn filter-btn--sm', v === 'all' ? 'הכל' : labelOf(v));
+    b.type = 'button';
+    b.dataset[key] = v;
+    b.setAttribute('aria-pressed', String(v === current));
+    return b;
+  }));
+  // One value only: the row adds nothing, so it is not shown
+  box.hidden = values.length < 2;
+}
+
+function refreshShelf() {
+  const areas = chipValues(shelfPlaces, shelfFilter, 'area', areaOrder());
+  if (!areas.includes(shelfArea)) shelfArea = 'all';
+  chipRow(areasBox, areas, shelfArea, areaLabel, 'area');
+  const cats = shelfFilter === 'food' ? [] : chipValues(shelfPlaces, shelfFilter, 'category', categoryOrder());
+  if (!cats.includes(shelfCat)) shelfCat = 'all';
+  chipRow(catsBox, cats, shelfCat, categoryShort, 'cat');
+  const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat });
+  shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
+  renderShelf(list);
+}
 
 function setShelfPlaces(places) {
   shelfPlaces = places;
@@ -96,7 +128,7 @@ function setShelfPlaces(places) {
     return;
   }
   shelfSection.hidden = false;
-  renderShelf(places.filter(matchesFilter));
+  refreshShelf();
 }
 
 filterBox.addEventListener('click', e => {
@@ -104,10 +136,23 @@ filterBox.addEventListener('click', e => {
   if (!button || button.dataset.filter === shelfFilter) return;
   shelfFilter = button.dataset.filter;
   filterBox.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  renderShelf(shelfPlaces.filter(matchesFilter));
+  refreshShelf();
   // The shelf starts again from its beginning (the right side)
   shelf.scrollTo({ left: 0 });
 });
+
+function onChip(box, key, set) {
+  box.addEventListener('click', e => {
+    const button = e.target.closest(`[data-${key}]`);
+    if (!button) return;
+    set(button.dataset[key]);
+    refreshShelf();
+    shelf.scrollTo({ left: 0 });
+    box.querySelector(`[data-${key}="${button.dataset[key]}"]`)?.focus();
+  });
+}
+onChip(areasBox, 'area', v => { shelfArea = v; });
+onChip(catsBox, 'cat', v => { shelfCat = v; });
 
 // One dot per card. The dot of the card nearest the start (right side) of the view is "on".
 let observer = null;

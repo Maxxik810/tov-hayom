@@ -134,6 +134,11 @@ button.badge--button:hover { filter: brightness(0.97); }
 .filter-btn::after { content: ''; position: absolute; inset: -4px 0; }
 .filter-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; font-weight: 700; }
 .filter-btn:hover { border-color: #0A57D0; }
+/* City and type chips (15.12.2026): smaller pills that wrap to the next line */
+.shelf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.shelf-chips[hidden] { display: none; }
+.filter-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.filter-btn--sm::after { inset: -6px 0; }
 .shelf-empty { color: var(--muted); font-size: 16px; padding: 12px 0; }
 .shelf {
   display: flex; gap: 12px;

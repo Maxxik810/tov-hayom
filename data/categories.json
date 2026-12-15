@@ -1,8 +1,8 @@
 [
-  { "id": "museums",        "label": "מוזיאון" },
-  { "id": "nature_parks",   "label": "פארק או שמורת טבע" },
-  { "id": "theaters",       "label": "תיאטרון" },
-  { "id": "heritage_sites", "label": "אתר מורשת והיסטוריה" },
-  { "id": "leisure",        "label": "מקום בילוי ופנאי" },
-  { "id": "food",           "label": "מקום אוכל" }
+  { "id": "museums",        "label": "מוזיאון", "short": "מוזיאונים" },
+  { "id": "nature_parks",   "label": "פארק או שמורת טבע", "short": "טבע ופארקים" },
+  { "id": "theaters",       "label": "תיאטרון", "short": "תיאטראות" },
+  { "id": "heritage_sites", "label": "אתר מורשת והיסטוריה", "short": "מורשת" },
+  { "id": "leisure",        "label": "מקום בילוי ופנאי", "short": "בילוי" },
+  { "id": "food",           "label": "מקום אוכל", "short": "אוכל" }
 ]

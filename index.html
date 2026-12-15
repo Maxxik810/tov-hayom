@@ -24,7 +24,9 @@
         <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true">מקומות לבקר</button>
         <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
       </div>
-      <p id="shelf-empty" class="shelf-empty" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
+      <div id="shelf-areas" class="shelf-chips" role="group" aria-label="סינון לפי עיר" hidden></div>
+      <div id="shelf-cats" class="shelf-chips" role="group" aria-label="סינון לפי סוג" hidden></div>
+      <p id="shelf-empty" class="shelf-empty" role="status" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
       <div id="shelf" class="shelf" role="region" aria-labelledby="shelf-title" tabindex="0"></div>
       <div id="shelf-dots" class="dots" aria-hidden="true"></div>
     </section>
