@@ -158,6 +158,13 @@ test('reply line: by count and area, "באשדוד והסביבה" when no area'
   assert.equal(replyLine(1, 'ashdod'), 'יש! 🎉 מצאתי לכם מקום מאומת אחד באשדוד.');
   assert.equal(replyLine(2, null), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
   assert.equal(replyLine(0, 'ashdod'), NO_MATCH);
+  // No area named: the words follow the places found
+  const A = { area: 'ashdod' }, G = { area: 'gedera' }, B = { area: 'beer_sheva' };
+  assert.equal(replyLine(2, null, [A, A]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד. בואו נבחר:');
+  assert.equal(replyLine(2, null, [G, B]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים בסביבה. בואו נבחר:');
+  assert.equal(replyLine(1, null, [G]), 'יש! 🎉 מצאתי לכם מקום מאומת אחד בסביבה.');
+  assert.equal(replyLine(2, null, [A, G]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
+  assert.equal(replyLine(2, 'ashkelon', [A, G]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשקלון. בואו נבחר:');
 });
 
 // ---------- the whole action ----------
