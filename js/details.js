@@ -24,7 +24,8 @@ const ICONS = {
   star: [['path', { d: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z' }]],
   flag: [['path', { d: 'M5 21V4' }], ['path', { d: 'M5 4h11l-2 4 2 4H5' }]],
   pin: [['path', { d: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' }], ['circle', { cx: 12, cy: 9.5, r: 2.5 }]],
-  nav: [['path', { d: 'M3 11 21 3l-8 18-2-8z' }]]
+  nav: [['path', { d: 'M3 11 21 3l-8 18-2-8z' }]],
+  shield: [['path', { d: 'M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z' }], ['path', { d: 'm9 12 2 2 4-4' }]]
 };
 function icon(name) {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -114,6 +115,36 @@ function navButtons(place) {
   return box;
 }
 
+// "Why trust?" (15.12.2026): the official source, the check date and a link to the official site.
+// All three already sit in the table. Missing parts show "אין לנו מידע", never a guess.
+export function trustBox(place) {
+  const box = el('section', 'trust');
+  box.setAttribute('aria-labelledby', 'trust-title');
+  const head = el('div', 'trust__head');
+  const svg = icon('shield');
+  svg.setAttribute('aria-hidden', 'true');
+  const title = el('h3', 'trust__title', 'למה לסמוך?');
+  title.id = 'trust-title';
+  head.append(svg, title);
+  box.append(head);
+
+  const source = el('p', 'trust__line', 'בדקנו מול: ');
+  source.append(place.verification_source ? el('strong', '', place.verification_source) : noInfo());
+  const date = el('p', 'trust__line', 'שעות הפתיחה הושוו למקור ב-');
+  date.append(place.last_verified_at ? formatDate(place.last_verified_at) : noInfo());
+  box.append(source, date);
+
+  if (place.source_url) {
+    const a = el('a', 'trust__link', 'לאתר הרשמי');
+    a.href = place.source_url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', `לאתר הרשמי של ${place.name}, נפתח בחלון חדש`);
+    box.append(a);
+  }
+  return box;
+}
+
 async function loadRating(place, valueBox, id) {
   let view;
   try {
@@ -153,7 +184,8 @@ export function openDetails(place, from) {
   flag.setAttribute('aria-hidden', 'true');
   report.append(flag, el('span', '', 'דווחו על טעות'));
   const nav = navButtons(place);
-  const details = nav ? [head, rows, nav, report] : [head, rows, report];
+  const trust = trustBox(place);
+  const details = nav ? [head, rows, trust, nav, report] : [head, rows, trust, report];
   const backToDetails = () => {
     body.replaceChildren(...details);
     report.focus();
