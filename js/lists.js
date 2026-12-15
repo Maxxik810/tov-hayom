@@ -5,6 +5,10 @@ let credits = new Map(); // image_file -> { author, license, source_url }
 
 export async function loadLists() {
   if (lists) return lists;
+  // All five files at once (Lighthouse, 15.12.2026): the photo credits used to wait for the other four
+  const creditsReq = fetch('data/image-credits.json')
+    .then(res => (res.ok ? res.json() : null))
+    .catch(() => null);
   const [categories, areas, levels, tags] = await Promise.all(
     files.map(async name => {
       const res = await fetch(`data/${name}.json`);
@@ -15,10 +19,8 @@ export async function loadLists() {
   const byId = list => new Map(list.map(item => [item.id, item]));
   lists = { categories: byId(categories), areas: byId(areas), levels: byId(levels), tags: byId(tags) };
   // A photo is shown only when its source is known. If this file is missing, every card shows its tile.
-  try {
-    const res = await fetch('data/image-credits.json');
-    if (res.ok) credits = new Map(Object.entries(await res.json()));
-  } catch { /* tiles only */ }
+  const creditData = await creditsReq;
+  if (creditData) credits = new Map(Object.entries(creditData));
   return lists;
 }
 

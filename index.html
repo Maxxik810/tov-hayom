@@ -7,6 +7,22 @@
   <meta name="description" content="כל יום מקום אחד מאומת, עם תג אימות ותאריך בדיקה.">
   <link rel="preload" href="fonts/varela-round-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <!-- Ask for everything the first screen needs at once, not one file after another (Lighthouse, 15.12.2026) -->
+  <link rel="preload" href="/api/trip?action=home" as="fetch" crossorigin>
+  <link rel="preload" href="data/categories.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/areas.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/verification-levels.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/tags.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/image-credits.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/lists.js">
+  <link rel="modulepreload" href="js/card.js">
+  <link rel="modulepreload" href="js/badge.js">
+  <link rel="modulepreload" href="js/shelf-filter.js">
+  <link rel="modulepreload" href="js/surprise.js">
+  <link rel="modulepreload" href="js/details.js">
+  <link rel="modulepreload" href="js/pair.js">
+  <link rel="modulepreload" href="js/plan.js">
+  <link rel="modulepreload" href="js/report.js">
 </head>
 <body>
   <header class="topbar">
