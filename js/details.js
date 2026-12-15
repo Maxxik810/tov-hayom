@@ -3,7 +3,8 @@
 // Every text from the data goes in with textContent only.
 import { areaLabel, formatDate } from './lists.js';
 import { renderBadge } from './badge.js';
-import { metaText } from './card.js';
+import { metaText, foodRow } from './card.js';
+import { foodNear } from './pair.js';
 import { renderReportForm } from './report.js';
 
 const dialog = document.getElementById('details');
@@ -185,7 +186,16 @@ export function openDetails(place, from) {
   report.append(flag, el('span', '', 'דווחו על טעות'));
   const nav = navButtons(place);
   const trust = trustBox(place);
-  const details = nav ? [head, rows, trust, nav, report] : [head, rows, trust, report];
+  const details = nav ? [head, rows, trust, nav] : [head, rows, trust];
+  // "And then, to eat" (15.12.2026): follows the place the user opened now
+  const food = foodNear(place);
+  if (food) {
+    const next = foodRow(food);
+    next.removeAttribute('data-details');
+    next.addEventListener('click', () => openDetails(food, opener));
+    details.push(next);
+  }
+  details.push(report);
   const backToDetails = () => {
     body.replaceChildren(...details);
     report.focus();

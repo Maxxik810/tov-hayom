@@ -245,6 +245,21 @@ button.badge--button:hover { filter: brightness(0.97); }
 .level-name { font-weight: 700; }
 .level-text { font-size: 14px; color: var(--text-2); line-height: 1.4; }
 
+/* ---------- ואחרי זה לאכול (15.12.2026) ---------- */
+.food-next {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  margin-top: 8px; padding: 10px 12px; min-height: 56px;
+  background: #E0F5F3; border: 1px solid #B5E3DE; border-radius: 14px;
+  text-align: start; color: var(--text); font: inherit; cursor: pointer;
+}
+.food-next:hover { border-color: var(--blue); }
+.food-next__icon { font-size: 22px; flex: none; }
+.food-next__text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.food-next__label { font-size: 13px; color: var(--text-2); font-weight: 700; }
+.food-next__name { font-size: 15px; font-weight: 700; }
+.food-next .badge { pointer-events: none; }
+.sheet__body > .food-next { margin: 14px 0 0; }
+
 /* ---------- למה לסמוך? (15.12.2026) ---------- */
 .trust {
   margin: 4px 0 14px; padding: 14px 16px; border-radius: 14px;

@@ -52,6 +52,22 @@ function media(place, { eager }) {
   return box;
 }
 
+// "And then, to eat" (15.12.2026): a small button under today's card and in place details.
+// It opens the details of a verified food place in the same area. Text goes in with textContent only.
+export function foodRow(food) {
+  const row = el('button', 'food-next');
+  row.type = 'button';
+  row.dataset.details = '';
+  row.dataset.foodId = food.id;
+  const icon = el('span', 'food-next__icon', '🍽️');
+  icon.setAttribute('aria-hidden', 'true');
+  const text = el('span', 'food-next__text');
+  text.append(el('span', 'food-next__label', 'ואחרי זה לאכול'), el('span', 'food-next__name', `${food.name} · ${areaLabel(food.area)}`));
+  row.append(icon, text, renderBadge(food.verification_level));
+  row.setAttribute('aria-label', `ואחרי זה לאכול: ${food.name}, ${areaLabel(food.area)}, מקום אוכל מאומת. לפרטים`);
+  return row;
+}
+
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
 
 // The backup sentence from lib/template.js: "{name}, {category} {in_area}". It is not written by AI.

@@ -2,6 +2,8 @@
 import { loadLists, imageCredit } from './lists.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
+import { setFoodPlaces, foodNear } from './pair.js';
+import { foodRow } from './card.js';
 
 const todayBox = document.getElementById('today');
 const shelfSection = document.getElementById('shelf-section');
@@ -205,8 +207,12 @@ async function load() {
     placesById = new Map((data.shelf ?? []).map(p => [p.id, p]));
     if (data.today) placesById.set(data.today.place.id, data.today.place);
 
+    setFoodPlaces(data.shelf ?? [], data.date);
     if (data.today) {
-      todayBox.replaceChildren(renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence }));
+      const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });
+      const food = foodNear(data.today.place);
+      if (food) card.querySelector('.card__body').append(foodRow(food));
+      todayBox.replaceChildren(card);
     } else {
       showNoCard();
     }
@@ -223,7 +229,8 @@ async function load() {
 // "לפרטים" on today's card, or a shelf card, opens place details
 main.addEventListener('click', e => {
   const button = e.target.closest('[data-details]');
-  const place = placesById.get(button?.closest('[data-place-id]')?.dataset.placeId);
+  const id = button?.dataset.foodId || button?.closest('[data-place-id]')?.dataset.placeId;
+  const place = placesById.get(id);
   if (place) openDetails(place, button);
 });
 
