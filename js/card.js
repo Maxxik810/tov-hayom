@@ -44,7 +44,7 @@ function media(place, { eager }) {
     img.alt = `איור: ${img.alt}`;
     box.append(el('span', 'card__illus', 'איור'));
   }
-  // A food place: a free photo that shows the style, not the place itself (14.12.2026)
+  // A free stock photo that shows the style, not the place itself (food 14.12.2026, two leisure places 15.12.2026)
   if (imageCredit(place.image_file).stock) {
     img.alt = `תמונה להמחשה: ${img.alt}`;
     box.append(el('span', 'card__illus', 'תמונה להמחשה'));

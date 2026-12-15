@@ -163,7 +163,7 @@ function renderCredits(places) {
       items.push(li);
       continue;
     }
-    // A food place (14.12.2026): a free Pexels photo of the style, not of the place itself
+    // A stock photo (food 14.12.2026, two leisure places 15.12.2026): a free Pexels photo of the style, not of the place itself
     if (c.stock) {
       const link = el('a', '', 'Pexels');
       link.href = c.source_url;
