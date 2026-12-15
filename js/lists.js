@@ -26,6 +26,7 @@ const label = (map, id) => map?.get(id)?.label ?? id;
 
 export const categoryLabel = id => label(lists?.categories, id);
 export const categoryShort = id => lists?.categories?.get(id)?.short ?? categoryLabel(id);
+export const indoorCategories = () => new Set([...(lists?.categories.values() ?? [])].filter(c => c.indoor).map(c => c.id));
 export const areaOrder = () => [...(lists?.areas.keys() ?? [])];
 export const categoryOrder = () => [...(lists?.categories.keys() ?? [])];
 export const areaLabel = id => label(lists?.areas, id);

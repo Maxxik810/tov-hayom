@@ -1,8 +1,8 @@
 [
-  { "id": "museums",        "label": "מוזיאון", "short": "מוזיאונים" },
-  { "id": "nature_parks",   "label": "פארק או שמורת טבע", "short": "טבע ופארקים" },
-  { "id": "theaters",       "label": "תיאטרון", "short": "תיאטראות" },
-  { "id": "heritage_sites", "label": "אתר מורשת והיסטוריה", "short": "מורשת" },
-  { "id": "leisure",        "label": "מקום בילוי ופנאי", "short": "בילוי" },
-  { "id": "food",           "label": "מקום אוכל", "short": "אוכל" }
+  { "id": "museums",        "label": "מוזיאון", "short": "מוזיאונים", "indoor": true },
+  { "id": "nature_parks",   "label": "פארק או שמורת טבע", "short": "טבע ופארקים", "indoor": false },
+  { "id": "theaters",       "label": "תיאטרון", "short": "תיאטראות", "indoor": true },
+  { "id": "heritage_sites", "label": "אתר מורשת והיסטוריה", "short": "מורשת", "indoor": false },
+  { "id": "leisure",        "label": "מקום בילוי ופנאי", "short": "בילוי", "indoor": true },
+  { "id": "food",           "label": "מקום אוכל", "short": "אוכל", "indoor": true }
 ]

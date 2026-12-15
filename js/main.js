@@ -1,6 +1,6 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder } from './lists.js';
-import { filterShelf, chipValues } from './shelf-filter.js';
+import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories } from './lists.js';
+import { filterShelf, chipValues, typeChips, RAINY } from './shelf-filter.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
@@ -109,10 +109,11 @@ function refreshShelf() {
   const areas = chipValues(shelfPlaces, shelfFilter, 'area', areaOrder());
   if (!areas.includes(shelfArea)) shelfArea = 'all';
   chipRow(areasBox, areas, shelfArea, areaLabel, 'area');
-  const cats = shelfFilter === 'food' ? [] : chipValues(shelfPlaces, shelfFilter, 'category', categoryOrder());
+  const indoor = indoorCategories();
+  const cats = typeChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
-  chipRow(catsBox, cats, shelfCat, categoryShort, 'cat');
-  const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat });
+  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? '☔ יום גשום' : categoryShort(id)), 'cat');
+  const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor });
   shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
 }

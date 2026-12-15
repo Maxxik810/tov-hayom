@@ -1,14 +1,32 @@
 // Shelf filter by city and type (15.12.2026). Pure functions, so tests run them without a browser.
 // kind: 'visit' | 'food'. area / category: an id, or 'all'.
+// category 'rainy' ("יום גשום", 15.12.2026): only places whose type is indoor (data/categories.json "indoor").
+// It is a choice the user makes. By default nothing is hidden.
 const FOOD = 'food';
 
 export const matchesKind = (p, kind) => (kind === 'food') === (p.category === FOOD);
 
-export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all' } = {}) {
+export const RAINY = 'rainy';
+
+const matchesCategory = (p, category, indoor) =>
+  category === 'all' || (category === RAINY ? indoor.has(p.category) : p.category === category);
+
+export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set() } = {}) {
   return places.filter(p =>
     matchesKind(p, kind) &&
     (area === 'all' || p.area === area) &&
-    (kind === 'food' || category === 'all' || p.category === category));
+    (kind === 'food' || matchesCategory(p, category, indoor)));
+}
+
+// The type chips for the chosen city only (fix 15.12.2026: no type that has no place there).
+// "יום גשום" is added only when the city has both indoor and outdoor places, so it changes something.
+export function typeChips(places, { kind, area, order, indoor }) {
+  if (kind === 'food') return [];
+  const here = filterShelf(places, { kind, area });
+  const types = chipValues(here, kind, 'category', order);
+  const hasIn = here.some(p => indoor.has(p.category));
+  const hasOut = here.some(p => !indoor.has(p.category));
+  return hasIn && hasOut ? [...types, RAINY] : types;
 }
 
 // The chips to show: only values that have at least one place in the chosen kind, in a fixed order.
