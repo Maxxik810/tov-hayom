@@ -283,3 +283,42 @@ test('food: the model flag leads to food places, out of area still wins', async 
   assert.equal(checkExtraction({ understood: true, category: 'food', area: 'none', keywords: [], out_of_area: false, food: false }).request.food, true);
   assert.equal(checkExtraction({ understood: true, category: 'none', area: 'none', keywords: [], out_of_area: false }).request.food, false);
 });
+
+// ---------- name fallback (15.12.2026) ----------
+const NAME_ROWS = [
+  place({ name: 'דילנד אשקלון', category: 'leisure', area: 'ashkelon' }),
+  place({ name: "ג'פניקה סטאר סנטר", category: 'food', area: 'ashdod' }),
+  place({ name: "נינג'ה סטאר אשדוד", category: 'leisure' }),
+  place({ name: 'קפה קפה גדרה', category: 'food', area: 'gedera' }),
+  place({ name: 'דילנד ישן', category: 'leisure', area: 'ashkelon', last_verified_at: old })
+];
+function runNames(message, extractResult) {
+  const f = fakeDb(NAME_ROWS);
+  let calls = 0;
+  const deps = { db: f.db, extract: async () => { calls++; return extractResult; } };
+  return { promise: runChat({ message }, deps), calls: () => calls };
+}
+const notUnderstoodResult = extracted({ understood: false, category: null, area: null, keywords: [], out_of_area: false, food: false });
+
+test('name fallback: a bare business name the model did not understand shows the place', async () => {
+  const res = await runNames('דילנד', notUnderstoodResult).promise;
+  assert.equal(res.understood, true);
+  assert.deepEqual(res.places.map(p => p.name), ['דילנד אשקלון']);
+  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם מקום מאומת אחד בסביבה.');
+});
+test('name fallback: works with a prefix and a geresh', async () => {
+  const r1 = await runNames('בדילנד', notUnderstoodResult).promise;
+  assert.deepEqual(r1.places.map(p => p.name), ['דילנד אשקלון']);
+  const r2 = await runNames("ג'פניקה", notUnderstoodResult).promise;
+  assert.deepEqual(r2.places.map(p => p.name), ["ג'פניקה סטאר סנטר"]);
+});
+test('name fallback: general words and unrelated messages stay "not understood"', async () => {
+  for (const m of ['קפה', 'סטאר', 'מה מזג האוויר מחר', 'תכתוב לי שיר']) {
+    const res = await runNames(m, notUnderstoodResult).promise;
+    assert.equal(res.understood, false, m);
+  }
+});
+test('name fallback: an old (not verified) place is never shown', async () => {
+  const res = await runNames('ישן', notUnderstoodResult).promise;
+  assert.equal(res.understood, false);
+});
