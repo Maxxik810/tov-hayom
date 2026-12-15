@@ -24,16 +24,18 @@ export function tileEl(place) {
 }
 
 // The photo comes from img/places/. Fixed width and height, so the page does not jump while it loads.
-// Small WebP copies (480 and 960 pixels wide) sit in img/places/480/ and img/places/960/, so the phone
+// Small WebP copies (320, 480, 720 and 960 pixels wide) sit in img/places/<width>/, so the phone
 // downloads only the size it shows (Lighthouse, 15.12.2026). The original stays as the fallback.
 const SIZES = {
   today: '(max-width: 480px) calc(100vw - 32px), 448px',
   shelf: '(max-width: 480px) 42vw, 190px'
 };
 
+export const WIDTHS = [320, 480, 720, 960];
+
 export function imageSrcset(file) {
   const stem = file.replace(/\.(jpg|webp)$/, '');
-  return `img/places/480/${stem}.webp 480w, img/places/960/${stem}.webp 960w`;
+  return WIDTHS.map(w => `img/places/${w}/${stem}.webp ${w}w`).join(', ');
 }
 
 export function media(place, { eager, size = 'today' }) {
