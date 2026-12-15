@@ -2,6 +2,7 @@
 // Every text from the data goes in with textContent only.
 import { categoryLabel, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
 import { renderBadge } from './badge.js';
+import { openState } from './open-days.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -111,6 +112,15 @@ export function tagsEl(place, { full = false } = {}) {
   return box;
 }
 
+// "פתוח היום / סגור היום" (15.12.2026). The date is the Israel date from the server (data.date).
+let todayDate = '';
+export const setTodayDate = d => { todayDate = d ?? ''; };
+export function openEl(place) {
+  const state = openState(place, todayDate);
+  if (!state) return null;
+  return el('span', `open-pill open-pill--${state}`, state === 'open' ? 'פתוח היום' : 'סגור היום');
+}
+
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
 
 // The backup sentence from lib/template.js: "{name}, {category} {in_area}". It is not written by AI.
@@ -135,6 +145,8 @@ export function renderCard(place, { variant, sentence = '' }) {
     );
     const tags = tagsEl(place);
     if (tags) body.insertBefore(tags, check);
+    const open = openEl(place);
+    if (open) check.append(open);
     if (sentence && !isTemplateSentence(place, sentence)) {
       body.append(el('p', 'caption card__ai-note', 'המשפט נוסח בעזרת בינה מלאכותית'));
     }
@@ -158,6 +170,8 @@ export function renderCard(place, { variant, sentence = '' }) {
     renderBadge(place.verification_level),
     el('span', 'caption', `נבדק: ${date}`)
   );
+  const open = openEl(place);
+  if (open) label.append(open);
   const tags = tagsEl(place);
   if (tags) label.append(tags);
   card.append(media(place, { eager: false, size: 'shelf' }), label);

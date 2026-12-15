@@ -2,7 +2,7 @@
 import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
 import { filterShelf, chipValues, typeChips, tagChips, RAINY } from './shelf-filter.js';
 import { openSurprise } from './surprise.js';
-import { renderCard } from './card.js';
+import { renderCard, setTodayDate } from './card.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
 import { foodRow } from './card.js';
@@ -268,6 +268,7 @@ async function load() {
     placesById = new Map((data.shelf ?? []).map(p => [p.id, p]));
     if (data.today) placesById.set(data.today.place.id, data.today.place);
 
+    setTodayDate(data.date);
     setFoodPlaces(data.shelf ?? [], data.date);
     if (data.today) {
       const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });

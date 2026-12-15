@@ -3,7 +3,7 @@
 // Every text from the data goes in with textContent only.
 import { areaLabel, formatDate } from './lists.js';
 import { renderBadge } from './badge.js';
-import { metaText, foodRow, tagsEl } from './card.js';
+import { metaText, foodRow, tagsEl, openEl } from './card.js';
 import { foodNear } from './pair.js';
 import { renderReportForm } from './report.js';
 
@@ -170,6 +170,8 @@ export function openDetails(place, from) {
   check.append(renderBadge(place.verification_level, { interactive: true }),
     el('span', 'caption', `נבדק לאחרונה: ${formatDate(place.last_verified_at)}`));
   head.append(title, el('p', 'card__meta', metaText(place)), check);
+  const open = openEl(place);
+  if (open) check.append(open);
   const tags = tagsEl(place, { full: true });
   if (tags) head.append(tags);
 

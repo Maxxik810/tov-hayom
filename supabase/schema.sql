@@ -22,6 +22,7 @@ create table public.places (
   image_file          text,
   reports             jsonb not null default '[]'::jsonb,
   tags                text[] not null default '{}',
+  open_days           smallint[],
   updated_at          timestamptz not null default now(),
 
   constraint places_level_check
@@ -40,6 +41,8 @@ create table public.places (
     check (source_url is null or source_url ~ '^https://'),
   constraint places_tags_check
     check (tags <@ array['family','free','accessible']::text[]),
+  constraint places_open_days_check
+    check (open_days is null or (cardinality(open_days) between 1 and 7 and open_days <@ array[0,1,2,3,4,5,6]::smallint[])),
   constraint places_reports_array_check
     check (jsonb_typeof(reports) = 'array')
 );

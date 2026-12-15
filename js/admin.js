@@ -319,6 +319,7 @@ function openEdit(id) {
   $('f-image').value = place.image_file ?? '';
   $('f-url').value = place.source_url ?? '';
   renderTagChecks(place.tags ?? []);
+  renderDayChecks(place.open_days);
   // "נבדק היום" needs the date from admin_list. Without it: disabled, type the date by hand.
   $('f-today').disabled = !state.date;
   renderReports(place);
@@ -346,6 +347,25 @@ function renderTagChecks(selected) {
   }));
 }
 
+// Opening days (15.12.2026): 0 = Sunday ... 6 = Saturday. Nothing checked = unknown (null).
+const DAY_NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+function renderDayChecks(days) {
+  const set = Array.isArray(days) ? days.map(Number) : [];
+  $('f-days').replaceChildren(...DAY_NAMES.map((name, i) => {
+    const label = el('label', 'tags-check');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = String(i);
+    input.checked = set.includes(i);
+    label.append(input, document.createTextNode(` ${name}`));
+    return label;
+  }));
+}
+function readDays() {
+  const days = [...$('f-days').querySelectorAll('input:checked')].map(i => Number(i.value));
+  return days.length === 0 ? null : days;
+}
+
 const closeEdit = () => { editingId = null; editDialog.close(); };
 $('edit-close').addEventListener('click', closeEdit);
 $('edit-cancel').addEventListener('click', closeEdit);
@@ -368,7 +388,8 @@ function readForm() {
     google_place_id: textOrNull($('f-gplace').value),
     image_file: textOrNull($('f-image').value),
     source_url: textOrNull($('f-url').value),
-    tags: [...$('f-tags').querySelectorAll('input:checked')].map(i => i.value)
+    tags: [...$('f-tags').querySelectorAll('input:checked')].map(i => i.value),
+    open_days: readDays()
   };
 
   if (!fields.name) {
