@@ -12,7 +12,7 @@ function el(tag, className, text) {
 
 // Category tile with its icon. It shows when there is no photo, when the photo has no recorded
 // source, or when the photo file does not load.
-function tileEl(place) {
+export function tileEl(place) {
   const tile = el('div', `tile tile--${place.category}`);
   tile.setAttribute('aria-hidden', 'true');
   const img = el('img');
@@ -24,7 +24,7 @@ function tileEl(place) {
 }
 
 // The photo comes from img/places/. Fixed width and height, so the page does not jump while it loads.
-function media(place, { eager }) {
+export function media(place, { eager }) {
   const box = el('div', 'card__media');
   if (!imageCredit(place.image_file)) {
     box.append(tileEl(place));

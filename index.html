@@ -54,6 +54,20 @@
     <div class="sheet__body"></div>
   </dialog>
 
+  <dialog id="surprise-dialog" class="sheet sheet--surprise" aria-labelledby="surprise-title">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button type="button" class="close-btn" aria-label="סגירה">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="surprise-title" class="sheet__title">🎲 הפתיעו אותי</h2>
+    <div class="reel" aria-hidden="true"></div>
+    <p class="reel__result" role="status"></p>
+    <div class="reel__actions" hidden>
+      <button type="button" class="btn btn--primary reel__details">לפרטים</button>
+      <button type="button" class="btn btn--secondary reel__again">🎲 עוד פעם</button>
+    </div>
+  </dialog>
+
   <dialog id="level-info" class="sheet" aria-labelledby="level-info-title">
     <div class="sheet__handle" aria-hidden="true"></div>
     <button type="button" class="close-btn" aria-label="סגירה">

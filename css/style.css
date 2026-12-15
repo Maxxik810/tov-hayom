@@ -132,6 +132,20 @@ button.badge--button:hover { filter: brightness(0.97); }
 }
 .surprise-btn:hover { border-color: #A15C00; }
 .surprise-btn:disabled { opacity: .5; cursor: default; }
+/* Surprise reel (15.12.2026) */
+.sheet--surprise .sheet__title { margin-bottom: 12px; }
+.reel { min-height: 300px; display: flex; flex-direction: column; gap: 8px; }
+.reel__card { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface); }
+.reel__card .card__media { aspect-ratio: 16 / 9; }
+.reel__card--final { border-color: #F3C98B; box-shadow: var(--shadow-md); animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(.92); opacity: .4; } }
+.reel__body { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.reel__name { font-size: 20px; font-weight: 800; }
+.reel__tada { font-size: 18px; font-weight: 800; color: #A15C00; }
+.reel__result { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.reel__actions { display: flex; gap: 8px; margin-top: 14px; }
+.reel__actions[hidden] { display: none; }
+.reel__actions .btn { flex: 1 1 0; }
 /* Shelf filter (14.12.2026): two pill buttons, the pressed one is light blue */
 .shelf-filter { display: flex; gap: 8px; margin-bottom: 12px; }
 .shelf-filter[hidden], .shelf[hidden], .dots[hidden], .shelf-empty[hidden] { display: none; }
@@ -400,6 +414,7 @@ button.badge--button:hover { filter: brightness(0.97); }
   .typing span { animation: none; }
   .sheet[open] { animation: none; }
   .dots span { transition: none; }
+  .reel__card--final { animation: none; }
 }
 
 /* ======================================================================

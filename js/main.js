@@ -1,6 +1,7 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
 import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories } from './lists.js';
-import { filterShelf, chipValues, typeChips, RAINY, pickSurprise } from './shelf-filter.js';
+import { filterShelf, chipValues, typeChips, RAINY } from './shelf-filter.js';
+import { openSurprise } from './surprise.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
@@ -93,13 +94,7 @@ const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
 // "הפתיעו אותי" (15.12.2026): opens a random verified place from the shelf as it is filtered now
 const surpriseBtn = document.getElementById('surprise');
 let shownPlaces = [];
-let lastSurprise = null;
-surpriseBtn.addEventListener('click', () => {
-  const place = pickSurprise(shownPlaces, lastSurprise);
-  if (!place) return;
-  lastSurprise = place.id;
-  openDetails(place, surpriseBtn);
-});
+surpriseBtn.addEventListener('click', () => openSurprise(() => shownPlaces, surpriseBtn));
 const NO_MATCH = 'אין מקומות מאומתים שמתאימים לבחירה';
 
 function chipRow(box, values, current, labelOf, key) {

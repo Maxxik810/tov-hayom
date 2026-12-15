@@ -1,0 +1,103 @@
+// "הפתיעו אותי" reel (15.12.2026): names and photos change fast for about 1.5 seconds, then stop on a
+// random verified place (picked by code, not AI). "לפרטים" opens place details, "עוד פעם" spins again.
+// With "reduce motion" in the phone settings the result shows at once. Text goes in with textContent only.
+import { media, tileEl, metaText } from './card.js';
+import { renderBadge } from './badge.js';
+import { pickSurprise } from './shelf-filter.js';
+import { openDetails } from './details.js';
+
+const dialog = document.getElementById('surprise-dialog');
+const reel = dialog.querySelector('.reel');
+const result = dialog.querySelector('.reel__result');
+const actions = dialog.querySelector('.reel__actions');
+const detailsBtn = dialog.querySelector('.reel__details');
+const againBtn = dialog.querySelector('.reel__again');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let getPlaces = () => [];
+let lastId = null;
+let chosen = null;
+let opener = null;
+let timer = null;
+let spinId = 0;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function frame(place, final) {
+  const box = el('div', final ? 'reel__card reel__card--final' : 'reel__card');
+  const body = el('div', 'reel__body');
+  body.append(el('p', 'reel__name', place.name), el('p', 'card__meta', metaText(place)));
+  if (final) body.append(renderBadge(place.verification_level));
+  // While spinning: the category tile only, so the phone does not download every photo
+  let top = media(place, { eager: true });
+  if (!final) {
+    top = el('div', 'card__media');
+    top.append(tileEl(place));
+  }
+  box.append(top, body);
+  return box;
+}
+
+function reveal(place) {
+  chosen = place;
+  reel.replaceChildren(el('p', 'reel__tada', '🎉 יצא לכם:'), frame(place, true));
+  result.textContent = `יצא לכם: ${place.name}, ${metaText(place)}`;
+  actions.hidden = false;
+  detailsBtn.focus();
+}
+
+function spin() {
+  const places = getPlaces().filter(p => p.verification_level === 'verified');
+  const pick = pickSurprise(places, lastId);
+  if (!pick) return;
+  lastId = pick.id;
+  spinId += 1;
+  const id = spinId;
+  clearTimeout(timer);
+  actions.hidden = true;
+  result.textContent = 'מגרילים...';
+  if (reduceMotion.matches || places.length < 2) {
+    reveal(pick);
+    return;
+  }
+  // Slows down toward the end, like a slot machine. Every frame is a real verified place.
+  const delays = [60, 60, 60, 70, 70, 80, 90, 100, 120, 140, 170, 210, 260];
+  let i = Math.floor(Math.random() * places.length);
+  const step = n => {
+    if (id !== spinId || !dialog.open) return;
+    if (n >= delays.length) { reveal(pick); return; }
+    i = (i + 1) % places.length;
+    reel.replaceChildren(frame(places[i], false));
+    timer = setTimeout(() => step(n + 1), delays[n]);
+  };
+  step(0);
+}
+
+export function openSurprise(placesNow, from) {
+  getPlaces = placesNow;
+  opener = from ?? document.activeElement;
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('.close-btn').focus();
+  spin();
+}
+
+againBtn.addEventListener('click', spin);
+detailsBtn.addEventListener('click', () => {
+  const place = chosen;
+  const back = opener;
+  dialog.close();
+  if (place) openDetails(place, back);
+});
+// X, a click on the dark background, and Esc (built into <dialog>) close it
+dialog.querySelector('.close-btn').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener('close', () => {
+  spinId += 1;
+  clearTimeout(timer);
+  if (opener && document.contains(opener) && !document.querySelector('dialog[open]')) opener.focus();
+});

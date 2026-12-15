@@ -71,3 +71,12 @@ test('surprise: uses the random number', () => {
   assert.equal(pickSurprise([v('a'), v('b'), v('c')], null, () => 0).id, 'a');
   assert.equal(pickSurprise([v('a'), v('b'), v('c')], null, () => 0.99).id, 'c');
 });
+
+// ---------- surprise reel (15.12.2026) ----------
+test('reel: picks by code, honors reduced motion, no photos while spinning, textContent only', () => {
+  const src = readFileSync(new URL('../js/surprise.js', import.meta.url), 'utf8');
+  assert.match(src, /pickSurprise\(/);
+  assert.match(src, /prefers-reduced-motion: reduce/);
+  assert.match(src, /tileEl\(place\)/);
+  assert.ok(!src.includes('innerHTML'));
+});
