@@ -24,20 +24,45 @@ export function tileEl(place) {
 }
 
 // The photo comes from img/places/. Fixed width and height, so the page does not jump while it loads.
-export function media(place, { eager }) {
+// Small WebP copies (480 and 960 pixels wide) sit in img/places/480/ and img/places/960/, so the phone
+// downloads only the size it shows (Lighthouse, 15.12.2026). The original stays as the fallback.
+const SIZES = {
+  today: '(max-width: 480px) calc(100vw - 32px), 448px',
+  shelf: '(max-width: 480px) 42vw, 190px'
+};
+
+export function imageSrcset(file) {
+  const stem = file.replace(/\.(jpg|webp)$/, '');
+  return `img/places/480/${stem}.webp 480w, img/places/960/${stem}.webp 960w`;
+}
+
+export function media(place, { eager, size = 'today' }) {
   const box = el('div', 'card__media');
   if (!imageCredit(place.image_file)) {
     box.append(tileEl(place));
     return box;
   }
   const img = el('img', 'card__img');
-  img.src = `img/places/${place.image_file}`;
   img.alt = `${place.name}, ${categoryLabel(place.category)}`;
   img.width = 1600;
   img.height = 900;
   img.loading = eager ? 'eager' : 'lazy';
   img.decoding = 'async';
-  img.onerror = () => img.replaceWith(tileEl(place));
+  // Today's card is the largest thing on the screen: ask for it first
+  if (eager) img.fetchPriority = 'high';
+  img.sizes = SIZES[size] ?? SIZES.today;
+  img.srcset = imageSrcset(place.image_file);
+  img.src = `img/places/${place.image_file}`;
+  // No small copy yet (a new photo): use the original. The original does not load either: the tile.
+  img.onerror = () => {
+    if (img.srcset) {
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.src = `img/places/${place.image_file}`;
+    } else {
+      img.replaceWith(tileEl(place));
+    }
+  };
   box.append(img);
   // An illustration, not a photo of the place: say so on the image
   if (imageCredit(place.image_file).illustration) {
@@ -133,6 +158,6 @@ export function renderCard(place, { variant, sentence = '' }) {
   );
   const tags = tagsEl(place);
   if (tags) label.append(tags);
-  card.append(media(place, { eager: false }), label);
+  card.append(media(place, { eager: false, size: 'shelf' }), label);
   return card;
 }
