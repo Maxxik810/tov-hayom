@@ -1,6 +1,6 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
 import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories } from './lists.js';
-import { filterShelf, chipValues, typeChips, RAINY } from './shelf-filter.js';
+import { filterShelf, chipValues, typeChips, RAINY, pickSurprise } from './shelf-filter.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
@@ -90,6 +90,16 @@ const catsBox = document.getElementById('shelf-cats');
 let shelfArea = 'all';
 let shelfCat = 'all';
 const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
+// "הפתיעו אותי" (15.12.2026): opens a random verified place from the shelf as it is filtered now
+const surpriseBtn = document.getElementById('surprise');
+let shownPlaces = [];
+let lastSurprise = null;
+surpriseBtn.addEventListener('click', () => {
+  const place = pickSurprise(shownPlaces, lastSurprise);
+  if (!place) return;
+  lastSurprise = place.id;
+  openDetails(place, surpriseBtn);
+});
 const NO_MATCH = 'אין מקומות מאומתים שמתאימים לבחירה';
 
 function chipRow(box, values, current, labelOf, key) {
@@ -114,6 +124,8 @@ function refreshShelf() {
   if (!cats.includes(shelfCat)) shelfCat = 'all';
   chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? '☔ יום גשום' : categoryShort(id)), 'cat');
   const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor });
+  shownPlaces = list;
+  surpriseBtn.disabled = !list.some(p => p.verification_level === 'verified');
   shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
 }

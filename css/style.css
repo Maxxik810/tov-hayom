@@ -122,6 +122,16 @@ button.badge--button:hover { filter: brightness(0.97); }
 /* ---------- מדף ---------- */
 #shelf-section { margin-top: 28px; }
 .section-title { font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+/* "הפתיעו אותי" (15.12.2026) next to the shelf title */
+.shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.shelf-head .section-title { margin-bottom: 0; }
+.surprise-btn {
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: #FFF1DC; border: 1px solid #F3C98B; color: #7A4500;
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.surprise-btn:hover { border-color: #A15C00; }
+.surprise-btn:disabled { opacity: .5; cursor: default; }
 /* Shelf filter (14.12.2026): two pill buttons, the pressed one is light blue */
 .shelf-filter { display: flex; gap: 8px; margin-bottom: 12px; }
 .shelf-filter[hidden], .shelf[hidden], .dots[hidden], .shelf-empty[hidden] { display: none; }

@@ -53,3 +53,21 @@ test('rainy: every category says indoor or not', () => {
   const cats = JSON.parse(readFileSync(new URL('../data/categories.json', import.meta.url), 'utf8'));
   assert.ok(cats.every(c => typeof c.indoor === 'boolean'));
 });
+
+// ---------- "הפתיעו אותי" (15.12.2026) ----------
+import { pickSurprise } from '../js/shelf-filter.js';
+const v = (id, level = 'verified') => ({ id, verification_level: level });
+
+test('surprise: only verified places', () => {
+  for (let i = 0; i < 20; i += 1) assert.equal(pickSurprise([v('a', 'checked'), v('b')], null).id, 'b');
+  assert.equal(pickSurprise([v('a', 'checked')], null), null);
+  assert.equal(pickSurprise([], null), null);
+});
+test('surprise: not the same place twice in a row', () => {
+  for (let i = 0; i < 20; i += 1) assert.notEqual(pickSurprise([v('a'), v('b'), v('c')], 'b').id, 'b');
+  assert.equal(pickSurprise([v('a')], 'a').id, 'a'); // the only one
+});
+test('surprise: uses the random number', () => {
+  assert.equal(pickSurprise([v('a'), v('b'), v('c')], null, () => 0).id, 'a');
+  assert.equal(pickSurprise([v('a'), v('b'), v('c')], null, () => 0.99).id, 'c');
+});

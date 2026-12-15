@@ -34,3 +34,12 @@ export function chipValues(places, kind, field, order) {
   const present = new Set(places.filter(p => matchesKind(p, kind)).map(p => p[field]));
   return order.filter(id => present.has(id));
 }
+
+// "הפתיעו אותי" (15.12.2026): a random verified place from what the shelf shows now.
+// Not the same place twice in a row when there is another one. rand is injectable for tests.
+export function pickSurprise(places, lastId = null, rand = Math.random) {
+  const verified = places.filter(p => p.verification_level === 'verified');
+  const pool = verified.length > 1 ? verified.filter(p => p.id !== lastId) : verified;
+  if (pool.length === 0) return null;
+  return pool[Math.floor(rand() * pool.length) % pool.length];
+}
