@@ -11,11 +11,19 @@ export const RAINY = 'rainy';
 const matchesCategory = (p, category, indoor) =>
   category === 'all' || (category === RAINY ? indoor.has(p.category) : p.category === category);
 
-export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set() } = {}) {
+export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all' } = {}) {
   return places.filter(p =>
     matchesKind(p, kind) &&
     (area === 'all' || p.area === area) &&
-    (kind === 'food' || matchesCategory(p, category, indoor)));
+    (kind === 'food' || matchesCategory(p, category, indoor)) &&
+    (tag === 'all' || (p.tags ?? []).includes(tag)));
+}
+
+// "מתאים ל" chips (15.12.2026): only tags that at least one place has, after city and type.
+export function tagChips(places, { kind, area, category, indoor, order }) {
+  const here = filterShelf(places, { kind, area, category, indoor });
+  const present = new Set(here.flatMap(p => p.tags ?? []));
+  return order.filter(id => present.has(id));
 }
 
 // The type chips for the chosen city only (fix 15.12.2026: no type that has no place there).

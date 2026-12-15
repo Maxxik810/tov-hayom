@@ -80,3 +80,23 @@ test('reel: picks by code, honors reduced motion, no photos while spinning, text
   assert.match(src, /tileEl\(place\)/);
   assert.ok(!src.includes('innerHTML'));
 });
+
+// "מתאים ל" (15.12.2026)
+import { tagChips } from '../js/shelf-filter.js';
+test('tags: filter by tag and show only tags that exist after city/type', () => {
+  const places = [
+    { id: 'a', category: 'museums', area: 'ashdod', verification_level: 'verified', tags: ['family'] },
+    { id: 'b', category: 'heritage_sites', area: 'ashdod', verification_level: 'verified', tags: ['family', 'free'] },
+    { id: 'c', category: 'theaters', area: 'beer_sheva', verification_level: 'verified', tags: ['accessible'] },
+    { id: 'd', category: 'food', area: 'ashdod', verification_level: 'verified' }
+  ];
+  const order = ['family', 'free', 'accessible'];
+  const indoor = new Set(['museums', 'theaters', 'food']);
+  assert.deepEqual(filterShelf(places, { tag: 'free' }).map(p => p.id), ['b']);
+  assert.deepEqual(filterShelf(places, { tag: 'family', area: 'ashdod' }).map(p => p.id), ['a', 'b']);
+  assert.deepEqual(filterShelf(places, { kind: 'food', tag: 'family' }), []);
+  assert.deepEqual(tagChips(places, { kind: 'visit', area: 'all', category: 'all', indoor, order }), order);
+  assert.deepEqual(tagChips(places, { kind: 'visit', area: 'beer_sheva', category: 'all', indoor, order }), ['accessible']);
+  assert.deepEqual(tagChips(places, { kind: 'visit', area: 'ashdod', category: RAINY, indoor, order }), ['family']);
+  assert.deepEqual(tagChips(places, { kind: 'food', area: 'all', category: 'all', indoor, order }), []);
+});

@@ -21,6 +21,7 @@ create table public.places (
   google_place_id     text,
   image_file          text,
   reports             jsonb not null default '[]'::jsonb,
+  tags                text[] not null default '{}',
   updated_at          timestamptz not null default now(),
 
   constraint places_level_check
@@ -37,6 +38,8 @@ create table public.places (
     check (nav_address is null or char_length(nav_address) between 2 and 200),
   constraint places_source_url_check
     check (source_url is null or source_url ~ '^https://'),
+  constraint places_tags_check
+    check (tags <@ array['family','free','accessible']::text[]),
   constraint places_reports_array_check
     check (jsonb_typeof(reports) = 'array')
 );

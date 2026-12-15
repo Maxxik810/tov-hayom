@@ -1,6 +1,6 @@
 // The shared card component: renderCard(place, { variant: 'today' | 'shelf', sentence })
 // Every text from the data goes in with textContent only.
-import { categoryLabel, areaLabel, areaInLabel, formatDate, imageCredit } from './lists.js';
+import { categoryLabel, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
 import { renderBadge } from './badge.js';
 
 function el(tag, className, text) {
@@ -68,6 +68,22 @@ export function foodRow(food) {
   return row;
 }
 
+// "מתאים ל" (15.12.2026): small tags, or null when the place has none. full = the long label (details).
+export function tagsEl(place, { full = false } = {}) {
+  const tags = (place.tags ?? []).map(tagInfo).filter(Boolean);
+  if (tags.length === 0) return null;
+  const box = el('span', 'tags');
+  box.setAttribute('aria-label', 'מתאים ל: ' + tags.map(t => t.label).join(', '));
+  box.setAttribute('role', 'note');
+  for (const t of tags) {
+    const pill = el('span', 'tag-pill');
+    pill.setAttribute('aria-hidden', 'true');
+    pill.append(el('span', 'tag-pill__icon', t.icon), document.createTextNode(full ? t.label : t.short));
+    box.append(pill);
+  }
+  return box;
+}
+
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
 
 // The backup sentence from lib/template.js: "{name}, {category} {in_area}". It is not written by AI.
@@ -90,6 +106,8 @@ export function renderCard(place, { variant, sentence = '' }) {
       check,
       el('p', 'card__sentence', sentence)
     );
+    const tags = tagsEl(place);
+    if (tags) body.insertBefore(tags, check);
     if (sentence && !isTemplateSentence(place, sentence)) {
       body.append(el('p', 'caption card__ai-note', 'המשפט נוסח בעזרת בינה מלאכותית'));
     }
@@ -113,6 +131,8 @@ export function renderCard(place, { variant, sentence = '' }) {
     renderBadge(place.verification_level),
     el('span', 'caption', `נבדק: ${date}`)
   );
+  const tags = tagsEl(place);
+  if (tags) label.append(tags);
   card.append(media(place, { eager: false }), label);
   return card;
 }

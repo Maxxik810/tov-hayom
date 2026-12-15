@@ -1,6 +1,6 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories } from './lists.js';
-import { filterShelf, chipValues, typeChips, RAINY } from './shelf-filter.js';
+import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
+import { filterShelf, chipValues, typeChips, tagChips, RAINY } from './shelf-filter.js';
 import { openSurprise } from './surprise.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
@@ -88,6 +88,8 @@ let shelfFilter = 'visit';
 // City and type chips (15.12.2026). 'all' = no limit. Works on the screen only, nothing is saved.
 const areasBox = document.getElementById('shelf-areas');
 const catsBox = document.getElementById('shelf-cats');
+const tagsBox = document.getElementById('shelf-tags');
+let shelfTag = 'all';
 let shelfArea = 'all';
 let shelfCat = 'all';
 const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
@@ -118,7 +120,12 @@ function refreshShelf() {
   const cats = typeChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
   chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? '☔ יום גשום' : categoryShort(id)), 'cat');
-  const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor });
+  // "מתאים ל" (15.12.2026): only tags that a place in this city and type has
+  const tags = tagChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
+  if (!tags.includes(shelfTag)) shelfTag = 'all';
+  chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? `${t.icon} ${t.short}` : id; }, 'tag');
+  tagsBox.hidden = tags.length === 0;
+  const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
   shownPlaces = list;
   surpriseBtn.disabled = !list.some(p => p.verification_level === 'verified');
   shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
@@ -161,6 +168,7 @@ function onChip(box, key, set) {
 }
 onChip(areasBox, 'area', v => { shelfArea = v; });
 onChip(catsBox, 'cat', v => { shelfCat = v; });
+onChip(tagsBox, 'tag', v => { shelfTag = v; });
 
 // One dot per card. The dot of the card nearest the start (right side) of the view is "on".
 let observer = null;

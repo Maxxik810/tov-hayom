@@ -318,6 +318,7 @@ function openEdit(id) {
   $('f-gplace').value = place.google_place_id ?? '';
   $('f-image').value = place.image_file ?? '';
   $('f-url').value = place.source_url ?? '';
+  renderTagChecks(place.tags ?? []);
   // "נבדק היום" needs the date from admin_list. Without it: disabled, type the date by hand.
   $('f-today').disabled = !state.date;
   renderReports(place);
@@ -330,6 +331,20 @@ function openEdit(id) {
 $('f-today').addEventListener('click', () => {
   if (state.date) $('f-date').value = state.date;
 });
+
+// "מתאים ל" (15.12.2026): one checkbox per tag from data/tags.json
+function renderTagChecks(selected) {
+  const box = $('f-tags');
+  box.replaceChildren(...[...(lists?.tags?.values() ?? [])].map(t => {
+    const label = el('label', 'tags-check');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = t.id;
+    input.checked = selected.includes(t.id);
+    label.append(input, document.createTextNode(` ${t.icon} ${t.label}`));
+    return label;
+  }));
+}
 
 const closeEdit = () => { editingId = null; editDialog.close(); };
 $('edit-close').addEventListener('click', closeEdit);
@@ -352,7 +367,8 @@ function readForm() {
     nav_address: textOrNull($('f-navaddr').value),
     google_place_id: textOrNull($('f-gplace').value),
     image_file: textOrNull($('f-image').value),
-    source_url: textOrNull($('f-url').value)
+    source_url: textOrNull($('f-url').value),
+    tags: [...$('f-tags').querySelectorAll('input:checked')].map(i => i.value)
   };
 
   if (!fields.name) {
@@ -401,7 +417,7 @@ function readForm() {
 
 // Only the fields that changed are sent
 function changedFields(place, fields) {
-  const same = (a, b) => (a ?? null) === (b ?? null) ||
+  const same = (a, b) => (Array.isArray(a) || Array.isArray(b)) ? [...(a ?? [])].sort().join() === [...(b ?? [])].sort().join() : (a ?? null) === (b ?? null) ||
     (typeof a === 'number' || typeof b === 'number' ? Number(a) === Number(b) && a != null && b != null : false);
   return Object.fromEntries(Object.entries(fields).filter(([k, v]) => !same(place[k], v)));
 }
