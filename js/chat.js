@@ -2,6 +2,7 @@
 // The conversation lives only in this page's memory. A refresh clears it. Nothing is saved on the server.
 // Every text, from the user or from the server, goes in with textContent only.
 import { loadLists } from './lists.js';
+import { firstPlan, nextOption } from './plan.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 
@@ -53,6 +54,11 @@ function chips() {
       chip.dataset.category = id;
       row.append(chip);
     }
+    // "תכנן לי יום" (15.12.2026): asks for the area here, without a call to the server
+    const plan = el('button', 'chip chip--plan', '🗓️ תכנן לי יום');
+    plan.type = 'button';
+    plan.dataset.planStart = '';
+    row.append(plan);
     return row;
   });
 }
@@ -76,6 +82,72 @@ function emptyAnswer(text) {
     bubble.append(ring);
   }
   bubble.append(el('p', 'bubble__text', text));
+  return bubble;
+}
+
+// The area chips for a day plan. A chip sends { plan: areaId }.
+async function areaChips() {
+  const lists = await loadLists();
+  const row = el('div', 'chips');
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', 'באיזה אזור לתכנן יום');
+  for (const [id, item] of lists.areas) {
+    const chip = el('button', 'chip', item.label);
+    chip.type = 'button';
+    chip.dataset.planArea = id;
+    row.append(chip);
+  }
+  return row;
+}
+
+const PLAN_ASK_AREA = 'באיזה אזור לתכנן לכם יום?';
+const SLOTS = [
+  { key: 'morning', label: '☀️ בוקר', name: 'בוקר', from: 'visit' },
+  { key: 'lunch', label: '🍽️ צהריים', name: 'צהריים', from: 'food' },
+  { key: 'afternoon', label: '🌇 אחר הצהריים', name: 'אחר הצהריים', from: 'visit' }
+];
+
+// A day plan (15.12.2026): three slots, each with "החלף" that moves to another verified option.
+// The plan lives only on this screen. Nothing is saved.
+function planAnswer(reply, plan) {
+  const bubble = botBubble();
+  bubble.append(el('p', 'bubble__text', reply));
+  const chosen = firstPlan(plan);
+  const list = el('ol', 'plan');
+  for (const slot of SLOTS) {
+    const options = plan[slot.from] ?? [];
+    if (!chosen[slot.key]) {
+      if (slot.key === 'lunch') {
+        const li = el('li', 'plan__slot');
+        li.append(el('p', 'plan__label', slot.label), el('p', 'plan__none', 'אין לנו מקום אוכל מאומת באזור'));
+        list.append(li);
+      }
+      continue;
+    }
+    const li = el('li', 'plan__slot');
+    const head = el('div', 'plan__head');
+    head.append(el('p', 'plan__label', slot.label));
+    const cardBox = el('div', 'plan__card');
+    const show = place => {
+      placesById.set(place.id, place);
+      cardBox.replaceChildren(renderCard(place, { variant: 'shelf' }));
+    };
+    show(chosen[slot.key]);
+    const others = SLOTS.filter(o => o.key !== slot.key && o.from === slot.from).map(o => o.key);
+    if (options.length > 1 + others.filter(k => chosen[k]).length) {
+      const swap = el('button', 'plan__swap', '🔄 החלף');
+      swap.type = 'button';
+      swap.setAttribute('aria-label', `החלפת המקום של ${slot.name}`);
+      swap.addEventListener('click', () => {
+        chosen[slot.key] = nextOption(options, chosen[slot.key], others.map(k => chosen[k]));
+        show(chosen[slot.key]);
+      });
+      head.append(swap);
+    }
+    li.append(head, cardBox);
+    list.append(li);
+  }
+  bubble.append(list);
   return bubble;
 }
 
@@ -118,7 +190,12 @@ async function ask(body, shownText) {
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
     await loadLists();
-    if (!data.understood) {
+    if (data.understood && data.ask_area) {
+      answer = botBubble();
+      answer.append(el('p', 'bubble__text', data.reply || PLAN_ASK_AREA), await areaChips());
+    } else if (data.understood && data.plan) {
+      answer = planAnswer(data.reply, data.plan);
+    } else if (!data.understood) {
       answer = emptyAnswer(NOT_UNDERSTOOD);
       answer.append(await chips());
     } else if (!Array.isArray(data.places) || data.places.length === 0) {
@@ -149,7 +226,23 @@ form.addEventListener('submit', e => {
 });
 
 // A chip asks by category. A card opens place details, and X there returns here.
-log.addEventListener('click', e => {
+log.addEventListener('click', async e => {
+  if (e.target.closest('[data-plan-start]')) {
+    if (busy) return;
+    const mine = el('div', 'bubble bubble--user');
+    mine.append(el('p', 'bubble__text', 'תכנן לי יום'));
+    add(mine);
+    const bubble = botBubble();
+    bubble.append(el('p', 'bubble__text', PLAN_ASK_AREA));
+    try { bubble.append(await areaChips()); } catch { /* the user can still type */ }
+    add(bubble);
+    return;
+  }
+  const areaChip = e.target.closest('[data-plan-area]');
+  if (areaChip) {
+    ask({ plan: areaChip.dataset.planArea }, `תכנן לי יום ${areaChip.textContent}`);
+    return;
+  }
   const chip = e.target.closest('[data-category]');
   if (chip) {
     ask({ category: chip.dataset.category }, chip.textContent);

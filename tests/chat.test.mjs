@@ -322,3 +322,53 @@ test('name fallback: an old (not verified) place is never shown', async () => {
   const res = await runNames('ישן', notUnderstoodResult).promise;
   assert.equal(res.understood, false);
 });
+
+// ---------- day plan (15.12.2026) ----------
+import { isPlanRequest, areaInMessage, buildPlan, PLAN_ASK_AREA } from '../lib/chat.js';
+import { firstPlan, nextOption } from '../js/plan.js';
+
+test('plan: found by code words, with the area from the fixed list', () => {
+  assert.ok(isPlanRequest('תכנן לי יום באשקלון'));
+  assert.ok(isPlanRequest('אפשר תוכנית ליום בבאר שבע?'));
+  assert.ok(!isPlanRequest('מוזיאון באשדוד'));
+  assert.equal(areaInMessage('תכנן לי יום באשקלון'), 'ashkelon');
+  assert.equal(areaInMessage('תכנן לי יום בבאר שבע'), 'beer_sheva');
+  assert.equal(areaInMessage('תכנן לי יום באילת'), null);
+});
+test('plan: no area -> asks for the area, no model call', async () => {
+  const { promise, calls } = run({ message: 'תכנן לי יום' }, null);
+  const res = await promise;
+  assert.equal(res.ask_area, true);
+  assert.equal(res.reply, PLAN_ASK_AREA);
+  assert.equal(calls(), 0);
+});
+test('plan: input { plan } must be a known area', () => {
+  assert.deepEqual(checkChatInput({ plan: 'ashdod' }), { plan: 'ashdod' });
+  assert.throws(() => checkChatInput({ plan: 'eilat' }), e => e.status === 400);
+  assert.throws(() => checkChatInput({ plan: 'ashdod', message: 'x' }), e => e.status === 400);
+});
+test('plan: only verified, unblocked places of that area; visit and food apart', () => {
+  const rows = [
+    place({ id: 'v1', name: 'מוזיאון א', category: 'museums', area: 'ashkelon' }),
+    place({ id: 'v2', name: 'פארק א', category: 'nature_parks', area: 'ashkelon' }),
+    place({ id: 'v3', name: 'פארק חסום', category: 'nature_parks', area: 'ashkelon', is_blocked: true }),
+    place({ id: 'v4', name: 'נבדק', category: 'theaters', area: 'ashkelon', verification_level: 'checked' }),
+    place({ id: 'f1', name: 'מסעדה', category: 'food', area: 'ashkelon' }),
+    place({ id: 'x1', name: 'מוזיאון אחר', category: 'museums', area: 'ashdod' })
+  ];
+  const plan = buildPlan(rows, 'ashkelon', today);
+  assert.deepEqual(plan.visit.map(p => p.id).sort(), ['v1', 'v2']);
+  assert.deepEqual(plan.food.map(p => p.id), ['f1']);
+  assert.equal(buildPlan(rows, 'latrun', today).visit.length, 0);
+});
+test('plan: afternoon is of another type; swap never repeats another slot', () => {
+  const v = (id, category) => ({ id, category });
+  const plan = { visit: [v('a', 'museums'), v('b', 'museums'), v('c', 'nature_parks')], food: [v('f', 'food')] };
+  const first = firstPlan(plan);
+  assert.equal(first.morning.id, 'a');
+  assert.equal(first.afternoon.id, 'c');
+  assert.equal(first.lunch.id, 'f');
+  assert.equal(nextOption(plan.visit, first.morning, [first.afternoon]).id, 'b');
+  assert.equal(nextOption(plan.visit, v('b'), [first.afternoon]).id, 'a');
+  assert.equal(firstPlan({ visit: [v('a', 'museums')], food: [] }).lunch, null);
+});
