@@ -1,9 +1,9 @@
 // "הפתיעו אותי" reel (15.12.2026): names and photos change fast for about 1.5 seconds, then stop on a
 // random verified place (picked by code, not AI). "לפרטים" opens place details, "עוד פעם" spins again.
 // With "reduce motion" in the phone settings the result shows at once. Text goes in with textContent only.
-import { media, tileEl, metaText } from './card.js';
+import { media, tileEl, metaText, getTodayDate } from './card.js';
 import { renderBadge } from './badge.js';
-import { pickSurprise } from './shelf-filter.js';
+import { pickSurprise, surpriseCandidates } from './shelf-filter.js';
 import { openDetails } from './details.js';
 
 const dialog = document.getElementById('surprise-dialog');
@@ -52,7 +52,8 @@ function reveal(place) {
 }
 
 function spin() {
-  const places = getPlaces().filter(p => p.verification_level === 'verified');
+  // Only verified places that are open today, also in the spinning tiles (15.12.2026)
+  const places = surpriseCandidates(getPlaces(), getTodayDate());
   const pick = pickSurprise(places, lastId);
   if (!pick) return;
   lastId = pick.id;

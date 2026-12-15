@@ -1,8 +1,8 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
 import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
-import { filterShelf, chipValues, typeChips, tagChips, RAINY } from './shelf-filter.js';
+import { filterShelf, chipValues, typeChips, tagChips, surpriseCandidates, RAINY } from './shelf-filter.js';
 import { openSurprise } from './surprise.js';
-import { renderCard, setTodayDate } from './card.js';
+import { renderCard, setTodayDate, getTodayDate } from './card.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
 import { foodRow } from './card.js';
@@ -127,7 +127,7 @@ function refreshShelf() {
   tagsBox.hidden = tags.length === 0;
   const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
   shownPlaces = list;
-  surpriseBtn.disabled = !list.some(p => p.verification_level === 'verified');
+  surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
   shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
 }

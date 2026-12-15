@@ -115,6 +115,7 @@ export function tagsEl(place, { full = false } = {}) {
 // "פתוח היום / סגור היום" (15.12.2026). The date is the Israel date from the server (data.date).
 let todayDate = '';
 export const setTodayDate = d => { todayDate = d ?? ''; };
+export const getTodayDate = () => todayDate;
 export function openEl(place) {
   const state = openState(place, todayDate);
   if (!state) return null;

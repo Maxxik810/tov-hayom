@@ -1,4 +1,5 @@
 // Shelf filter by city and type (15.12.2026). Pure functions, so tests run them without a browser.
+import { isOpenOn } from './open-days.js';
 // kind: 'visit' | 'food'. area / category: an id, or 'all'.
 // category 'rainy' ("יום גשום", 15.12.2026): only places whose type is indoor (data/categories.json "indoor").
 // It is a choice the user makes. By default nothing is hidden.
@@ -45,8 +46,12 @@ export function chipValues(places, kind, field, order) {
 
 // "הפתיעו אותי" (15.12.2026): a random verified place from what the shelf shows now.
 // Not the same place twice in a row when there is another one. rand is injectable for tests.
-export function pickSurprise(places, lastId = null, rand = Math.random) {
-  const verified = places.filter(p => p.verification_level === 'verified');
+// Fix 15.12.2026: only places that are open today (unknown days count as open). date = Israel date.
+export const surpriseCandidates = (places, date = '') =>
+  places.filter(p => p.verification_level === 'verified' && (!date || isOpenOn(p, date)));
+
+export function pickSurprise(places, lastId = null, rand = Math.random, date = '') {
+  const verified = surpriseCandidates(places, date);
   const pool = verified.length > 1 ? verified.filter(p => p.id !== lastId) : verified;
   if (pool.length === 0) return null;
   return pool[Math.floor(rand() * pool.length) % pool.length];

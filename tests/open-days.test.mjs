@@ -57,3 +57,14 @@ test('day plan: closed places are left out', () => {
   assert.deepEqual(sun.visit.map(p => p.id), ['t']);
   assert.deepEqual(sun.food.map(p => p.id), ['k']);
 });
+
+import { pickSurprise, surpriseCandidates } from '../js/shelf-filter.js';
+test('surprise: never a place closed today; unknown days count as open', () => {
+  const closedSun = v('n', { open_days: [1, 2, 3, 4, 5, 6] });
+  const open = v('o', { open_days: [0, 1, 2, 3, 4, 5, 6] });
+  const unknown = v('u');
+  assert.deepEqual(surpriseCandidates([closedSun, open, unknown], SUN).map(p => p.id), ['o', 'u']);
+  for (let i = 0; i < 20; i++) assert.notEqual(pickSurprise([closedSun, open], null, () => i / 20, SUN).id, 'n');
+  assert.equal(pickSurprise([closedSun], null, Math.random, SUN), null);
+  assert.equal(pickSurprise([closedSun], null, Math.random).id, 'n'); // no date: as before
+});
