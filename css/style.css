@@ -629,3 +629,11 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .open-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .open-pill--open { background: var(--success-bg); color: #127A36; }
 .open-pill--closed { background: #ECEDF0; color: #4B5260; }
+
+/* "קרוב אליי" (15.12.2026) */
+.near-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; }
+.near-btn { min-height: 36px; }
+.near-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; }
+.near-status { margin: 0; }
+.near-status:empty { display: none; }
+.near-dist { font-size: 13px; font-weight: 700; color: #0A57D0; }

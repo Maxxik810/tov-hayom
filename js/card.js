@@ -128,7 +128,7 @@ export const metaText = place => `${categoryLabel(place.category)} · ${areaLabe
 const isTemplateSentence = (place, sentence) =>
   sentence === `${place.name}, ${categoryLabel(place.category)} ${areaInLabel(place.area)}`.trim();
 
-export function renderCard(place, { variant, sentence = '' }) {
+export function renderCard(place, { variant, sentence = '', distance = '' }) {
   const date = formatDate(place.last_verified_at);
 
   if (variant === 'today') {
@@ -171,6 +171,8 @@ export function renderCard(place, { variant, sentence = '' }) {
     renderBadge(place.verification_level),
     el('span', 'caption', `נבדק: ${date}`)
   );
+  // "קרוב אליי" (15.12.2026): distance only when the user asked for it
+  if (distance) label.append(el('span', 'near-dist', distance));
   const open = openEl(place);
   if (open) label.append(open);
   const tags = tagsEl(place);

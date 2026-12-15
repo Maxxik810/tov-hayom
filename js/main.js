@@ -3,6 +3,7 @@ import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOr
 import { filterShelf, chipValues, typeChips, tagChips, surpriseCandidates, RAINY } from './shelf-filter.js';
 import { openSurprise } from './surprise.js';
 import { renderCard, setTodayDate, getTodayDate } from './card.js';
+import { sortByDistance, distanceText } from './near.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
 import { foodRow } from './card.js';
@@ -90,6 +91,9 @@ const areasBox = document.getElementById('shelf-areas');
 const catsBox = document.getElementById('shelf-cats');
 const tagsBox = document.getElementById('shelf-tags');
 let shelfTag = 'all';
+// "קרוב אליי" state, in this page only
+let nearOrigin = null;
+let nearKm = new Map();
 let shelfArea = 'all';
 let shelfCat = 'all';
 const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
@@ -125,7 +129,11 @@ function refreshShelf() {
   if (!tags.includes(shelfTag)) shelfTag = 'all';
   chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? `${t.icon} ${t.short}` : id; }, 'tag');
   tagsBox.hidden = tags.length === 0;
-  const list = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
+  const filtered = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
+  // "קרוב אליי": sorted by distance only after the user allowed location. Nothing is saved.
+  const near = sortByDistance(filtered, nearOrigin);
+  nearKm = near.km;
+  const list = near.list;
   shownPlaces = list;
   surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
   shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
@@ -170,6 +178,32 @@ onChip(areasBox, 'area', v => { shelfArea = v; });
 onChip(catsBox, 'cat', v => { shelfCat = v; });
 onChip(tagsBox, 'tag', v => { shelfTag = v; });
 
+// "קרוב אליי" (15.12.2026). The location stays in this page only (a variable), never sent or saved.
+const nearBtn = document.getElementById('near-me');
+const nearStatus = document.getElementById('near-status');
+const NEAR_FAIL = 'לא קיבלנו מיקום, המדף נשאר בסדר הרגיל';
+function setNear(origin, text) {
+  nearOrigin = origin;
+  nearBtn.setAttribute('aria-pressed', String(Boolean(origin)));
+  nearStatus.textContent = text;
+  refreshShelf();
+  shelf.scrollTo({ left: 0 });
+}
+nearBtn.addEventListener('click', () => {
+  if (nearOrigin) { setNear(null, ''); return; }
+  if (!('geolocation' in navigator)) { nearStatus.textContent = NEAR_FAIL; return; }
+  nearBtn.disabled = true;
+  nearStatus.textContent = 'מחפשים את המיקום שלכם...';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      nearBtn.disabled = false;
+      setNear({ lat: pos.coords.latitude, lng: pos.coords.longitude }, 'המדף מסודר מהקרוב לרחוק, בקו אוויר');
+    },
+    () => { nearBtn.disabled = false; nearStatus.textContent = NEAR_FAIL; },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+  );
+});
+
 // One dot per card. The dot of the card nearest the start (right side) of the view is "on".
 let observer = null;
 function renderShelf(places) {
@@ -182,7 +216,7 @@ function renderShelf(places) {
     dots.replaceChildren();
     return;
   }
-  const cards = places.map(p => renderCard(p, { variant: 'shelf' }));
+  const cards = places.map(p => renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) }));
   shelf.replaceChildren(...cards);
   dots.replaceChildren(...cards.map(() => el('span')));
 
