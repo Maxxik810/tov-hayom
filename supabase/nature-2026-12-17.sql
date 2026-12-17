@@ -1,10 +1,22 @@
 -- 17.12.2026: the Negev area for 6 new nature places (Besor, Lahav, Yatir).
 -- Run once, in the Supabase SQL editor, only after Max approves step 2.
--- The 6 places are added to this file in step 2, after Max approves their rows.
+-- Rows approved by Max on 17.12.2026 (step 2 table). Coordinates checked against OpenStreetMap; forests use an entry point.
 begin;
 
 alter table places drop constraint places_area_check;
 alter table places add constraint places_area_check
   check (area in ('ashdod','nitzanim','ashkelon','beer_sheva','latrun','gedera','negev'));
+
+-- 6 nature places, checked on 17.12.2026. Open areas have no hours (product-10 open-area rule).
+insert into places (name, category, area, nav_address, lat, lng, verification_level, last_verified_at, verification_source, source_url, is_blocked, opening_hours, image_file, tags, open_days)
+select * from (values
+  ('גן לאומי הבשור', 'nature_parks', 'negev', 'גן לאומי הבשור', 31.308390, 34.489593, 'verified', '2026-12-17'::date, 'אתר רשות הטבע והגנים', 'https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%94%D7%91%D7%A9%D7%95%D7%A8-%D7%A4%D7%90%D7%A8%D7%A7-%D7%90%D7%A9%D7%9B%D7%95%D7%9C/', false, 'שעון חורף: א''-ה'' ושבת 08:00-16:00, ו'' וערבי חג 08:00-15:00. הכניסה נסגרת שעה לפני. מבוגר 24 ש"ח, ילד 10 ש"ח. מומלץ להירשם מראש', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[]),
+  ('יער להב', 'nature_parks', 'negev', 'מרכז יואל אלון, יער להב', 31.379490, 34.865119, 'verified', '2026-12-17'::date, 'אתר קק"ל', 'https://kkl-jnf.org/tourism-and-recreation/forests-and-parks/lahav-forest/', false, 'שטח פתוח, בלי שעות', null, array['free']::text[], array[0,1,2,3,4,5,6]::smallint[]),
+  ('יער יתיר', 'nature_parks', 'negev', 'בית היערן, יער יתיר', 31.337546, 35.034093, 'verified', '2026-12-17'::date, 'אתר קק"ל', 'https://kkl-jnf.org/tourism-and-recreation/camping-picnic-sites/recreation_areas_barbecue_2022/south/parking_lot_yatir/', false, 'שטח פתוח, בלי שעות', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[]),
+  ('גבעה 69 ביער חסה', 'nature_parks', 'ashdod', 'חניון גבעה 69', 31.725685, 34.650042, 'verified', '2026-12-17'::date, 'אתר קק"ל', 'https://www.kkl.org.il/travel/parking_lot_69/', false, 'שטח פתוח, בלי שעות', null, array['free']::text[], array[0,1,2,3,4,5,6]::smallint[]),
+  ('יער עזריקם', 'nature_parks', 'ashdod', 'יער עזריקם', 31.745548, 34.709840, 'verified', '2026-12-17'::date, 'חריג: ביקור במקום ב-17.12.2026 ורישום בחיפוש של קק"ל', null, false, 'שטח פתוח, בלי שעות', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[]),
+  ('גבעת יונה', 'nature_parks', 'ashdod', 'גבעת יונה, אשדוד', 31.813906, 34.646934, 'verified', '2026-12-17'::date, 'אתר התיירות של עיריית אשדוד', 'https://visit.ashdod.muni.il/sites-and-beaches/%d7%92%d7%91%d7%a2%d7%aa-%d7%99%d7%95%d7%a0%d7%94/', false, 'שטח פתוח, בלי שעות', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[])
+) as v(name, category, area, nav_address, lat, lng, verification_level, last_verified_at, verification_source, source_url, is_blocked, opening_hours, image_file, tags, open_days)
+where not exists (select 1 from places p where p.name = v.name);
 
 commit;
