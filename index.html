@@ -46,8 +46,12 @@
         <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
       </div>
       <div id="shelf-areas" class="shelf-chips" role="group" aria-label="סינון לפי עיר" hidden></div>
-      <div id="shelf-cats" class="shelf-chips" role="group" aria-label="סינון לפי סוג" hidden></div>
-      <div id="shelf-tags" class="shelf-chips" role="group" aria-label="סינון לפי למי זה מתאים" hidden></div>
+      <!-- "עוד סינונים" (17.12.2026): type and "מתאים ל" open on demand, so the places show sooner on the phone -->
+      <button type="button" id="more-filters" class="filter-btn filter-btn--sm more-filters-btn" aria-expanded="false" aria-controls="more-filters-box" hidden>עוד סינונים<span class="more-count"></span> <span class="more-chev" aria-hidden="true">▾</span></button>
+      <div id="more-filters-box" class="more-filters" hidden>
+        <div id="shelf-cats" class="shelf-chips" role="group" aria-label="סינון לפי סוג" hidden></div>
+        <div id="shelf-tags" class="shelf-chips" role="group" aria-label="סינון לפי למי זה מתאים" hidden></div>
+      </div>
       <p id="shelf-empty" class="shelf-empty" role="status" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
       <div id="shelf" class="shelf" role="region" aria-labelledby="shelf-title" tabindex="0"></div>
       <div id="shelf-dots" class="dots" aria-hidden="true"></div>

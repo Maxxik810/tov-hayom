@@ -91,6 +91,15 @@ const areasBox = document.getElementById('shelf-areas');
 const catsBox = document.getElementById('shelf-cats');
 const tagsBox = document.getElementById('shelf-tags');
 let shelfTag = 'all';
+// "עוד סינונים" (17.12.2026): the type and "מתאים ל" rows open on demand
+const moreBtn = document.getElementById('more-filters');
+const moreBox = document.getElementById('more-filters-box');
+const moreCount = moreBtn.querySelector('.more-count');
+moreBtn.addEventListener('click', () => {
+  const open = moreBtn.getAttribute('aria-expanded') !== 'true';
+  moreBtn.setAttribute('aria-expanded', String(open));
+  moreBox.hidden = !open;
+});
 // "קרוב אליי" state, in this page only
 let nearOrigin = null;
 let nearKm = new Map();
@@ -138,6 +147,12 @@ function refreshShelf() {
   if (!tags.includes(shelfTag)) shelfTag = 'all';
   chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? [t.icon, t.short] : id; }, 'tag');
   tagsBox.hidden = tags.length === 0;
+  const hasMore = !catsBox.hidden || !tagsBox.hidden;
+  moreBtn.hidden = !hasMore;
+  moreBox.hidden = !hasMore || moreBtn.getAttribute('aria-expanded') !== 'true';
+  // How many of these filters are on, so a closed box still shows that the shelf is filtered
+  const active = (shelfCat !== 'all' ? 1 : 0) + (shelfTag !== 'all' ? 1 : 0);
+  moreCount.textContent = active ? ` (${active})` : '';
   const filtered = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
   // "קרוב אליי": sorted by distance only after the user allowed location. Nothing is saved.
   const near = sortByDistance(filtered, nearOrigin);

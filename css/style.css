@@ -644,3 +644,11 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .near-status { margin: 0; }
 .near-status:empty { display: none; }
 .near-dist { font-size: 13px; font-weight: 700; color: #0A57D0; }
+
+/* "עוד סינונים" (17.12.2026) */
+.more-filters-btn { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.more-filters-btn[hidden], .more-filters[hidden] { display: none; }
+.more-chev { display: inline-block; transition: transform .15s ease-out; }
+.more-filters-btn[aria-expanded="true"] .more-chev { transform: rotate(180deg); }
+.more-filters-btn[aria-expanded="true"] { border-color: #0A57D0; color: #0A57D0; }
+@media (prefers-reduced-motion: reduce) { .more-chev { transition: none; } }
