@@ -663,11 +663,12 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
   .card--today .card__media { aspect-ratio: auto; min-height: 320px; }
   .card--today .card__body { padding: 24px; justify-content: center; }
   .card--today.skeleton { display: block; }
-  .shelf {
+  /* Only the home shelf (#shelf). The chat's card row stays a side-scrolling row inside its narrow window. */
+  #shelf {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
     overflow: visible; scroll-snap-type: none; margin: 0; padding: 2px 0 8px;
   }
-  .card--shelf { min-width: 0; }
-  .card--shelf:hover { box-shadow: var(--shadow-md); }
-  .dots { display: none; }
+  #shelf .card--shelf { min-width: 0; }
+  #shelf .card--shelf:hover { box-shadow: var(--shadow-md); }
+  #shelf-dots { display: none; }
 }
