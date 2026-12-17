@@ -16,7 +16,11 @@ function el(tag, className, text) {
 }
 
 function backButton(onBack) {
-  const back = el('button', 'back-btn', '‹ חזרה');
+  // Back points right in Hebrew (17.12.2026). The arrow is decoration, so the button is read as "חזרה"
+  const back = el('button', 'back-btn');
+  const arrow = el('span', '', '›');
+  arrow.setAttribute('aria-hidden', 'true');
+  back.append(arrow, ' חזרה');
   back.type = 'button';
   back.addEventListener('click', onBack);
   return back;
