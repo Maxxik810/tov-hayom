@@ -140,8 +140,13 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
     const body = el('div', 'card__body');
     const check = el('div', 'card__check');
     check.append(renderBadge(place.verification_level, { interactive: true }), el('span', 'caption', `נבדק לאחרונה: ${date}`));
+    // The sun is decoration: hidden from screen readers (17.12.2026)
+    const todayTag = el('span', 'tag-today');
+    const sun = el('span', '', '☀');
+    sun.setAttribute('aria-hidden', 'true');
+    todayTag.append(sun, ' טיול היום');
     body.append(
-      el('span', 'tag-today', '☀ טיול היום'),
+      todayTag,
       el('h2', 'card__title', place.name),
       el('p', 'card__meta', metaText(place)),
       check,

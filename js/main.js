@@ -106,7 +106,16 @@ const NO_MATCH = 'אין מקומות מאומתים שמתאימים לבחיר
 function chipRow(box, values, current, labelOf, key) {
   const all = ['all', ...values];
   box.replaceChildren(...all.map(v => {
-    const b = el('button', 'filter-btn filter-btn--sm', v === 'all' ? 'הכל' : labelOf(v));
+    // labelOf returns text, or [icon, text]: the icon is hidden from screen readers (17.12.2026)
+    const label = v === 'all' ? 'הכל' : labelOf(v);
+    const b = el('button', 'filter-btn filter-btn--sm');
+    if (Array.isArray(label)) {
+      const icon = el('span', '', label[0]);
+      icon.setAttribute('aria-hidden', 'true');
+      b.append(icon, ` ${label[1]}`);
+    } else {
+      b.textContent = label;
+    }
     b.type = 'button';
     b.dataset[key] = v;
     b.setAttribute('aria-pressed', String(v === current));
@@ -123,11 +132,11 @@ function refreshShelf() {
   const indoor = indoorCategories();
   const cats = typeChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
-  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? '☔ יום גשום' : categoryShort(id)), 'cat');
+  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', 'יום גשום'] : categoryShort(id)), 'cat');
   // "מתאים ל" (15.12.2026): only tags that a place in this city and type has
   const tags = tagChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
   if (!tags.includes(shelfTag)) shelfTag = 'all';
-  chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? `${t.icon} ${t.short}` : id; }, 'tag');
+  chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? [t.icon, t.short] : id; }, 'tag');
   tagsBox.hidden = tags.length === 0;
   const filtered = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
   // "קרוב אליי": sorted by distance only after the user allowed location. Nothing is saved.
