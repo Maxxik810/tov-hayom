@@ -28,8 +28,8 @@ export function tileEl(place) {
 // Small WebP copies (320, 480, 720 and 960 pixels wide) sit in img/places/<width>/, so the phone
 // downloads only the size it shows (Lighthouse, 15.12.2026). The original stays as the fallback.
 const SIZES = {
-  today: '(max-width: 480px) calc(100vw - 32px), 448px',
-  shelf: '(max-width: 480px) 42vw, 190px'
+  today: '(max-width: 480px) calc(100vw - 32px), (min-width: 900px) 456px, 448px',
+  shelf: '(max-width: 480px) 42vw, (min-width: 900px) 300px, 190px'
 };
 
 export const WIDTHS = [320, 480, 720, 960];

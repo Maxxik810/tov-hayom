@@ -654,3 +654,20 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .more-filters-btn[aria-expanded="true"] .more-chev { transform: rotate(180deg); }
 .more-filters-btn[aria-expanded="true"] { border-color: #0A57D0; color: #0A57D0; }
 @media (prefers-reduced-motion: reduce) { .more-chev { transition: none; } }
+
+/* Computer (17.12.2026, Max chose a wide column with a card grid): the phone layout does not change.
+   Today's card: photo and text side by side. The shelf: 3 cards in a row instead of side scrolling. */
+@media (min-width: 900px) {
+  .page { max-width: 960px; padding: 24px 24px 40px; }
+  .card--today { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .card--today .card__media { aspect-ratio: auto; min-height: 320px; }
+  .card--today .card__body { padding: 24px; justify-content: center; }
+  .card--today.skeleton { display: block; }
+  .shelf {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    overflow: visible; scroll-snap-type: none; margin: 0; padding: 2px 0 8px;
+  }
+  .card--shelf { min-width: 0; }
+  .card--shelf:hover { box-shadow: var(--shadow-md); }
+  .dots { display: none; }
+}
