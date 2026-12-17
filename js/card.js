@@ -39,7 +39,9 @@ export function imageSrcset(file) {
   return WIDTHS.map(w => `img/places/${w}/${stem}.webp ${w}w`).join(', ');
 }
 
-export function media(place, { eager, size = 'today' }) {
+// decorative: the image sits inside a button that already says the name (shelf card), so the screen
+// reader gets an empty alt and does not read the name twice (17.12.2026)
+export function media(place, { eager, size = 'today', decorative = false }) {
   const box = el('div', 'card__media');
   if (!imageCredit(place.image_file)) {
     box.append(tileEl(place));
@@ -77,6 +79,7 @@ export function media(place, { eager, size = 'today' }) {
     img.alt = `תמונה להמחשה: ${img.alt}`;
     box.append(el('span', 'card__illus', 'תמונה להמחשה'));
   }
+  if (decorative) img.alt = '';
   return box;
 }
 
@@ -177,6 +180,6 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
   if (open) label.append(open);
   const tags = tagsEl(place);
   if (tags) label.append(tags);
-  card.append(media(place, { eager: false, size: 'shelf' }), label);
+  card.append(media(place, { eager: false, size: 'shelf', decorative: true }), label);
   return card;
 }

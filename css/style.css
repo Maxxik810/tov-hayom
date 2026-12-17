@@ -388,6 +388,13 @@ button.badge--button:hover { filter: brightness(0.97); }
   box-shadow: var(--shadow-lg);
 }
 .chat-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+/* Phone (17.12.2026): a round icon button, so it covers less of the cards behind it.
+   The words stay for screen readers (same as .sr-only), so the button keeps its name. */
+@media (max-width: 520px) {
+  .chat-fab { width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .chat-fab__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chat-fab svg { width: 26px; height: 26px; }
+}
 .sheet--chat { padding: 0; overflow: hidden; }
 .sheet--chat[open] { height: 85vh; height: 85dvh; display: flex; }
 .chat-inner { position: relative; flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; padding: 8px 16px 12px; }
