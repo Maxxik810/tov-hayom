@@ -4,5 +4,6 @@
   { "id": "ashkelon",   "label": "אשקלון",  "in_label": "באשקלון" },
   { "id": "beer_sheva", "label": "באר שבע", "in_label": "בבאר שבע" },
   { "id": "latrun",     "label": "לטרון",   "in_label": "בלטרון" },
-  { "id": "gedera",     "label": "גדרה",    "in_label": "בגדרה" }
+  { "id": "gedera",     "label": "גדרה",    "in_label": "בגדרה" },
+  { "id": "negev",      "label": "נגב",     "in_label": "בנגב" }
 ]

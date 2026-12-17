@@ -22,7 +22,7 @@ test('shelf: the type is ignored on food', () => {
   assert.deepEqual(ids(filterShelf(PLACES, { kind: 'food', category: 'museums' })), ['f1', 'f2']);
 });
 test('shelf: chips only for values that have places, in the fixed order', () => {
-  const order = ['ashdod', 'nitzanim', 'ashkelon', 'beer_sheva', 'latrun', 'gedera'];
+  const order = ['ashdod', 'nitzanim', 'ashkelon', 'beer_sheva', 'latrun', 'gedera', 'negev'];
   assert.deepEqual(chipValues(PLACES, 'visit', 'area', order), ['ashdod', 'beer_sheva', 'latrun']);
   assert.deepEqual(chipValues(PLACES, 'food', 'area', order), ['ashdod', 'gedera']);
 });
@@ -99,4 +99,12 @@ test('tags: filter by tag and show only tags that exist after city/type', () => 
   assert.deepEqual(tagChips(places, { kind: 'visit', area: 'beer_sheva', category: 'all', indoor, order }), ['accessible']);
   assert.deepEqual(tagChips(places, { kind: 'visit', area: 'ashdod', category: RAINY, indoor, order }), ['family']);
   assert.deepEqual(tagChips(places, { kind: 'food', area: 'all', category: 'all', indoor, order }), []);
+});
+
+// ---------- Negev area (17.12.2026) ----------
+import { areaInMessage } from '../lib/chat.js';
+test('areas: the Negev area exists and the chat finds it', () => {
+  const list = JSON.parse(readFileSync(new URL('../data/areas.json', import.meta.url), 'utf8'));
+  assert.ok(list.some(a => a.id === 'negev' && a.label === 'נגב'));
+  assert.equal(areaInMessage('יער בנגב'), 'negev');
 });
