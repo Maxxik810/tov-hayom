@@ -171,5 +171,30 @@
     "author": "צלם ב-Pexels",
     "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
     "source_url": "https://www.pexels.com/photo/9833552/"
+  },
+  "besor-national-park-nature.jpg": {
+    "author": "Mboesch",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nahal-besor-eshkol-park.JPG"
+  },
+  "beeri-badlands-nature.jpg": {
+    "author": "Adiel lo",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beeri_badlands.JPG"
+  },
+  "yatir-forest-nature.jpg": {
+    "author": "Okedem",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yatir_Forest,_Israel_no.1.jpg"
+  },
+  "givat-69-hasa-forest-nature.jpg": {
+    "author": "Bukvoed",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nitsanim-Hill-69-649.jpg"
+  },
+  "givat-yona-ashdod-nature.jpg": {
+    "author": "סתיו קונשטיק, פיקיוויקי",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:112012_ashdod_givat_yona_PikiWiki_Israel.jpg"
   }
 }
