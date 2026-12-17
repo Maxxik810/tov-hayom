@@ -1,4 +1,4 @@
--- 17.12.2026: the Negev area for 6 new nature places (Besor, Yatir; Lahav dropped 17.12: main road closed).
+-- 17.12.2026: the Negev area for 6 new nature places (Besor, Be'eri badlands, Yatir; Lahav dropped 17.12: main road closed).
 -- Run once, in the Supabase SQL editor, only after Max approves step 2.
 -- Rows approved by Max on 17.12.2026 (step 2 table). Coordinates checked against OpenStreetMap; forests use an entry point.
 begin;
@@ -11,6 +11,7 @@ alter table places add constraint places_area_check
 insert into places (name, category, area, nav_address, lat, lng, verification_level, last_verified_at, verification_source, source_url, is_blocked, opening_hours, image_file, tags, open_days)
 select * from (values
   ('גן לאומי הבשור', 'nature_parks', 'negev', 'גן לאומי הבשור', 31.308390, 34.489593, 'verified', '2026-12-17'::date, 'אתר רשות הטבע והגנים', 'https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%94%D7%91%D7%A9%D7%95%D7%A8-%D7%A4%D7%90%D7%A8%D7%A7-%D7%90%D7%A9%D7%9B%D7%95%D7%9C/', true, 'שעון חורף: א''-ה'' ושבת 08:00-16:00, ו'' וערבי חג 08:00-15:00. הכניסה נסגרת שעה לפני. מבוגר 24 ש"ח, ילד 10 ש"ח. מומלץ להירשם מראש', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[]),
+  ('שמורת הבתרונות ביער בארי', 'nature_parks', 'negev', 'מצפור הבתרונות, יער בארי', 31.440527, 34.469776, 'verified', '2026-12-17'::date, 'אתר קק"ל', 'https://www.kkl.org.il/travel/beeri_forest/', true, 'שטח פתוח, בלי שעות', null, array['free']::text[], array[0,1,2,3,4,5,6]::smallint[]),
   ('יער יתיר', 'nature_parks', 'negev', 'בית היערן, יער יתיר', 31.337546, 35.034093, 'verified', '2026-12-17'::date, 'אתר קק"ל', 'https://kkl-jnf.org/tourism-and-recreation/camping-picnic-sites/recreation_areas_barbecue_2022/south/parking_lot_yatir/', true, 'שטח פתוח, בלי שעות', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[]),
   ('גבעה 69 ביער חסה', 'nature_parks', 'ashdod', 'חניון גבעה 69', 31.725685, 34.650042, 'verified', '2026-12-17'::date, 'אתר קק"ל', 'https://www.kkl.org.il/travel/parking_lot_69/', true, 'שטח פתוח, בלי שעות', null, array['free']::text[], array[0,1,2,3,4,5,6]::smallint[]),
   ('יער עזריקם', 'nature_parks', 'ashdod', 'יער עזריקם', 31.745548, 34.709840, 'verified', '2026-12-17'::date, 'חריג: ביקור במקום ב-17.12.2026 ורישום בחיפוש של קק"ל', null, true, 'שטח פתוח, בלי שעות', null, '{}'::text[], array[0,1,2,3,4,5,6]::smallint[]),
