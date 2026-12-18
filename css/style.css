@@ -672,3 +672,26 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
   #shelf .card--shelf:hover { box-shadow: var(--shadow-md); }
   #shelf-dots { display: none; }
 }
+
+/* Motion on the main buttons (18.12.2026, Max chose option 1 + rolling dice).
+   1. The button is pressed in a little for 0.1 seconds and comes back.
+   2. The 🎲 rolls: once on the button that was pressed, and in the title while the reel spins.
+   Both are off for people who asked for less motion in the phone settings. */
+.btn--primary, .nav-btn, .chat-fab, .chat-send, .surprise-btn { transition: transform .1s ease-out; }
+.btn--primary:active:not(:disabled), .nav-btn:active, .chat-fab:active,
+.chat-send:active:not(:disabled), .surprise-btn:active:not(:disabled) { transform: scale(.95); }
+.dice { display: inline-block; }
+.dice--once { animation: dice-roll .6s ease-out; }
+.is-rolling .sheet__title .dice { animation: dice-roll .45s linear infinite; }
+@keyframes dice-roll {
+  0% { transform: rotate(0); }
+  25% { transform: translateY(-4px) rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: translateY(-4px) rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary, .nav-btn, .chat-fab, .chat-send, .surprise-btn { transition: none; }
+  .btn--primary:active, .nav-btn:active, .chat-fab:active, .chat-send:active, .surprise-btn:active { transform: none; }
+  .dice--once, .is-rolling .sheet__title .dice { animation: none; }
+}
