@@ -44,6 +44,7 @@ function frame(place, final) {
 }
 
 function reveal(place) {
+  dialog.classList.remove('is-rolling');
   chosen = place;
   reel.replaceChildren(el('p', 'reel__tada', '🎉 יצא לכם:'), frame(place, true));
   result.textContent = `יצא לכם: ${place.name}, ${metaText(place)}`;
@@ -66,6 +67,8 @@ function spin() {
     reveal(pick);
     return;
   }
+  // The dice in the title roll while the names change (18.12.2026). CSS turns it off with "reduce motion".
+  dialog.classList.add('is-rolling');
   // Slows down toward the end, like a slot machine. Every frame is a real verified place.
   const delays = [60, 60, 60, 70, 70, 80, 90, 100, 120, 140, 170, 210, 260];
   let i = Math.floor(Math.random() * places.length);
@@ -79,8 +82,18 @@ function spin() {
   step(0);
 }
 
+// One short roll of the dice on the button that was pressed (18.12.2026)
+function rollOnce(button) {
+  const dice = button?.querySelector('.dice');
+  if (!dice || reduceMotion.matches) return;
+  dice.classList.remove('dice--once');
+  void dice.offsetWidth; // restart the animation on a quick second press
+  dice.classList.add('dice--once');
+}
+
 export function openSurprise(placesNow, from) {
   getPlaces = placesNow;
+  rollOnce(from);
   opener = from ?? document.activeElement;
   if (!dialog.open) dialog.showModal();
   dialog.querySelector('.close-btn').focus();
@@ -98,6 +111,7 @@ detailsBtn.addEventListener('click', () => {
 dialog.querySelector('.close-btn').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => {
+  dialog.classList.remove('is-rolling');
   spinId += 1;
   clearTimeout(timer);
   if (opener && document.contains(opener) && !document.querySelector('dialog[open]')) opener.focus();
