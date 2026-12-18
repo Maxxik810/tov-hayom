@@ -28,8 +28,8 @@ export function tileEl(place) {
 // Small WebP copies (320, 480, 720 and 960 pixels wide) sit in img/places/<width>/, so the phone
 // downloads only the size it shows (Lighthouse, 15.12.2026). The original stays as the fallback.
 const SIZES = {
-  today: '(max-width: 480px) calc(100vw - 32px), 448px',
-  shelf: '(max-width: 480px) 42vw, 190px'
+  today: '(max-width: 480px) calc(100vw - 32px), (min-width: 900px) 456px, 448px',
+  shelf: '(max-width: 480px) 42vw, (min-width: 900px) 300px, 190px'
 };
 
 export const WIDTHS = [320, 480, 720, 960];
@@ -39,7 +39,9 @@ export function imageSrcset(file) {
   return WIDTHS.map(w => `img/places/${w}/${stem}.webp ${w}w`).join(', ');
 }
 
-export function media(place, { eager, size = 'today' }) {
+// decorative: the image sits inside a button that already says the name (shelf card), so the screen
+// reader gets an empty alt and does not read the name twice (17.12.2026)
+export function media(place, { eager, size = 'today', decorative = false }) {
   const box = el('div', 'card__media');
   if (!imageCredit(place.image_file)) {
     box.append(tileEl(place));
@@ -77,6 +79,7 @@ export function media(place, { eager, size = 'today' }) {
     img.alt = `תמונה להמחשה: ${img.alt}`;
     box.append(el('span', 'card__illus', 'תמונה להמחשה'));
   }
+  if (decorative) img.alt = '';
   return box;
 }
 
@@ -137,8 +140,13 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
     const body = el('div', 'card__body');
     const check = el('div', 'card__check');
     check.append(renderBadge(place.verification_level, { interactive: true }), el('span', 'caption', `נבדק לאחרונה: ${date}`));
+    // The sun is decoration: hidden from screen readers (17.12.2026)
+    const todayTag = el('span', 'tag-today');
+    const sun = el('span', '', '☀');
+    sun.setAttribute('aria-hidden', 'true');
+    todayTag.append(sun, ' טיול היום');
     body.append(
-      el('span', 'tag-today', '☀ טיול היום'),
+      todayTag,
       el('h2', 'card__title', place.name),
       el('p', 'card__meta', metaText(place)),
       check,
@@ -177,6 +185,6 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
   if (open) label.append(open);
   const tags = tagsEl(place);
   if (tags) label.append(tags);
-  card.append(media(place, { eager: false, size: 'shelf' }), label);
+  card.append(media(place, { eager: false, size: 'shelf', decorative: true }), label);
   return card;
 }

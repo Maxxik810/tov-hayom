@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tov Hayom</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <meta name="description" content="כל יום מקום אחד מאומת, עם תג אימות ותאריך בדיקה.">
   <link rel="preload" href="fonts/varela-round-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -26,7 +27,7 @@
 </head>
 <body>
   <header class="topbar">
-    <h1 class="logo" dir="ltr"><span class="logo-tov">Tov</span> Hayom</h1>
+    <h1 class="logo" dir="ltr" lang="en" aria-label="Tov Hayom"><span class="logo-tov">Tov</span><img class="logo-icon" src="img/logo.svg" alt="" width="32" height="32"><span>Hayom</span></h1>
   </header>
 
   <main id="main" class="page" aria-busy="true">
@@ -46,8 +47,12 @@
         <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
       </div>
       <div id="shelf-areas" class="shelf-chips" role="group" aria-label="סינון לפי עיר" hidden></div>
-      <div id="shelf-cats" class="shelf-chips" role="group" aria-label="סינון לפי סוג" hidden></div>
-      <div id="shelf-tags" class="shelf-chips" role="group" aria-label="סינון לפי למי זה מתאים" hidden></div>
+      <!-- "עוד סינונים" (17.12.2026): type and "מתאים ל" open on demand, so the places show sooner on the phone -->
+      <button type="button" id="more-filters" class="filter-btn filter-btn--sm more-filters-btn" aria-expanded="false" aria-controls="more-filters-box" hidden>עוד סינונים<span class="more-count"></span> <span class="more-chev" aria-hidden="true">▾</span></button>
+      <div id="more-filters-box" class="more-filters" hidden>
+        <div id="shelf-cats" class="shelf-chips" role="group" aria-label="סינון לפי סוג" hidden></div>
+        <div id="shelf-tags" class="shelf-chips" role="group" aria-label="סינון לפי למי זה מתאים" hidden></div>
+      </div>
       <p id="shelf-empty" class="shelf-empty" role="status" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
       <div id="shelf" class="shelf" role="region" aria-labelledby="shelf-title" tabindex="0"></div>
       <div id="shelf-dots" class="dots" aria-hidden="true"></div>
@@ -78,12 +83,12 @@
     <button type="button" class="close-btn" aria-label="סגירה">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <h2 id="surprise-title" class="sheet__title">🎲 הפתיעו אותי</h2>
+    <h2 id="surprise-title" class="sheet__title"><span aria-hidden="true">🎲</span> הפתיעו אותי</h2>
     <div class="reel" aria-hidden="true"></div>
     <p class="reel__result" role="status"></p>
     <div class="reel__actions" hidden>
       <button type="button" class="btn btn--primary reel__details">לפרטים</button>
-      <button type="button" class="btn btn--secondary reel__again">🎲 עוד פעם</button>
+      <button type="button" class="btn btn--secondary reel__again"><span aria-hidden="true">🎲</span> עוד פעם</button>
     </div>
   </dialog>
 
@@ -98,7 +103,7 @@
 
   <button type="button" id="chat-open" class="chat-fab" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>
-    <span>מה עושים היום?</span>
+    <span class="chat-fab__text">מה עושים היום?</span>
   </button>
 
   <dialog id="chat" class="sheet sheet--chat" aria-labelledby="chat-title">
