@@ -161,7 +161,12 @@ test('reply line: by count and area, "באשדוד והסביבה" when no area'
   // No area named: the words follow the places found
   const A = { area: 'ashdod' }, G = { area: 'gedera' }, B = { area: 'beer_sheva' };
   assert.equal(replyLine(2, null, [A, A]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד. בואו נבחר:');
-  assert.equal(replyLine(2, null, [G, B]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים בסביבה. בואו נבחר:');
+  assert.equal(replyLine(2, null, [G, B]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים בכמה אזורים. בואו נבחר:');
+  // Far areas (19.12.2026): never "באשדוד והסביבה" for the Negev
+  const N = { area: 'negev' }, K = { area: 'ashkelon' };
+  assert.equal(replyLine(3, null, [A, A, N]), 'יש! 🎉 מצאתי לכם 3 מקומות מאומתים בכמה אזורים. בואו נבחר:');
+  assert.equal(replyLine(2, null, [N, N]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים בנגב. בואו נבחר:');
+  assert.equal(replyLine(2, null, [A, K]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
   assert.equal(replyLine(1, null, [G]), 'יש! 🎉 מצאתי לכם מקום מאומת אחד בסביבה.');
   assert.equal(replyLine(2, null, [A, G]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
   assert.equal(replyLine(2, 'ashkelon', [A, G]), 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשקלון. בואו נבחר:');
@@ -179,7 +184,8 @@ test('chat: chip category does not call the model', async () => {
   const r = run({ category: 'museums' }, null);
   const res = await r.promise;
   assert.equal(r.calls(), 0);
-  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים באשדוד והסביבה. בואו נבחר:');
+  // Ashdod + Beer Sheva: Beer Sheva is not "the area around Ashdod" (19.12.2026)
+  assert.equal(res.reply, 'יש! 🎉 מצאתי לכם 2 מקומות מאומתים בכמה אזורים. בואו נבחר:');
 });
 test('chat: area with no verified match returns the no-match line', async () => {
   const r = run({ message: 'תיאטרון בלטרון' }, extracted({ understood: true, category: 'theaters', area: 'latrun', keywords: [] }));

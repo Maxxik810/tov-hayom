@@ -178,10 +178,11 @@ export function openDetails(place, from) {
   const rows = el('ul', 'info-rows');
   const hours = infoRow('clock', 'שעות פתיחה', place.opening_hours ? place.opening_hours : noInfo());
   hours.valueBox.classList.add('hours-text');
-  const rating = infoRow('star', 'דירוג', place.has_rating ? 'טוען...' : noInfo());
-  rating.valueBox.setAttribute('aria-live', 'polite');
+  // No rating for this place: the row is left out, so the sheet does not open on a missing fact (19.12.2026)
+  const rating = place.has_rating ? infoRow('star', 'דירוג', 'טוען...') : null;
+  if (rating) rating.valueBox.setAttribute('aria-live', 'polite');
   const area = infoRow('pin', 'אזור', areaLabel(place.area));
-  rows.append(hours.li, rating.li, area.li);
+  rows.append(...[hours.li, rating?.li, area.li].filter(Boolean));
 
   const report = el('button', 'report-link');
   report.type = 'button';
@@ -210,7 +211,7 @@ export function openDetails(place, from) {
   if (!dialog.open) dialog.showModal();
   dialog.querySelector('.close-btn').focus();
 
-  if (place.has_rating) loadRating(place, rating.valueBox, openId);
+  if (rating) loadRating(place, rating.valueBox, openId);
 }
 
 // X, a click on the dark background, and Esc (built into <dialog>) close it

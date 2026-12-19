@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tov Hayom</title>
+  <title>Tov Hayom | המלצה יומית אחת, מאומתת</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <meta name="description" content="כל יום מקום אחד מאומת, עם תג אימות ותאריך בדיקה.">
+  <!-- Link preview in WhatsApp and social apps (19.12.2026) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tov Hayom">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:url" content="https://tov-hayom.vercel.app/">
+  <meta property="og:title" content="Tov Hayom | המלצה יומית אחת, מאומתת">
+  <meta property="og:description" content="כל יום מקום אחד מאומת לטיול, עם תג אימות ותאריך בדיקה.">
+  <meta property="og:image" content="https://tov-hayom.vercel.app/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="הלוגו של Tov Hayom: שמש עם סימן וי, והמשפט המלצה יומית אחת, מאומתת">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/varela-round-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <!-- Ask for everything the first screen needs at once, not one file after another (Lighthouse, 15.12.2026) -->
@@ -28,6 +40,7 @@
 <body>
   <header class="topbar">
     <h1 class="logo" dir="ltr" lang="en" aria-label="Tov Hayom"><span class="logo-tov">Tov</span><img class="logo-icon" src="img/logo.svg" alt="" width="32" height="32"><span>Hayom</span></h1>
+    <p class="tagline">המלצה יומית אחת, מאומתת</p>
   </header>
 
   <main id="main" class="page" aria-busy="true">
