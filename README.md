@@ -4,6 +4,8 @@
 
 Live site: **https://tov-hayom.vercel.app**
 
+The project story, in Hebrew: **https://tov-hayom.vercel.app/case-study.html**
+
 <p align="center">
   <img src="docs/screenshots/phone-home.png" width="260" alt="Today's card on a phone">
   <img src="docs/screenshots/phone-details.png" width="260" alt="Place details with the Why trust it box">
