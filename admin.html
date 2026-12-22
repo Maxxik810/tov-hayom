@@ -33,6 +33,25 @@
         </div>
         <button id="login-submit" class="btn btn--primary btn--full" type="submit">כניסה</button>
         <p id="login-error" class="form-error" role="alert"></p>
+        <button id="forgot" class="link-btn" type="button">שכחתי סיסמה</button>
+        <p id="login-info" class="saved" role="status"></p>
+      </form>
+    </section>
+
+    <!-- 8b. New password, after the link in the email -->
+    <section id="reset-view" class="login-card" aria-labelledby="reset-title" hidden>
+      <h2 id="reset-title" class="login-title">סיסמה חדשה</h2>
+      <form id="reset-form" novalidate>
+        <div class="field">
+          <label for="reset-password">סיסמה חדשה, לפחות 12 תווים</label>
+          <input id="reset-password" name="new-password" type="password" autocomplete="new-password" dir="ltr" minlength="12" required>
+        </div>
+        <div class="field">
+          <label for="reset-again">אותה סיסמה שוב</label>
+          <input id="reset-again" name="new-password-again" type="password" autocomplete="new-password" dir="ltr" required>
+        </div>
+        <button id="reset-submit" class="btn btn--primary btn--full" type="submit">שמירת הסיסמה</button>
+        <p id="reset-error" class="form-error" role="alert"></p>
       </form>
     </section>
 

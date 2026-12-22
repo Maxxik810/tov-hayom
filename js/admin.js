@@ -4,6 +4,11 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 import { loadLists, categoryLabel, areaLabel, formatDate } from './lists.js';
 import { renderBadge } from './badge.js';
 
+// Read the link from the email before the client clears it from the address
+const linkParams = new URLSearchParams(location.hash.slice(1));
+const isRecovery = linkParams.get('type') === 'recovery' && linkParams.has('access_token');
+const linkFailed = linkParams.has('error');
+
 const auth = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY).auth;
 
 const $ = id => document.getElementById(id);
@@ -63,6 +68,8 @@ async function handleError(err, showMessage) {
 
 // ---------- 8. sign-in ----------
 function showLogin(message = '') {
+  $('reset-view').hidden = true;
+  $('login-info').textContent = '';
   placesView.hidden = true;
   logoutBtn.hidden = true;
   loginView.hidden = false;
@@ -90,6 +97,60 @@ $('login-form').addEventListener('submit', async e => {
     }
     $('login-password').value = '';
     await showPlaces();
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+// ---------- 8b. forgotten password (22.12.2026) ----------
+// The reply is the same for every address, so it does not reveal which one is the admin's.
+$('forgot').addEventListener('click', async () => {
+  const email = $('login-email').value.trim();
+  $('login-error').textContent = '';
+  $('login-info').textContent = '';
+  if (!email) {
+    $('login-error').textContent = 'קודם כתבו את המייל, ואז לחצו שוב';
+    $('login-email').focus();
+    return;
+  }
+  $('forgot').disabled = true;
+  try {
+    const { error } = await auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin.html` });
+    if (error) $('login-error').textContent = 'המייל לא נשלח. נסו שוב בעוד שעה';
+    else $('login-info').textContent = 'אם זה המייל של המנהל, נשלח אליו קישור. בדקו גם בספאם';
+  } finally {
+    $('forgot').disabled = false;
+  }
+});
+
+function showReset() {
+  loginView.hidden = true;
+  placesView.hidden = true;
+  logoutBtn.hidden = true;
+  $('reset-view').hidden = false;
+  $('reset-password').focus();
+}
+
+$('reset-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const password = $('reset-password').value;
+  const errorBox = $('reset-error');
+  errorBox.textContent = '';
+  if (password.length < 12) { errorBox.textContent = 'הסיסמה קצרה מדי. צריך לפחות 12 תווים'; return; }
+  if (password !== $('reset-again').value) { errorBox.textContent = 'שתי הסיסמאות לא זהות'; return; }
+  const submit = $('reset-submit');
+  submit.disabled = true;
+  try {
+    const { error } = await auth.updateUser({ password });
+    if (error) {
+      errorBox.textContent = error.code === 'same_password' ? 'זו הסיסמה הקודמת. בחרו סיסמה אחרת' : 'הסיסמה לא נשמרה. בקשו קישור חדש ונסו שוב';
+      return;
+    }
+    $('reset-form').reset();
+    $('reset-view').hidden = true;
+    await auth.signOut({ scope: 'others' }).catch(() => {});
+    await showPlaces();
+    showSaved('הסיסמה הוחלפה');
   } finally {
     submit.disabled = false;
   }
@@ -581,8 +642,10 @@ async function setReportStatus(placeId, reportId, status, li) {
 
 // ---------- start ----------
 const { data } = await auth.getSession();
-if (data.session) {
+if (data.session && isRecovery) {
+  showReset();
+} else if (data.session) {
   await showPlaces();
 } else {
-  showLogin();
+  showLogin(linkFailed || isRecovery ? 'הקישור מהמייל פג או כבר נוצל. בקשו קישור חדש' : '');
 }

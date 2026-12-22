@@ -505,7 +505,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   box-shadow: var(--shadow-md);
 }
 .login-title { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
-#login-form { display: flex; flex-direction: column; gap: 16px; }
+:is(#login-form, #reset-form) { display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- 9. טבלת מקומות ---------- */
 .table-wrap {
