@@ -43,6 +43,7 @@
   <link rel="modulepreload" href="js/gallery.js">
   <link rel="modulepreload" href="js/favs.js">
   <link rel="modulepreload" href="js/pair.js">
+  <link rel="modulepreload" href="js/near.js">
   <link rel="modulepreload" href="js/plan.js">
   <link rel="modulepreload" href="js/report.js">
   <script defer src="js/analytics.js"></script>
@@ -88,6 +89,8 @@
         <button type="button" id="near-me" class="filter-btn near-btn" aria-pressed="false"><span aria-hidden="true">📍</span> קרוב אליי</button>
         <button type="button" id="more-filters" class="filter-btn more-filters-btn" aria-expanded="false" aria-controls="more-filters-box" hidden><svg class="more-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg>סינון<span class="more-count"></span></button>
       </div>
+      <!-- "הכי קרובים אליך" (22.12.2026, F42): only after a location, and only distances that add places -->
+      <div id="near-range" class="shelf-chips near-range" role="group" aria-label="עד איזה מרחק" hidden></div>
       <p id="near-status" class="caption near-status" role="status" aria-live="polite"></p>
       <div id="more-filters-box" class="more-filters" hidden>
         <div class="filter-row" hidden><h3 id="row-area">עיר</h3><div id="shelf-areas" class="shelf-chips" role="group" aria-labelledby="row-area"></div></div>

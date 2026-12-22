@@ -5,7 +5,7 @@ import { setKnownPlaces } from './plan.js';
 import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
 import { openSurprise } from './surprise.js';
 import { renderCard, setTodayDate, getTodayDate } from './card.js';
-import { sortByDistance, distanceText } from './near.js';
+import { sortByDistance, distanceText, mixFirst, rangeSteps } from './near.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
 import { foodRow } from './card.js';
@@ -109,6 +109,11 @@ moreBtn.addEventListener('click', () => {
 // "קרוב אליי" state, in this page only
 let nearOrigin = null;
 let nearKm = new Map();
+// "הכי קרובים אליך" (22.12.2026, F42): how far, in km, or 'all'
+const rangeBox = document.getElementById('near-range');
+const shelfTitle = document.getElementById('shelf-title');
+const shelfTitleText = shelfTitle.textContent;
+let shelfRange = 'all';
 let shelfArea = 'all';
 let shelfCat = 'all';
 const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
@@ -168,7 +173,7 @@ function showFavsRow() {
 favsRow.addEventListener('click', () => {
   favsOnly = !favsOnly;
   // Start with the whole list, so the number on the row is the number on the shelf
-  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfSaturday = false; }
+  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfSaturday = false; shelfRange = 'all'; }
   showFavsRow();
   refreshShelf();
   shelf.scrollTo({ left: 0 });
@@ -194,8 +199,14 @@ favsDelete.addEventListener('click', e => { if (e.target === favsDelete) favsDel
 favsDelete.addEventListener('close', () => (favsClear.hidden ? filterBox.querySelector('[data-filter]') : favsClear).focus());
 
 function refreshShelf() {
-  const source = favsOnly ? favorites() : shelfPlaces;
+  const everything = favsOnly ? favorites() : shelfPlaces;
   const kind = favsOnly ? 'all' : shelfFilter;
+  // "קרוב אליי": distances only after the user allowed location. Nothing is saved.
+  nearKm = sortByDistance(everything, nearOrigin).km;
+  const inRange = p => shelfRange === 'all' || nearKm.get(p.id) <= shelfRange;
+  if (!nearOrigin || !everything.some(p => matchesKind(p, kind) && inRange(p))) shelfRange = 'all';
+  // The other rows offer only what is inside the chosen distance, so no press ends in an empty shelf
+  const source = everything.filter(inRange);
   // With "פתוח בשבת" on, the other rows offer only what is open on Saturday, so no press switches it off
   if (shelfSaturday && !source.some(p => matchesKind(p, kind) && openOnSaturday(p))) shelfSaturday = false;
   const pool = shelfSaturday ? source.filter(openOnSaturday) : source;
@@ -224,14 +235,27 @@ function refreshShelf() {
   moreCount.textContent = active ? ` (${active})` : '';
   moreBtn.classList.toggle('is-on', active > 0);
   const filtered = filterShelf(source, { ...chosen, saturday: shelfSaturday });
-  // "קרוב אליי": sorted by distance only after the user allowed location. Nothing is saved.
-  const near = sortByDistance(filtered, nearOrigin);
-  nearKm = near.km;
-  const list = near.list;
+  const sorted = sortByDistance(filtered, nearOrigin).list;
+  const list = nearOrigin && kind === 'all' && !favsOnly ? mixFirst(sorted, nearKm) : sorted;
+  showRanges(filterShelf(everything, { ...chosen, saturday: shelfSaturday }));
+  shelfTitle.textContent = nearOrigin && !favsOnly ? 'הכי קרובים אליך' : shelfTitleText;
   shownPlaces = list;
   surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
   shelfEmpty.textContent = filterShelf(source, { kind }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
+}
+
+// The distances under the buttons, only after a location and only when there is something to choose
+function showRanges(places) {
+  const steps = nearOrigin ? rangeSteps(places, nearKm, shelfRange) : [];
+  rangeBox.hidden = steps.length === 0;
+  rangeBox.replaceChildren(...[{ max: 'all' }, ...steps].map(({ max, count }) => {
+    const b = el('button', 'filter-btn filter-btn--sm', max === 'all' ? 'כל מרחק' : `עד ${max} ק"מ (${count})`);
+    b.type = 'button';
+    b.dataset.range = String(max);
+    b.setAttribute('aria-pressed', String(max === shelfRange));
+    return b;
+  }));
 }
 
 function setShelfPlaces(places) {
@@ -250,8 +274,11 @@ function setShelfPlaces(places) {
 
 filterBox.addEventListener('click', e => {
   const button = e.target.closest('[data-filter]');
-  if (!button || (!favsOnly && button.dataset.filter === shelfFilter)) return;
-  shelfFilter = button.dataset.filter;
+  if (!button) return;
+  const again = !favsOnly && button.dataset.filter === shelfFilter;
+  if (again && !nearOrigin) return;
+  // Near me: a second press goes back to places to visit and to eat together
+  shelfFilter = again ? 'all' : button.dataset.filter;
   favsOnly = false;
   showFavsRow();
   refreshShelf();
@@ -272,6 +299,7 @@ function onChip(box, key, set) {
 onChip(areasBox, 'area', v => { shelfArea = v; });
 onChip(catsBox, 'cat', v => { shelfCat = v; });
 onChip(tagsBox, 'tag', v => { shelfTag = v; });
+onChip(rangeBox, 'range', v => { shelfRange = v === 'all' ? v : Number(v); });
 saturdayBtn.addEventListener('click', () => {
   shelfSaturday = !shelfSaturday;
   refreshShelf();
@@ -286,6 +314,11 @@ function setNear(origin, text) {
   nearOrigin = origin;
   nearBtn.setAttribute('aria-pressed', String(Boolean(origin)));
   nearStatus.textContent = text;
+  // Near me starts with places to visit and to eat together (22.12.2026, Max). Off: back to the usual shelf.
+  if (origin) shelfFilter = 'all';
+  else if (shelfFilter === 'all') shelfFilter = 'visit';
+  shelfRange = 'all';
+  showFavsRow();
   refreshShelf();
   shelf.scrollTo({ left: 0 });
 }
@@ -297,7 +330,7 @@ nearBtn.addEventListener('click', () => {
   navigator.geolocation.getCurrentPosition(
     pos => {
       nearBtn.disabled = false;
-      setNear({ lat: pos.coords.latitude, lng: pos.coords.longitude }, 'המדף מסודר מהקרוב לרחוק, בקו אוויר');
+      setNear({ lat: pos.coords.latitude, lng: pos.coords.longitude }, 'המרחק בקו אוויר. המיקום לא נשלח ולא נשמר.');
     },
     () => { nearBtn.disabled = false; nearStatus.textContent = NEAR_FAIL; },
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
@@ -415,7 +448,7 @@ async function load() {
     if (data.today) {
       const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });
       const food = foodNear(data.today.place);
-      if (food) card.querySelector('.today__foot').append(foodRow(food));
+      if (food) card.querySelector('.today__foot').append(foodRow(food, data.today.place));
       card.querySelector('.today__photo').append(heartButton(data.today.place));
       todayBox.replaceChildren(card);
     } else {

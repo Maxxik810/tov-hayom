@@ -29,3 +29,37 @@ export function distanceText(km) {
   if (km < 1) return 'פחות מק"מ ממך';
   return `כ-${Math.round(km)} ק"מ ממך`;
 }
+
+// ---------- "הכי קרובים אליך" (22.12.2026, F42) ----------
+const FOOD = 'food';
+
+// The first three cards are of different types, and one of them is a food place, so the visitor also
+// finds what they did not look for. Only places close to the nearest one (up to `slack` km farther):
+// a far place never jumps to the front. The rest stay from near to far. list = already sorted.
+export function mixFirst(list, km, slack = 5) {
+  if (list.length === 0 || !km.has(list[0].id)) return list;
+  const limit = km.get(list[0].id) + slack;
+  const first = [];
+  for (let i = 0; i < 3; i++) {
+    const options = list.filter(p => km.has(p.id) && km.get(p.id) <= limit && !first.some(f => f.category === p.category));
+    const food = i === 2 ? options.find(p => p.category === FOOD) : null;
+    const next = food ?? options[0];
+    if (next) first.push(next);
+  }
+  first.sort((a, b) => km.get(a.id) - km.get(b.id));
+  return [...first, ...list.filter(p => !first.includes(p))];
+}
+
+// The distances to choose from, by where the visitor is: only a step that adds places to the one before it,
+// and not a step that already holds everything ("כל מרחק" does that). The chosen step stays while it has places.
+export const RANGES = [10, 20, 30, 50];
+export function rangeSteps(places, km, current = 'all') {
+  const steps = [];
+  let before = 0;
+  for (const max of RANGES) {
+    const count = places.filter(p => km.has(p.id) && km.get(p.id) <= max).length;
+    if (count > 0 && (max === current || (count > before && count < places.length))) steps.push({ max, count });
+    before = Math.max(before, count);
+  }
+  return steps;
+}

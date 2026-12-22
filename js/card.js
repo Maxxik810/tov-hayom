@@ -1,5 +1,6 @@
 // The shared card component: renderCard(place, { variant: 'today' | 'shelf', sentence })
 // Every text from the data goes in with textContent only.
+import { distanceKm } from './near.js';
 import { categoryLabel, categoryFallback, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
 import { renderBadge } from './badge.js';
 import { openState, weekday } from './open-days.js';
@@ -89,7 +90,8 @@ export function media(place, { eager, size = 'today', decorative = false }) {
 
 // "And then, to eat" (15.12.2026): a small button under today's card and in place details.
 // It opens the details of a verified food place in the same area. Text goes in with textContent only.
-export function foodRow(food) {
+// `after` = the place it follows. A food place 10 km away or more says so, also on the daily card.
+export function foodRow(food, after = null) {
   const row = el('button', 'food-next');
   row.type = 'button';
   row.dataset.details = '';
@@ -98,7 +100,10 @@ export function foodRow(food) {
   icon.setAttribute('aria-hidden', 'true');
   const text = el('span', 'food-next__text');
   const name = el('span', 'food-next__name', food.name);
-  name.append(el('span', 'food-next__area', ` · ${areaLabel(food.area)}`));
+  const km = Number.isFinite(after?.lat) && Number.isFinite(food.lat) ? distanceKm(after, food) : 0;
+  const far = km >= 10;
+  name.append(el('span', 'food-next__area', ` · ${areaLabel(food.area)}${far ? `, כ-${Math.round(km)} ק"מ משם` : ''}`));
+  if (far) row.classList.add('food-next--far');
   text.append(el('span', 'food-next__label', 'ואחרי זה לאכול'), ' ', name);
   // No aria-label: the spoken name is the visible text, so voice control finds the button (WCAG 2.5.3).
   row.append(icon, text, ' ', renderBadge(food.verification_level));

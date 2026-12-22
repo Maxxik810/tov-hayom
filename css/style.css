@@ -285,7 +285,7 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 .today__foot .food-next__label, .today__foot .food-next__name { font-size: 13px; color: var(--text); }
 .today__foot .food-next__label::after { content: ":"; }
 /* The food place is always in the same city as today's place, so the small row does not repeat it */
-.today__foot .food-next__area { display: none; }
+.today__foot .food-next:not(.food-next--far) .food-next__area { display: none; }
 /* The badge keeps its check icon here. Its word stays for screen readers. */
 .today__foot .food-next .badge { padding: 0; min-height: 0; background: none; }
 .today__foot .food-next .badge span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -739,6 +739,10 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .near-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; }
 .near-status { margin: 0 0 10px; }
 .near-status:empty { display: none; }
+/* One row that slides, so the shelf stays high on the screen. The padding keeps the 44px touch area. */
+.near-range { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 0 6px 16px; margin: -4px 0 4px -16px; }
+.near-range::-webkit-scrollbar { display: none; }
+.near-range .filter-btn { flex: none; white-space: nowrap; }
 .near-dist { font-size: 13px; font-weight: 700; color: #0A57D0; }
 
 /* "עוד סינונים" (17.12.2026) */

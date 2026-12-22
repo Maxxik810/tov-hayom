@@ -206,7 +206,7 @@ export function openDetails(place, from) {
   // "And then, to eat" (15.12.2026): follows the place the user opened now
   const food = foodNear(place);
   if (food) {
-    const next = foodRow(food);
+    const next = foodRow(food, place);
     next.removeAttribute('data-details');
     next.addEventListener('click', () => openDetails(food, opener));
     details.push(next);
