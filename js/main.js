@@ -310,6 +310,12 @@ saturdayBtn.addEventListener('click', () => {
 const nearBtn = document.getElementById('near-me');
 const nearStatus = document.getElementById('near-status');
 const NEAR_FAIL = 'לא קיבלנו מיקום, המדף נשאר בסדר הרגיל';
+// The wait is the phone finding itself, not the site (measured 22.12.2026). A place from the last 15 minutes is
+// good enough for distances of 10 km and more, so it is used at once. It lives in this page only.
+const NEAR_FRESH = 15 * 60 * 1000;
+let lastNear = null;
+const nearWait = on => { nearBtn.disabled = on; nearBtn.classList.toggle('is-waiting', on); nearBtn.setAttribute('aria-busy', String(on)); };
+const showNear = origin => setNear(origin, 'המרחק בקו אוויר. המיקום לא נשלח ולא נשמר.');
 function setNear(origin, text) {
   nearOrigin = origin;
   nearBtn.setAttribute('aria-pressed', String(Boolean(origin)));
@@ -325,15 +331,17 @@ function setNear(origin, text) {
 nearBtn.addEventListener('click', () => {
   if (nearOrigin) { setNear(null, ''); return; }
   if (!('geolocation' in navigator)) { nearStatus.textContent = NEAR_FAIL; return; }
-  nearBtn.disabled = true;
-  nearStatus.textContent = 'מחפשים את המיקום שלכם...';
+  if (lastNear && Date.now() - lastNear.at < NEAR_FRESH) { showNear(lastNear.origin); return; }
+  nearWait(true);
+  nearStatus.textContent = 'מחפשים את המיקום שלכם. זה לוקח כמה שניות.';
   navigator.geolocation.getCurrentPosition(
     pos => {
-      nearBtn.disabled = false;
-      setNear({ lat: pos.coords.latitude, lng: pos.coords.longitude }, 'המרחק בקו אוויר. המיקום לא נשלח ולא נשמר.');
+      nearWait(false);
+      lastNear = { origin: { lat: pos.coords.latitude, lng: pos.coords.longitude }, at: Date.now() };
+      showNear(lastNear.origin);
     },
-    () => { nearBtn.disabled = false; nearStatus.textContent = NEAR_FAIL; },
-    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    () => { nearWait(false); nearStatus.textContent = NEAR_FAIL; },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: NEAR_FRESH }
   );
 });
 

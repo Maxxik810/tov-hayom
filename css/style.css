@@ -737,6 +737,11 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 
 /* "קרוב אליי" (15.12.2026) */
 .near-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; }
+/* While the phone looks for the location: the button is marked, and the pin moves */
+.near-btn.is-waiting { background: var(--blue-tint); border-color: var(--blue-text); color: var(--blue-text); opacity: 1; }
+.near-btn.is-waiting span { animation: near-hop .7s ease-in-out infinite alternate; }
+@keyframes near-hop { to { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .near-btn.is-waiting span { animation: none; } }
 .near-status { margin: 0 0 10px; }
 .near-status:empty { display: none; }
 /* One row that slides, so the shelf stays high on the screen. The padding keeps the 44px touch area. */
