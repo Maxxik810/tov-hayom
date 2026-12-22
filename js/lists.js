@@ -40,6 +40,9 @@ export const areaLabel = id => label(lists?.areas, id);
 export const areaInLabel = id => lists?.areas?.get(id)?.in_label ?? '';
 export const levelLabel = id => label(lists?.levels, id);
 export const imageCredit = file => (file ? credits.get(file) ?? null : null);
+// All photos of a place, the main one first (22.12.2026, F46). "more" sits next to the credit of the main photo
+// in data/image-credits.json, so the page makes no extra request. A photo with no credit is never shown.
+export const placePhotos = file => (imageCredit(file) ? [file, ...(credits.get(file).more ?? [])].filter(f => imageCredit(f)) : []);
 export const allCredits = () => [...credits.entries()];
 export const allLevels = () => [...(lists?.levels.values() ?? [])];
 

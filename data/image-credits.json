@@ -26,7 +26,11 @@
     "author": "מקף־עברי",
     "license": "CC0",
     "source_url": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%90%D7%92%D7%9D_%D7%94%D7%9E%D7%9C%D7%90%D7%9B%D7%95%D7%AA%D7%99_%D7%91%D7%A4%D7%90%D7%A8%D7%A7_%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%99%D7%9D,_%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8_2024.jpg",
-    "edited": true
+    "edited": true,
+    "more": [
+      "ashdod-yam-park-2.jpg",
+      "ashdod-yam-park-3.jpg"
+    ]
   },
   "ashdod-performing-arts.jpg": {
     "author": "מקף־עברי",
@@ -54,19 +58,31 @@
   "tel-beer-sheva.jpg": {
     "author": "Mboesch",
     "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Tel-beer-sheva-uebersicht.JPG"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tel-beer-sheva-uebersicht.JPG",
+    "more": [
+      "tel-beer-sheva-2.jpg",
+      "tel-beer-sheva-3.jpg"
+    ]
   },
   "ashkelon-national-park.jpg": {
     "author": "שלמה רודד, פיקיוויקי",
     "license": "CC BY 2.5",
     "source_url": "https://commons.wikimedia.org/wiki/File:140963_ashkelon_-_remains_of_a_basilica_in_the_national_p_PikiWiki_Israel.jpg",
-    "edited": true
+    "edited": true,
+    "more": [
+      "ashkelon-national-park-2.jpg",
+      "ashkelon-national-park-3.jpg"
+    ]
   },
   "latrun-yad-lashiryon.jpg": {
     "author": "Bukvoed",
     "license": "CC BY 3.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Centurion-Shot-Kal-Alef-latrun-2.jpg",
-    "edited": true
+    "edited": true,
+    "more": [
+      "latrun-yad-lashiryon-2.jpg",
+      "latrun-yad-lashiryon-3.jpg"
+    ]
   },
   "beer-sheva-river-park.jpg": {
     "author": "MorenoAmit",
@@ -186,7 +202,10 @@
     "author": "Mboesch",
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Nahal-besor-eshkol-park.JPG",
-    "edited": true
+    "edited": true,
+    "more": [
+      "besor-national-park-nature-2.jpg"
+    ]
   },
   "beeri-badlands-nature.jpg": {
     "author": "Adiel lo",
@@ -216,5 +235,51 @@
     "license": "Attribution",
     "source_url": "https://commons.wikimedia.org/wiki/File:Laxisj020.jpg",
     "edited": true
+  },
+  "latrun-yad-lashiryon-2.jpg": {
+    "author": "Elgaard",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Armored_Corps_museum_Latrun_view_of_tanks.jpg",
+    "edited": true
+  },
+  "latrun-yad-lashiryon-3.jpg": {
+    "author": "AVRAMGR",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ARMORED_CORPS_MUSEUM_LATRUN.JPG"
+  },
+  "ashkelon-national-park-2.jpg": {
+    "author": "Larisa sklar giller",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:71-7100-100_-_%D7%AA%D7%9C_%D7%90%D7%A9%D7%A7%D7%9C%D7%95%D7%9F_-_%D7%91%D7%90%D7%A8_%D7%90%D7%A0%D7%98%D7%99%D7%9C%D7%99%D7%94_-_%D7%9C%D7%A8%D7%99%D7%A1%D7%94_%D7%A1%D7%A7%D7%9C%D7%90%D7%A8_%D7%92%D7%99%D7%9C%D7%A8_(2).jpg"
+  },
+  "ashkelon-national-park-3.jpg": {
+    "author": "Larisa sklar giller",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:71-7100-100_-_%D7%AA%D7%9C_%D7%90%D7%A9%D7%A7%D7%9C%D7%95%D7%9F_-_%D7%A9%D7%91%D7%99%D7%9C_%D7%94%D7%97%D7%95%D7%9E%D7%94_-_%D7%9C%D7%A8%D7%99%D7%A1%D7%94_%D7%A1%D7%A7%D7%9C%D7%90%D7%A8_%D7%92%D7%99%D7%9C%D7%A8_(16).jpg"
+  },
+  "tel-beer-sheva-2.jpg": {
+    "author": "Oren Rozen",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tel_Be%27er_Sheva_181225_02_Wall.jpg"
+  },
+  "tel-beer-sheva-3.jpg": {
+    "author": "ד\"ר אבישי טייכר, פיקיוויקי",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_33681_Entrance_to_Tel_Beer_Sheva.JPG"
+  },
+  "ashdod-yam-park-2.jpg": {
+    "author": "מקף־עברי",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A8%D7%9B%D7%96_%D7%A4%D7%90%D7%A8%D7%A7_%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%99%D7%9D,_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%A9%D7%A7%D7%99%D7%A2%D7%94,_%D7%99%D7%95%D7%9C%D7%99_2024_06.jpg"
+  },
+  "ashdod-yam-park-3.jpg": {
+    "author": "מקף־עברי",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A8%D7%9B%D7%96_%D7%A4%D7%90%D7%A8%D7%A7_%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%99%D7%9D,_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%A9%D7%A7%D7%99%D7%A2%D7%94,_%D7%99%D7%95%D7%9C%D7%99_2024_02.jpg"
+  },
+  "besor-national-park-nature-2.jpg": {
+    "author": "ישראל פרקר, פיקיוויקי",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66476_eshkol_park_-_the_besor_national_park.jpg"
   }
 }
