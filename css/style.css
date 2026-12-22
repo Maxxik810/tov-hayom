@@ -94,6 +94,8 @@ h1.logo { display: inline-flex; align-items: center; gap: 8px; }
 .credits summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .credits ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
 .credits a { color: var(--blue-text); }
+.map-credit { font-size: 13px; color: var(--text-2); margin: 4px 0 0; }
+.map-credit a { color: var(--blue-text); }
 .card__illus {
   position: absolute; top: 8px; inset-inline-start: 8px;
   padding: 2px 10px; border-radius: 999px;
