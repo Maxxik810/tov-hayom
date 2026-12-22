@@ -40,10 +40,25 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <!-- The two soft dice of "הפתיעו אותי" (22.12.2026). Drawn here once, used three times below. -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="die-five">
+        <rect x="-9.5" y="-9.5" width="19" height="19" rx="6.5" fill="#fff" stroke="#7A4500" stroke-width="1.6"/>
+        <g fill="#7A4500"><circle cx="-4.3" cy="-4.3" r="1.9"/><circle cx="4.3" cy="-4.3" r="1.9"/><circle r="1.9"/><circle cx="-4.3" cy="4.3" r="1.9"/><circle cx="4.3" cy="4.3" r="1.9"/></g>
+      </g>
+      <g id="die-three">
+        <rect x="-9.5" y="-9.5" width="19" height="19" rx="6.5" fill="#FFD98A" stroke="#7A4500" stroke-width="1.6"/>
+        <g fill="#7A4500"><circle cx="-4" cy="-4" r="1.9"/><circle r="1.9"/><circle cx="4" cy="4" r="1.9"/></g>
+      </g>
+    </defs>
+  </svg>
   <header class="topbar">
     <h1 class="logo" dir="ltr" lang="en" aria-label="Tov Hayom"><span class="logo-tov">Tov</span><img class="logo-icon" src="img/logo.svg" alt="" width="32" height="32"><span>Hayom</span></h1>
-    <p class="tagline">המלצה יומית אחת, מאומתת</p>
+    <p class="tagline">כל יום מקום אחד שבדקנו בשבילכם</p>
   </header>
+
+  <div class="sun-band" aria-hidden="true"></div>
 
   <main id="main" class="page" aria-busy="true">
     <section id="today" aria-label="טיול היום"><!-- שלד טעינה מיידי, JS מחליף אותו --><div class="card card--today skeleton"><div class="sk sk-media" aria-hidden="true"></div><div class="card__body"><div class="sk sk-line sk-w30" aria-hidden="true"></div><div class="sk sk-lg sk-w70" aria-hidden="true"></div><div class="sk sk-line sk-w50" aria-hidden="true"></div><div class="sk sk-line sk-w90" aria-hidden="true"></div><div class="sk sk-line sk-w80" aria-hidden="true"></div><p class="loading-text">טוען...</p></div></div><div class="skeleton-shelf"><div class="sk sk-lg sk-w40" aria-hidden="true"></div><div class="skeleton-shelf__row"><div class="card card--shelf skeleton"><div class="sk sk-media" aria-hidden="true"></div><div class="card__body"><div class="sk sk-lg sk-w80" aria-hidden="true"></div><div class="sk sk-line sk-w60" aria-hidden="true"></div><div class="sk sk-line sk-w40" aria-hidden="true"></div></div></div><div class="card card--shelf skeleton"><div class="sk sk-media" aria-hidden="true"></div><div class="card__body"><div class="sk sk-lg sk-w80" aria-hidden="true"></div><div class="sk sk-line sk-w60" aria-hidden="true"></div><div class="sk sk-line sk-w40" aria-hidden="true"></div></div></div><div class="card card--shelf skeleton"><div class="sk sk-media" aria-hidden="true"></div><div class="card__body"><div class="sk sk-lg sk-w80" aria-hidden="true"></div><div class="sk sk-line sk-w60" aria-hidden="true"></div><div class="sk sk-line sk-w40" aria-hidden="true"></div></div></div></div></div></section>
@@ -51,7 +66,7 @@
     <section id="shelf-section" aria-labelledby="shelf-title" hidden>
       <div class="shelf-head">
         <h2 id="shelf-title" class="section-title">מקומות נוספים</h2>
-        <button type="button" id="surprise" class="surprise-btn" aria-haspopup="dialog"><span aria-hidden="true" class="dice">🎲</span> הפתיעו אותי</button>
+        <button type="button" id="surprise" class="surprise-btn" aria-haspopup="dialog"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> הפתיעו אותי</button>
       </div>
       <div class="near-row">
         <button type="button" id="near-me" class="filter-btn filter-btn--sm near-btn" aria-pressed="false"><span aria-hidden="true">📍</span> קרוב אליי</button>
@@ -99,12 +114,12 @@
     <button type="button" class="close-btn" aria-label="סגירה">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <h2 id="surprise-title" class="sheet__title"><span aria-hidden="true" class="dice">🎲</span> הפתיעו אותי</h2>
+    <h2 id="surprise-title" class="sheet__title"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> הפתיעו אותי</h2>
     <div class="reel" aria-hidden="true"></div>
     <p class="reel__result" role="status"></p>
     <div class="reel__actions" hidden>
       <button type="button" class="btn btn--primary reel__details">לפרטים</button>
-      <button type="button" class="btn btn--secondary reel__again"><span aria-hidden="true" class="dice">🎲</span> עוד פעם</button>
+      <button type="button" class="btn btn--secondary reel__again"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> עוד פעם</button>
     </div>
   </dialog>
 

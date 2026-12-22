@@ -333,7 +333,7 @@ async function load() {
     if (data.today) {
       const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });
       const food = foodNear(data.today.place);
-      if (food) card.querySelector('.card__body').append(foodRow(food));
+      if (food) card.querySelector('.today__foot').append(foodRow(food));
       todayBox.replaceChildren(card);
     } else {
       showNoCard();

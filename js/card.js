@@ -2,7 +2,7 @@
 // Every text from the data goes in with textContent only.
 import { categoryLabel, categoryFallback, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
 import { renderBadge } from './badge.js';
-import { openState } from './open-days.js';
+import { openState, weekday } from './open-days.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -28,6 +28,8 @@ export function tileEl(place) {
 // Small WebP copies (320, 480, 720 and 960 pixels wide) sit in img/places/<width>/, so the phone
 // downloads only the size it shows (Lighthouse, 15.12.2026). The original stays as the fallback.
 const SIZES = {
+  // Today's card (22.12.2026): the photo is cropped to 3:2 (phone) or taller (computer), so ask for a bit more than its width
+  hero: '(max-width: 480px) calc(115vw - 60px), (min-width: 900px) 600px, 500px',
   today: '(max-width: 480px) calc(100vw - 32px), (min-width: 900px) 456px, 448px',
   shelf: '(max-width: 480px) 42vw, (min-width: 900px) 300px, 190px'
 };
@@ -93,10 +95,50 @@ export function foodRow(food) {
   const icon = el('span', 'food-next__icon', '🍽️');
   icon.setAttribute('aria-hidden', 'true');
   const text = el('span', 'food-next__text');
-  text.append(el('span', 'food-next__label', 'ואחרי זה לאכול'), ' ', el('span', 'food-next__name', `${food.name} · ${areaLabel(food.area)}`));
+  const name = el('span', 'food-next__name', food.name);
+  name.append(el('span', 'food-next__area', ` · ${areaLabel(food.area)}`));
+  text.append(el('span', 'food-next__label', 'ואחרי זה לאכול'), ' ', name);
   // No aria-label: the spoken name is the visible text, so voice control finds the button (WCAG 2.5.3).
   row.append(icon, text, ' ', renderBadge(food.verification_level));
   return row;
+}
+
+// "22 דצמבר, יום שלישי" (22.12.2026): a small calendar page that says this is the pick of today.
+// The date is the Israel date from the server. No valid date: no page.
+const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+const WEEKDAYS = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
+export function calendarParts(date) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date ?? '');
+  if (!m || !MONTHS[m[2] - 1]) return null;
+  return { day: String(Number(m[3])), month: MONTHS[m[2] - 1], weekday: WEEKDAYS[weekday(date)] };
+}
+function calendarEl(date) {
+  const parts = calendarParts(date);
+  if (!parts) return null;
+  const box = el('time', 'cal');
+  box.dateTime = date;
+  // One sentence for the screen reader, three lines for the eyes
+  box.append(el('span', 'sr-only', `${parts.weekday}, ${parts.day} ב${parts.month}`));
+  for (const key of ['month', 'day', 'weekday']) {
+    const line = el('span', `cal__${key}`, parts[key]);
+    line.setAttribute('aria-hidden', 'true');
+    box.append(line);
+  }
+  return box;
+}
+
+// The strip under today's photo (22.12.2026): the badge, the source and the check date in one place.
+// No recorded source: only the badge and the date, never a guess.
+function trustStrip(place) {
+  const strip = el('div', `strip strip--${place.verification_level}`);
+  const what = el('span', 'strip__what');
+  what.append(renderBadge(place.verification_level, { interactive: true }));
+  if (place.verification_source) what.append(' ', el('span', 'strip__source', `מול ${place.verification_source}`));
+  const date = el('span', 'strip__date', 'נבדק');
+  // The phone has no room for the word "לאחרונה": hidden from the eyes there, still read aloud
+  date.append(el('span', 'strip__last', ' לאחרונה'), `: ${formatDate(place.last_verified_at)}`);
+  strip.append(what, ' ', date);
+  return strip;
 }
 
 // "מתאים ל" (15.12.2026): small tags, or null when the place has none. full = the long label (details).
@@ -137,36 +179,46 @@ const isTemplateSentence = (place, sentence) => {
 export function renderCard(place, { variant, sentence = '', distance = '' }) {
   const date = formatDate(place.last_verified_at);
 
+  // Today's card (22.12.2026, Max chose direction ד): framed photo, trust strip, calendar page
   if (variant === 'today') {
     const card = el('article', 'card card--today');
     card.dataset.placeId = place.id;
+    const photo = el('div', 'today__photo');
+    photo.append(media(place, { eager: true, size: 'hero' }), trustStrip(place));
+
     const body = el('div', 'card__body');
-    const check = el('div', 'card__check');
-    check.append(renderBadge(place.verification_level, { interactive: true }), el('span', 'caption', `נבדק לאחרונה: ${date}`));
     // The sun is decoration: hidden from screen readers (17.12.2026)
     const todayTag = el('span', 'tag-today');
     const sun = el('span', '', '☀');
     sun.setAttribute('aria-hidden', 'true');
     todayTag.append(sun, ' טיול היום');
-    body.append(
-      todayTag,
-      el('h2', 'card__title', place.name),
-      el('p', 'card__meta', metaText(place)),
-      check,
-      el('p', 'card__sentence', sentence)
-    );
-    const tags = tagsEl(place);
-    if (tags) body.insertBefore(tags, check);
+    const names = el('div', 'today__names');
+    names.append(todayTag, el('h2', 'card__title', place.name), el('p', 'card__meta', metaText(place)));
+    const head = el('div', 'today__head');
+    const cal = calendarEl(todayDate);
+    if (cal) head.append(cal);
+    head.append(names);
+    body.append(head);
+
+    const facts = el('div', 'today__facts');
     const open = openEl(place);
-    if (open) check.append(open);
+    if (open) facts.append(open);
+    const tags = tagsEl(place);
+    if (tags) facts.append(tags);
+    if (facts.childElementCount) body.append(facts);
+
+    body.append(el('p', 'card__sentence', sentence));
     if (sentence && !isTemplateSentence(place, sentence)) {
       body.append(el('p', 'caption card__ai-note', 'המשפט נוסח בעזרת בינה מלאכותית'));
     }
     const more = el('button', 'link-btn', 'לפרטים ‹');
     more.type = 'button';
     more.dataset.details = '';
-    body.append(more);
-    card.append(media(place, { eager: true }), body);
+    // main.js adds "ואחרי זה לאכול" to this row
+    const foot = el('div', 'today__foot');
+    foot.append(more);
+    body.append(foot);
+    card.append(photo, body);
     return card;
   }
 

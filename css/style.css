@@ -159,7 +159,8 @@ button.badge--button:hover { filter: brightness(0.97); }
 .surprise-btn {
   min-height: 44px; padding: 0 16px; border-radius: 999px;
   background: #FFF1DC; border: 1px solid #F3C98B; color: #7A4500;
-  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
 }
 .surprise-btn:hover { border-color: #A15C00; }
 .surprise-btn:disabled { opacity: .5; cursor: default; }
@@ -221,6 +222,82 @@ button.badge--button:hover { filter: brightness(0.97); }
 .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; min-height: 6px; }
 .dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--border); transition: width .2s; }
 .dots span.on { width: 18px; background: var(--blue); }
+
+/* ---------- מסך הפתיחה (22.12.2026, Max בחר בכיוון ד) ----------
+   The daily card: a framed photo on a flat sun band, a trust strip under the photo,
+   and a calendar page next to the name. No text on the photo and no gradients (DESIGN.md). */
+.svg-defs { position: absolute; }
+.sun-band { height: 160px; margin-bottom: -160px; background: #FFF1DC; }
+.sun-band + .page { position: relative; }
+.card--today { padding: 10px; border-color: transparent; }
+.card--today:not(.skeleton) { animation: rise .4s ease-out; }
+@keyframes rise { from { transform: translateY(10px); } }
+.card--today .card__media, .card--today .sk-media { aspect-ratio: 3 / 2; border-radius: 14px 14px 0 0; }
+.card--today .sk-media { border-radius: 14px; }
+.card--today .card__body { padding: 12px 6px 4px; gap: 8px; align-items: stretch; }
+.card--today .card__title { font-size: 26px; line-height: 1.15; overflow-wrap: anywhere; }
+.card--today .card__sentence, .card--today .card__ai-note { margin-top: 0; }
+
+.strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px;
+  padding-block: 4px; padding-inline: 8px 12px; min-height: 38px;
+  border: 1px solid var(--border); border-top: 0; border-radius: 0 0 14px 14px;
+  background: var(--muted-bg); font-size: 13px;
+}
+.strip--verified { background: var(--success-bg); border-color: #BFE3CB; }
+.strip--checked { background: var(--blue-tint); border-color: #BBD6F8; }
+.strip--unsafe { background: var(--error-bg); border-color: var(--error-border); }
+.strip__what { display: flex; align-items: center; min-width: 0; }
+.strip__source { min-width: 0; }
+.strip__source::before { content: "·"; margin-inline-end: 6px; color: var(--text-2); }
+.strip__date { color: var(--text-2); white-space: nowrap; padding-inline-start: 4px; }
+.strip .badge { position: relative; background: none; padding-inline: 4px 6px; flex: none; }
+/* 44px touch target around the 28px badge */
+.strip .badge--button::after { content: ''; position: absolute; inset: -8px 0; }
+
+.today__head { display: flex; align-items: center; gap: 12px; }
+.today__names { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.cal {
+  flex: none; align-self: flex-start; position: relative; width: 74px; overflow: hidden; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+}
+.cal > span:not(.sr-only) { display: block; }
+.cal__month { background: var(--blue); color: #fff; font-size: 12px; line-height: 1.6; padding-top: 2px; }
+.cal__day { font-size: 30px; line-height: 1.2; padding-top: 2px; }
+.cal__weekday { font-size: 12px; line-height: 1.5; color: var(--text-2); padding-bottom: 4px; }
+.today__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.today__facts .tags { margin: 0; }
+
+.today__foot { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; }
+.today__foot .link-btn { margin-top: 0; flex: none; }
+.today__foot .food-next {
+  position: relative; width: auto; min-width: 0; min-height: 34px; margin: 5px 0; padding: 4px 10px; gap: 6px;
+}
+.today__foot .food-next::after { content: ''; position: absolute; inset: -5px 0; }
+.today__foot .food-next__icon { font-size: 15px; }
+.today__foot .food-next__text { display: block; text-wrap: balance; font-size: 13px; line-height: 1.4; }
+.today__foot .food-next__label, .today__foot .food-next__name { font-size: 13px; color: var(--text); }
+.today__foot .food-next__label::after { content: ":"; }
+/* The food place is always in the same city as today's place, so the small row does not repeat it */
+.today__foot .food-next__area { display: none; }
+/* The badge keeps its check icon here. Its word stays for screen readers. */
+.today__foot .food-next .badge { padding: 0; min-height: 0; background: none; }
+.today__foot .food-next .badge span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .strip__last { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 900px) {
+  .sun-band { height: 270px; margin-bottom: -270px; }
+  .card--today:not(.skeleton) { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 14px; }
+  .today__photo { order: 2; display: flex; flex-direction: column; }
+  .card--today .today__photo .card__media { aspect-ratio: auto; flex: 1; min-height: 330px; }
+  .card--today:not(.skeleton) .card__body { padding-block: 10px; padding-inline: 14px 0; gap: 12px; justify-content: center; }
+  .card--today .card__title { font-size: 34px; }
+  .card--today .card__sentence { font-size: 18px; }
+  .cal { width: 86px; }
+  .cal__day { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .card--today:not(.skeleton) { animation: none; } }
 
 /* ---------- מצבים ---------- */
 .state-box {
@@ -663,9 +740,6 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
    Today's card: photo and text side by side. The shelf: 3 cards in a row instead of side scrolling. */
 @media (min-width: 900px) {
   .page { max-width: 960px; padding: 24px 24px 40px; }
-  .card--today { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
-  .card--today .card__media { aspect-ratio: auto; min-height: 320px; }
-  .card--today .card__body { padding: 24px; justify-content: center; }
   .card--today.skeleton { display: block; }
   /* Only the home shelf (#shelf). The chat's card row stays a side-scrolling row inside its narrow window. */
   #shelf {
@@ -679,14 +753,17 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 
 /* Motion on the main buttons (18.12.2026, Max chose option 1 + rolling dice).
    1. The button is pressed in a little for 0.1 seconds and comes back.
-   2. The 🎲 rolls: once on the button that was pressed, and in the title while the reel spins.
+   2. The two dice roll (soft drawn dice since 22.12.2026): once on the button that was pressed, and in the title while the reel spins.
    Both are off for people who asked for less motion in the phone settings. */
 .btn--primary, .nav-btn, .chat-fab, .chat-send, .surprise-btn { transition: transform .1s ease-out; }
 .btn--primary:active:not(:disabled), .nav-btn:active, .chat-fab:active,
 .chat-send:active:not(:disabled), .surprise-btn:active:not(:disabled) { transform: scale(.95); }
-.dice { display: inline-block; }
-.dice--once { animation: dice-roll .6s ease-out; }
-.is-rolling .sheet__title .dice { animation: dice-roll .45s linear infinite; }
+.dice { display: inline-block; vertical-align: middle; line-height: 0; }
+.dice svg { width: 46px; height: 32px; overflow: visible; }
+.sheet .btn .dice svg { width: 37px; height: 26px; }
+.die { transform-box: fill-box; transform-origin: center; }
+.dice--once .die { animation: dice-roll .6s ease-out; }
+.is-rolling .sheet__title .die { animation: dice-roll .45s linear infinite; }
 @keyframes dice-roll {
   0% { transform: rotate(0); }
   25% { transform: translateY(-4px) rotate(90deg); }
@@ -697,5 +774,5 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 @media (prefers-reduced-motion: reduce) {
   .btn--primary, .nav-btn, .chat-fab, .chat-send, .surprise-btn { transition: none; }
   .btn--primary:active, .nav-btn:active, .chat-fab:active, .chat-send:active, .surprise-btn:active { transform: none; }
-  .dice--once, .is-rolling .sheet__title .dice { animation: none; }
+  .dice--once .die, .is-rolling .sheet__title .die { animation: none; }
 }
