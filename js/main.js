@@ -311,7 +311,7 @@ function renderCredits(places) {
     }
     li.append(', ', link);
     // The photo was edited (light, colour, crop): CC BY and CC BY-SA ask to say so (22.12.2026)
-    if (c.edited) li.append(', התמונה עובדה');
+    if (c.edited) li.append(', התמונה נערכה');
     items.push(li);
   }
   creditsList.replaceChildren(...items);
