@@ -27,6 +27,7 @@ export async function loadLists() {
 const label = (map, id) => map?.get(id)?.label ?? id;
 
 export const categoryLabel = id => label(lists?.categories, id);
+export const categoryFallback = id => lists?.categories?.get(id)?.fallback ?? '';
 export const categoryShort = id => lists?.categories?.get(id)?.short ?? categoryLabel(id);
 export const indoorCategories = () => new Set([...(lists?.categories.values() ?? [])].filter(c => c.indoor).map(c => c.id));
 export const areaOrder = () => [...(lists?.areas.keys() ?? [])];

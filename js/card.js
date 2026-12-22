@@ -1,6 +1,6 @@
 // The shared card component: renderCard(place, { variant: 'today' | 'shelf', sentence })
 // Every text from the data goes in with textContent only.
-import { categoryLabel, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
+import { categoryLabel, categoryFallback, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
 import { renderBadge } from './badge.js';
 import { openState } from './open-days.js';
 
@@ -127,9 +127,12 @@ export function openEl(place) {
 
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
 
-// The backup sentence from lib/template.js: "{name}, {category} {in_area}". It is not written by AI.
-const isTemplateSentence = (place, sentence) =>
-  sentence === `${place.name}, ${categoryLabel(place.category)} ${areaInLabel(place.area)}`.trim();
+// The fixed sentences from lib/template.js, new and old form. They are not written by AI, so they get no AI note.
+const isTemplateSentence = (place, sentence) => {
+  const text = categoryFallback(place.category);
+  return (text !== '' && sentence === `${place.name}: ${text}`)
+    || sentence === `${place.name}, ${categoryLabel(place.category)} ${areaInLabel(place.area)}`.trim();
+};
 
 export function renderCard(place, { variant, sentence = '', distance = '' }) {
   const date = formatDate(place.last_verified_at);
