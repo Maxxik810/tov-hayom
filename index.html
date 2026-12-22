@@ -36,9 +36,7 @@
   <link rel="modulepreload" href="js/pair.js">
   <link rel="modulepreload" href="js/plan.js">
   <link rel="modulepreload" href="js/report.js">
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
+  <script defer src="js/analytics.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -71,7 +69,7 @@
         <div id="shelf-tags" class="shelf-chips" role="group" aria-label="סינון לפי למי זה מתאים" hidden></div>
       </div>
       <p id="shelf-empty" class="shelf-empty" role="status" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
-      <div id="shelf" class="shelf" role="region" aria-labelledby="shelf-title" tabindex="0"></div>
+      <div id="shelf" class="shelf" role="region" aria-label="רשימת המקומות" tabindex="0"></div>
       <div id="shelf-dots" class="dots" aria-hidden="true"></div>
     </section>
   </main>

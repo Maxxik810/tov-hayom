@@ -94,8 +94,10 @@ export function foodRow(food) {
   icon.setAttribute('aria-hidden', 'true');
   const text = el('span', 'food-next__text');
   text.append(el('span', 'food-next__label', 'ואחרי זה לאכול'), el('span', 'food-next__name', `${food.name} · ${areaLabel(food.area)}`));
-  row.append(icon, text, renderBadge(food.verification_level));
-  row.setAttribute('aria-label', `ואחרי זה לאכול: ${food.name}, ${areaLabel(food.area)}, מקום אוכל מאומת. לפרטים`);
+  const badge = renderBadge(food.verification_level);
+  row.append(icon, text, badge);
+  // The spoken name starts with the visible text, so voice control finds the button (WCAG 2.5.3).
+  row.setAttribute('aria-label', [...text.children, badge].map(e => e.textContent.trim()).join(' ') + '. לפרטים');
   return row;
 }
 
