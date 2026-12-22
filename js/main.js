@@ -2,6 +2,7 @@
 import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
 import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, RAINY } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
+import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
 import { openSurprise } from './surprise.js';
 import { renderCard, setTodayDate, getTodayDate } from './card.js';
 import { sortByDistance, distanceText } from './near.js';
@@ -143,25 +144,76 @@ function chipRow(box, values, current, labelOf, key) {
   showRow(box, values.length >= 2);
 }
 
+// ---------- Favorites (22.12.2026, F41) ----------
+// The shelf can show only the saved places, to visit and to eat together, with the same filters.
+// Only places the server sent: a blocked place is not among them, so it is gone from here too.
+const favsRow = document.getElementById('favs-row');
+const favsCount = document.getElementById('favs-count');
+const favsClear = document.getElementById('favs-clear');
+const favsDelete = document.getElementById('fav-delete');
+let favsOnly = false;
+favsRow.prepend(heartIcon());
+const favorites = () => [...placesById.values()].filter(p => isFavorite(p.id));
+
+function showFavsRow() {
+  const n = favorites().length;
+  if (n === 0) favsOnly = false;
+  favsRow.hidden = n === 0;
+  favsCount.textContent = String(n);
+  favsRow.setAttribute('aria-pressed', String(favsOnly));
+  favsClear.hidden = !favsOnly;
+  filterBox.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(!favsOnly && b.dataset.filter === shelfFilter)));
+}
+
+favsRow.addEventListener('click', () => {
+  favsOnly = !favsOnly;
+  // Start with the whole list, so the number on the row is the number on the shelf
+  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfSaturday = false; }
+  showFavsRow();
+  refreshShelf();
+  shelf.scrollTo({ left: 0 });
+});
+
+document.addEventListener('favorites-changed', () => {
+  const was = favsOnly;
+  const inShelf = shelf.contains(document.activeElement);
+  showFavsRow();
+  // The normal shelf keeps its place; only its hearts change
+  if (!was) return;
+  refreshShelf();
+  if (inShelf) (favsRow.hidden ? filterBox.querySelector('[data-filter]') : favsRow).focus();
+});
+
+favsClear.addEventListener('click', () => {
+  favsDelete.showModal();
+  favsDelete.querySelector('h2').focus();
+});
+favsDelete.querySelector('[data-delete-yes]').addEventListener('click', () => { clearFavorites(); favsDelete.close(); });
+favsDelete.querySelector('[data-delete-no]').addEventListener('click', () => favsDelete.close());
+favsDelete.addEventListener('click', e => { if (e.target === favsDelete) favsDelete.close(); });
+favsDelete.addEventListener('close', () => (favsClear.hidden ? filterBox.querySelector('[data-filter]') : favsClear).focus());
+
 function refreshShelf() {
+  const source = favsOnly ? favorites() : shelfPlaces;
+  const kind = favsOnly ? 'all' : shelfFilter;
   // With "פתוח בשבת" on, the other rows offer only what is open on Saturday, so no press switches it off
-  if (shelfSaturday && !shelfPlaces.some(p => matchesKind(p, shelfFilter) && openOnSaturday(p))) shelfSaturday = false;
-  const pool = shelfSaturday ? shelfPlaces.filter(openOnSaturday) : shelfPlaces;
-  const areas = chipValues(pool, shelfFilter, 'area', areaOrder());
+  if (shelfSaturday && !source.some(p => matchesKind(p, kind) && openOnSaturday(p))) shelfSaturday = false;
+  const pool = shelfSaturday ? source.filter(openOnSaturday) : source;
+  const areas = chipValues(pool, kind, 'area', areaOrder());
   if (!areas.includes(shelfArea)) shelfArea = 'all';
   chipRow(areasBox, areas, shelfArea, areaLabel, 'area');
   const indoor = indoorCategories();
-  const cats = typeChips(pool, { kind: shelfFilter, area: shelfArea, order: categoryOrder(), indoor });
+  const cats = typeChips(pool, { kind, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
   chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', 'יום גשום'] : categoryShort(id)), 'cat');
   // "מתאים ל" (15.12.2026): only tags that a place in this city and type has
-  const tags = tagChips(pool, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
+  const tags = tagChips(pool, { kind, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
   if (!tags.includes(shelfTag)) shelfTag = 'all';
   chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? [t.icon, t.short] : id; }, 'tag');
   showRow(tagsBox, tags.length > 0);
-  const chosen = { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag };
+  const chosen = { kind, area: shelfArea, category: shelfCat, indoor, tag: shelfTag };
   // Shown only when a place in this choice is open on Saturday
-  const hasSaturday = filterShelf(shelfPlaces, chosen).some(openOnSaturday);
+  const hasSaturday = filterShelf(source, chosen).some(openOnSaturday);
   showRow(saturdayBtn, hasSaturday);
   saturdayBtn.setAttribute('aria-pressed', String(shelfSaturday));
   const hasMore = [areasBox, catsBox, tagsBox, saturdayBtn].some(box => !rowOf(box).hidden);
@@ -171,14 +223,14 @@ function refreshShelf() {
   const active = [shelfArea !== 'all', shelfCat !== 'all', shelfTag !== 'all', shelfSaturday].filter(Boolean).length;
   moreCount.textContent = active ? ` (${active})` : '';
   moreBtn.classList.toggle('is-on', active > 0);
-  const filtered = filterShelf(shelfPlaces, { ...chosen, saturday: shelfSaturday });
+  const filtered = filterShelf(source, { ...chosen, saturday: shelfSaturday });
   // "קרוב אליי": sorted by distance only after the user allowed location. Nothing is saved.
   const near = sortByDistance(filtered, nearOrigin);
   nearKm = near.km;
   const list = near.list;
   shownPlaces = list;
   surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
-  shelfEmpty.textContent = filterShelf(shelfPlaces, { kind: shelfFilter }).length === 0 ? NO_FOOD : NO_MATCH;
+  shelfEmpty.textContent = filterShelf(source, { kind }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
 }
 
@@ -192,14 +244,16 @@ function setShelfPlaces(places) {
     return;
   }
   shelfSection.hidden = false;
+  showFavsRow();
   refreshShelf();
 }
 
 filterBox.addEventListener('click', e => {
   const button = e.target.closest('[data-filter]');
-  if (!button || button.dataset.filter === shelfFilter) return;
+  if (!button || (!favsOnly && button.dataset.filter === shelfFilter)) return;
   shelfFilter = button.dataset.filter;
-  filterBox.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  favsOnly = false;
+  showFavsRow();
   refreshShelf();
   // The shelf starts again from its beginning (the right side)
   shelf.scrollTo({ left: 0 });
@@ -272,7 +326,12 @@ function renderShelf(places) {
   shelfEmpty.hidden = places.length > 0;
   shelf.hidden = places.length === 0;
   count.hidden = places.length === 0;
-  shelf.replaceChildren(...places.map(p => renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) })));
+  // The card is one button, so the heart sits next to it and not inside it
+  shelf.replaceChildren(...places.map(p => {
+    const item = el('div', 'shelf-item');
+    item.append(renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) }), heartButton(p));
+    return item;
+  }));
   updateCount();
   // After a filter the screen reader hears how many places are left. Not on the first load.
   if (shownOnce) shelfStatus.textContent = places.length === 0 ? '' : countText({ total: places.length });
@@ -357,6 +416,7 @@ async function load() {
       const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });
       const food = foodNear(data.today.place);
       if (food) card.querySelector('.today__foot').append(foodRow(food));
+      card.querySelector('.today__photo').append(heartButton(data.today.place));
       todayBox.replaceChildren(card);
     } else {
       showNoCard();

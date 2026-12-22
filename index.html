@@ -41,6 +41,7 @@
   <link rel="modulepreload" href="js/surprise.js">
   <link rel="modulepreload" href="js/details.js">
   <link rel="modulepreload" href="js/gallery.js">
+  <link rel="modulepreload" href="js/favs.js">
   <link rel="modulepreload" href="js/pair.js">
   <link rel="modulepreload" href="js/plan.js">
   <link rel="modulepreload" href="js/report.js">
@@ -76,6 +77,8 @@
         <h2 id="shelf-title" class="section-title">מקומות נוספים</h2>
         <button type="button" id="surprise" class="surprise-btn" aria-haspopup="dialog"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> הפתיעו אותי</button>
       </div>
+      <!-- Favorites (22.12.2026, F41): shown only after the first saved place -->
+      <button type="button" id="favs-row" class="favs-row" aria-pressed="false" hidden><span class="favs-row__text">המועדפים שלי</span><span id="favs-count"></span></button>
       <!-- One row above the shelf (22.12.2026, milestone 10d, Max chose direction א): the cities moved into "סינון" -->
       <div class="shelf-tools">
         <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
@@ -96,6 +99,7 @@
       <div id="shelf" class="shelf" role="region" aria-label="רשימת המקומות" tabindex="0"></div>
       <p id="shelf-count" class="shelf-count" aria-hidden="true"></p>
       <p id="shelf-status" class="sr-only" role="status"></p>
+      <button type="button" id="favs-clear" class="favs-clear" aria-haspopup="dialog" hidden>מחיקת כל המועדפים</button>
     </section>
   </main>
 
@@ -130,6 +134,35 @@
     <div class="reel__actions" hidden>
       <button type="button" class="btn btn--primary reel__details">לפרטים</button>
       <button type="button" class="btn btn--secondary reel__again"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> עוד פעם</button>
+    </div>
+  </dialog>
+
+  <!-- Favorites (22.12.2026): the question on the first heart. Nothing is stored before the yes. -->
+  <dialog id="fav-ask" class="sheet" data-state="question" aria-labelledby="fav-ask-title">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <div class="fav-question">
+      <h2 id="fav-ask-title" class="fav-title" tabindex="-1">לשמור מועדפים בטלפון הזה?</h2>
+      <p>הרשימה תישמר רק כאן, בדפדפן הזה. היא לא נשלחת אלינו.</p>
+      <p class="caption">היא לא עוברת למכשיר אחר, ונמחקת אם מנקים את נתוני הדפדפן. אפשר למחוק הכול בכל רגע.</p>
+      <div class="fav-actions">
+        <button type="button" class="btn btn--primary" data-fav-yes>כן, לשמור</button>
+        <button type="button" class="btn btn--secondary" data-fav-close>לא עכשיו</button>
+      </div>
+    </div>
+    <div class="fav-blocked">
+      <h2 id="fav-blocked-title" class="fav-title" tabindex="-1">הדפדפן לא מאפשר לשמור</h2>
+      <p>ייתכן שהשמירה חסומה בהגדרות, או שזה חלון פרטי. אפשר להמשיך להשתמש באתר כרגיל, בלי מועדפים.</p>
+      <div class="fav-actions"><button type="button" class="btn btn--primary" data-fav-close>הבנתי</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="fav-delete" class="sheet" aria-labelledby="fav-delete-title">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <h2 id="fav-delete-title" class="fav-title" tabindex="-1">למחוק את כל המועדפים?</h2>
+    <p>הרשימה תימחק מהמכשיר הזה, ואי אפשר לשחזר אותה. אם תלחצו שוב על לב, נשאל שוב אם לשמור.</p>
+    <div class="fav-actions">
+      <button type="button" class="btn btn--danger" data-delete-yes>כן, למחוק</button>
+      <button type="button" class="btn btn--secondary" data-delete-no>ביטול</button>
     </div>
   </dialog>
 

@@ -1,11 +1,11 @@
 // Shelf filter by city and type (15.12.2026). Pure functions, so tests run them without a browser.
 import { isOpenOn, hasOpenDays } from './open-days.js';
-// kind: 'visit' | 'food'. area / category: an id, or 'all'.
+// kind: 'visit' | 'food' | 'all' (favorites, 22.12.2026). area / category: an id, or 'all'.
 // category 'rainy' ("יום גשום", 15.12.2026): only places whose type is indoor (data/categories.json "indoor").
 // It is a choice the user makes. By default nothing is hidden.
 const FOOD = 'food';
 
-export const matchesKind = (p, kind) => (kind === 'food') === (p.category === FOOD);
+export const matchesKind = (p, kind) => kind === 'all' || (kind === 'food') === (p.category === FOOD);
 
 export const RAINY = 'rainy';
 

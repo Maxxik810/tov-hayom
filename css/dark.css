@@ -58,3 +58,6 @@
   .filter-btn:hover { border-color: var(--blue-text); }
   .surprise-btn:hover { border-color: #FFC46B; }
 }
+
+/* Favorites: the heart on a photo keeps its white circle; the one on the row is lighter */
+.favs-row svg { color: #FF9D92; }
