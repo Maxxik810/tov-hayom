@@ -1,18 +1,21 @@
 {
   "korin-maman-museum.jpg": {
-    "author": "Laliv g",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Museum_of_Philistine_culture_Ashdod.jpg"
+    "author": "Bukvoed",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ashdod-Philistine-Culture-Museum-25228.jpg",
+    "edited": true
   },
   "ashdod-art-museum.jpg": {
     "author": "מקף־עברי",
     "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F_%D7%90%D7%A9%D7%93%D7%95%D7%93_%D7%9C%D7%90%D7%9E%D7%A0%D7%95%D7%AA,_%D7%93%D7%A6%D7%9E%D7%91%D7%A8_2023_01.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F_%D7%90%D7%A9%D7%93%D7%95%D7%93_%D7%9C%D7%90%D7%9E%D7%A0%D7%95%D7%AA,_%D7%93%D7%A6%D7%9E%D7%91%D7%A8_2023_01.jpg",
+    "edited": true
   },
   "negev-museum-of-art.jpg": {
     "author": "Daniel Baránek",
     "license": "CC BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Beersheba,_Negev_Art_Museum_01.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beersheba,_Negev_Art_Museum_01.jpg",
+    "edited": true
   },
   "ad-halom-park.jpg": {
     "author": "Shamir.nonstop",
@@ -22,17 +25,20 @@
   "ashdod-yam-park.jpg": {
     "author": "מקף־עברי",
     "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%90%D7%92%D7%9D_%D7%94%D7%9E%D7%9C%D7%90%D7%9B%D7%95%D7%AA%D7%99_%D7%91%D7%A4%D7%90%D7%A8%D7%A7_%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%99%D7%9D,_%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8_2024.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%90%D7%92%D7%9D_%D7%94%D7%9E%D7%9C%D7%90%D7%9B%D7%95%D7%AA%D7%99_%D7%91%D7%A4%D7%90%D7%A8%D7%A7_%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%99%D7%9D,_%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8_2024.jpg",
+    "edited": true
   },
   "ashdod-performing-arts.jpg": {
     "author": "מקף־עברי",
     "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%A9%D7%9B%D7%9F_%D7%9C%D7%90%D7%9E%D7%A0%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%91%D7%9E%D7%94_%D7%91%D7%90%D7%A9%D7%93%D7%95%D7%93,_%D7%93%D7%A6%D7%9E%D7%91%D7%A8_2023_01.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%A9%D7%9B%D7%9F_%D7%9C%D7%90%D7%9E%D7%A0%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%91%D7%9E%D7%94_%D7%91%D7%90%D7%A9%D7%93%D7%95%D7%93,_%D7%93%D7%A6%D7%9E%D7%91%D7%A8_2023_01.jpg",
+    "edited": true
   },
   "beersheba-theater.jpg": {
     "author": "Daniel Baránek",
     "license": "CC BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Beersheba,_Theatre_01.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beersheba,_Theatre_01.jpg",
+    "edited": true
   },
   "nitzanim-dunes.jpg": {
     "author": "אריאל מדינה",
@@ -42,7 +48,8 @@
   "ashdod-yam-fortress.jpg": {
     "author": "מקף־עברי",
     "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Ashdod_Yam_Fortress_at_sunset,_23_September_2025_06.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ashdod_Yam_Fortress_at_sunset,_23_September_2025_06.jpg",
+    "edited": true
   },
   "tel-beer-sheva.jpg": {
     "author": "Mboesch",
@@ -50,19 +57,22 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Tel-beer-sheva-uebersicht.JPG"
   },
   "ashkelon-national-park.jpg": {
-    "author": "Aaadir",
-    "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Ashkelon_%E2%80%93_The_Canaanite_city_gate_and_ramparts.jpg"
+    "author": "שלמה רודד, פיקיוויקי",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:140963_ashkelon_-_remains_of_a_basilica_in_the_national_p_PikiWiki_Israel.jpg",
+    "edited": true
   },
   "latrun-yad-lashiryon.jpg": {
     "author": "Bukvoed",
     "license": "CC BY 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Centurion-Shot-Kal-Alef-latrun-2.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Centurion-Shot-Kal-Alef-latrun-2.jpg",
+    "edited": true
   },
   "beer-sheva-river-park.jpg": {
-    "author": "ענת פרנק גורלי",
-    "license": "CC BY 2.5",
-    "source_url": "https://commons.wikimedia.org/wiki/File:122272_beer_sheva_river_park_PikiWiki_Israel.jpg"
+    "author": "MorenoAmit",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Be%27er_Sheva_River_Park.jpg",
+    "edited": true
   },
   "bowling-park-ashdod-illustration.jpg": {
     "illustration": true,
@@ -175,17 +185,20 @@
   "besor-national-park-nature.jpg": {
     "author": "Mboesch",
     "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Nahal-besor-eshkol-park.JPG"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nahal-besor-eshkol-park.JPG",
+    "edited": true
   },
   "beeri-badlands-nature.jpg": {
     "author": "Adiel lo",
     "license": "CC BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Beeri_badlands.JPG"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beeri_badlands.JPG",
+    "edited": true
   },
   "yatir-forest-nature.jpg": {
     "author": "Okedem",
     "license": "CC BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Yatir_Forest,_Israel_no.1.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yatir_Forest,_Israel_no.1.jpg",
+    "edited": true
   },
   "givat-69-hasa-forest-nature.jpg": {
     "author": "Bukvoed",
@@ -195,11 +208,13 @@
   "givat-yona-ashdod-nature.jpg": {
     "author": "סתיו קונשטיק, פיקיוויקי",
     "license": "CC BY 2.5",
-    "source_url": "https://commons.wikimedia.org/wiki/File:112012_ashdod_givat_yona_PikiWiki_Israel.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:112012_ashdod_givat_yona_PikiWiki_Israel.jpg",
+    "edited": true
   },
   "lachish-park-nature.jpg": {
-    "author": "MathKnight",
-    "license": "CC BY 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Lakhish-Park--Addax-02.jpg"
+    "author": "Ori~",
+    "license": "Attribution",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Laxisj020.jpg",
+    "edited": true
   }
 }
