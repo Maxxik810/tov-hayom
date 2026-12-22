@@ -69,7 +69,8 @@ function ratingView(rating) {
 
 // Navigation buttons (F24): plain links, no API and no key.
 // Coordinates win when the place has both. Otherwise the official address is used.
-// A place with neither shows no buttons.
+// A place whose point is only approximate (nav_by_address, 22.12.2026) navigates by its address,
+// and its point is used only for the "קרוב אליי" distance. A place with neither shows no buttons.
 const hasCoords = place => Number.isFinite(place.lat) && Number.isFinite(place.lng);
 const hasAddress = place => typeof place.nav_address === 'string' && place.nav_address.trim() !== '';
 
@@ -87,7 +88,16 @@ function navLink(text, href, placeName) {
   return a;
 }
 
+function addressUrls(place) {
+  const q = encodeURIComponent(place.nav_address.trim());
+  return {
+    waze: `https://waze.com/ul?q=${q}&navigate=yes`,
+    maps: `https://www.google.com/maps/dir/?api=1&destination=${q}`
+  };
+}
+
 export function navUrls(place) {
+  if (place.nav_by_address === true && hasAddress(place)) return addressUrls(place);
   if (hasCoords(place)) {
     const ll = `${place.lat},${place.lng}`;
     return {
@@ -95,13 +105,7 @@ export function navUrls(place) {
       maps: `https://www.google.com/maps/dir/?api=1&destination=${ll}`
     };
   }
-  if (hasAddress(place)) {
-    const q = encodeURIComponent(place.nav_address.trim());
-    return {
-      waze: `https://waze.com/ul?q=${q}&navigate=yes`,
-      maps: `https://www.google.com/maps/dir/?api=1&destination=${q}`
-    };
-  }
+  if (hasAddress(place)) return addressUrls(place);
   return null;
 }
 

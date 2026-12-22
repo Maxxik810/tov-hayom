@@ -32,3 +32,9 @@ test('trust: the box uses textContent only and opens the link safely', () => {
   assert.match(box, /rel = 'noopener noreferrer'/);
   assert.match(box, /'למה לסמוך\?'/);
 });
+
+test('nav_by_address reaches the browser only as a real true', () => {
+  assert.equal(toPublicPlace(row({ nav_by_address: true }), day).nav_by_address, true);
+  assert.equal(toPublicPlace(row({ nav_by_address: 'yes' }), day).nav_by_address, false);
+  assert.equal(toPublicPlace(row(), day).nav_by_address, false);
+});

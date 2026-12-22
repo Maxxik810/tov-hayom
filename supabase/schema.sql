@@ -12,6 +12,7 @@ create table public.places (
   lat                 numeric(9,6),
   lng                 numeric(9,6),
   nav_address         text,
+  nav_by_address      boolean not null default false, -- 22.12.2026: point is approximate, navigate by nav_address
   verification_level  text not null default 'unverified',
   last_verified_at    date,
   verification_source text,

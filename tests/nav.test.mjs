@@ -13,3 +13,7 @@ test('nav rules are in details.js: coordinates first, then address, else no butt
   assert.match(src, /encodeURIComponent\(place\.nav_address\.trim\(\)\)/);
   assert.match(src, /if \(!urls\) return null/);
 });
+
+test('an approximate point (nav_by_address) navigates by address, and only when an address exists', () => {
+  assert.match(src, /if \(place\.nav_by_address === true && hasAddress\(place\)\) return addressUrls\(place\);\s*if \(hasCoords\(place\)\)/);
+});
