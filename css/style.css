@@ -815,3 +815,26 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
   .filter-btn, .chip, .plan__swap, .food-next, .card--shelf, .close-btn, .btn--secondary { transition: none; }
   .filter-btn:active, .chip:active, .example:active, .plan__swap:active, .food-next:active, .card--shelf:active, .close-btn:active, .btn--secondary:active { transform: none; }
 }
+
+/* The photos in place details (22.12.2026, F46, Max chose direction א): the next photo peeks in, one slides with a finger.
+   The arrows are for a keyboard and a mouse. No text on the photo, only the labels "איור" and "תמונה להמחשה". */
+.gallery { margin-bottom: 14px; }
+.gallery__track {
+  display: flex; gap: 10px; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track:focus-visible { outline-offset: -2px; }
+.gallery .card__media { flex: 0 0 88%; aspect-ratio: 3 / 2; border-radius: 16px; scroll-snap-align: start; scroll-snap-stop: always; background: var(--muted-bg); }
+.gallery--one .card__media { flex-basis: 100%; }
+.gallery__bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+.gallery__count { min-width: 74px; text-align: center; font-size: 14px; color: var(--text-2); }
+.gallery__btn {
+  width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); transition: transform .1s ease-out;
+}
+.gallery__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gallery__btn:active:not(:disabled) { transform: scale(.95); }
+.gallery__btn:disabled { opacity: .4; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .gallery__btn:hover:not(:disabled) { border-color: var(--blue); } }
+@media (prefers-reduced-motion: reduce) { .gallery__btn { transition: none; } .gallery__btn:active:not(:disabled) { transform: none; } }

@@ -1,7 +1,8 @@
 // Place details (DESIGN.md screens 2 and 5): a <dialog> that opens from a card.
 // Hours come from the home response. The rating is loaded only when the dialog opens.
 // Every text from the data goes in with textContent only.
-import { areaLabel, formatDate } from './lists.js';
+import { areaLabel, formatDate, placePhotos } from './lists.js';
+import { gallery } from './gallery.js';
 import { renderBadge } from './badge.js';
 import { metaText, foodRow, tagsEl, openEl } from './card.js';
 import { foodNear } from './pair.js';
@@ -195,7 +196,9 @@ export function openDetails(place, from) {
   report.append(flag, el('span', '', 'דווחו על טעות'));
   const nav = navButtons(place);
   const trust = trustBox(place);
-  const details = nav ? [head, rows, trust, nav] : [head, rows, trust];
+  // The photos (22.12.2026, F46). A place with no photo, or with no recorded source, has no photo row.
+  const photos = placePhotos(place.image_file);
+  const details = [head, photos.length ? gallery(place, photos) : null, rows, trust, nav].filter(Boolean);
   // "And then, to eat" (15.12.2026): follows the place the user opened now
   const food = foodNear(place);
   if (food) {

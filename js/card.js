@@ -28,6 +28,8 @@ export function tileEl(place) {
 // Small WebP copies (320, 480, 720 and 960 pixels wide) sit in img/places/<width>/, so the phone
 // downloads only the size it shows (Lighthouse, 15.12.2026). The original stays as the fallback.
 const SIZES = {
+  // Place details (22.12.2026): 3:2, up to 480px wide
+  detail: '(max-width: 480px) calc(113vw - 36px), 506px',
   // Today's card (22.12.2026): the photo is cropped to 3:2 (phone) or taller (computer), so ask for a bit more than its width
   hero: '(max-width: 480px) calc(113vw - 59px), (min-width: 900px) 600px, 500px',
   today: '(max-width: 480px) calc(100vw - 32px), (min-width: 900px) 456px, 448px',

@@ -1,5 +1,5 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
+import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
 import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, RAINY } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
 import { openSurprise } from './surprise.js';
@@ -293,13 +293,16 @@ function licenseLink(license) {
 function renderCredits(places) {
   const seen = new Set();
   const items = [];
-  for (const p of places) {
-    const c = imageCredit(p.image_file);
-    if (!c || seen.has(p.image_file)) continue;
-    seen.add(p.image_file);
+  // Every photo on the site, also the extra ones in the details window (22.12.2026)
+  for (const [p, file] of places.flatMap(p => placePhotos(p.image_file).map(file => [p, file]))) {
+    const c = imageCredit(file);
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const files = placePhotos(p.image_file);
+    const name = files.length > 1 ? `${p.name}, תמונה ${files.indexOf(file) + 1}` : p.name;
     const li = el('li');
     if (c.illustration) {
-      li.append(`${p.name}: ${c.author}. ${c.license}`);
+      li.append(`${name}: ${c.author}. ${c.license}`);
       items.push(li);
       continue;
     }
@@ -309,7 +312,7 @@ function renderCredits(places) {
       link.href = c.source_url;
       link.target = '_blank';
       link.rel = 'noopener';
-      li.append(`${p.name}: תמונה להמחשה, ${c.author}, `, link);
+      li.append(`${name}: תמונה להמחשה, ${c.author}, `, link);
       items.push(li);
       continue;
     }
@@ -317,7 +320,7 @@ function renderCredits(places) {
     link.href = c.source_url;
     link.target = '_blank';
     link.rel = 'noopener';
-    li.append(`${p.name}: ${c.author}, `);
+    li.append(`${name}: ${c.author}, `);
     const licenseUrl = licenseLink(c.license);
     if (licenseUrl) {
       const lic = el('a', '', c.license);
