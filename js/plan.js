@@ -20,3 +20,33 @@ export function nextOption(options, current, taken = []) {
   }
   return current;
 }
+
+// ---------- Ready questions and areas (22.12.2026) ----------
+// The verified places the home answer brought. The chat uses them so that no button leads to an empty answer.
+// They stay in this file, and not in a new one, so the phone makes no extra request.
+const FOOD = 'food';
+
+// Ready questions for the chat. The first three that have a verified place are shown.
+// Each one is understood by the code in lib/chat.js, without the model (tests/clean-screen.test.mjs checks this).
+export const EXAMPLES = [
+  { text: 'משהו בטבע באשדוד', category: 'nature_parks', area: 'ashdod' },
+  { text: 'מוזיאון בבאר שבע', category: 'museums', area: 'beer_sheva' },
+  { text: 'איפה אוכלים באשקלון?', category: FOOD, area: 'ashkelon' },
+  { text: 'משהו בטבע בנגב', category: 'nature_parks', area: 'negev' },
+  { text: 'תיאטרון באשדוד', category: 'theaters', area: 'ashdod' },
+  { text: 'איפה אוכלים בגדרה?', category: FOOD, area: 'gedera' }
+];
+const verified = p => p.verification_level === 'verified';
+
+export function pickExamples(places, max = 3) {
+  return EXAMPLES.filter(e => places.some(p => verified(p) && p.category === e.category && p.area === e.area)).slice(0, max);
+}
+
+// A day plan needs at least one place to visit. An area that has only food, or nothing, gets no button.
+export function planAreas(areaIds, places) {
+  return areaIds.filter(id => places.some(p => verified(p) && p.category !== FOOD && p.area === id));
+}
+
+let known = [];
+export const setKnownPlaces = places => { known = places; };
+export const knownPlaces = () => known;

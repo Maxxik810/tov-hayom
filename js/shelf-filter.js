@@ -1,5 +1,5 @@
 // Shelf filter by city and type (15.12.2026). Pure functions, so tests run them without a browser.
-import { isOpenOn } from './open-days.js';
+import { isOpenOn, hasOpenDays } from './open-days.js';
 // kind: 'visit' | 'food'. area / category: an id, or 'all'.
 // category 'rainy' ("יום גשום", 15.12.2026): only places whose type is indoor (data/categories.json "indoor").
 // It is a choice the user makes. By default nothing is hidden.
@@ -12,12 +12,27 @@ export const RAINY = 'rainy';
 const matchesCategory = (p, category, indoor) =>
   category === 'all' || (category === RAINY ? indoor.has(p.category) : p.category === category);
 
-export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all' } = {}) {
+export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all', saturday = false } = {}) {
   return places.filter(p =>
     matchesKind(p, kind) &&
     (area === 'all' || p.area === area) &&
     (kind === 'food' || matchesCategory(p, category, indoor)) &&
-    (tag === 'all' || (p.tags ?? []).includes(tag)));
+    (tag === 'all' || (p.tags ?? []).includes(tag)) &&
+    (!saturday || openOnSaturday(p)));
+}
+
+// "פתוח בשבת" (22.12.2026, F47): only places whose checked opening days include Saturday.
+// Unknown days do not count: here the user asked for a fact, so there is no guess.
+export const openOnSaturday = p => hasOpenDays(p) && p.open_days.includes(6);
+
+// The line under the shelf (22.12.2026): "3 מתוך 20", or only how many when all of them are on the screen.
+// offset = how far the shelf was scrolled, max = how far it can go, step = one card with its gap.
+export function countText({ total, offset = 0, max = 0, step = 0 }) {
+  if (total === 0) return '';
+  if (max <= 1 || step <= 0) return total === 1 ? 'מקום אחד' : `${total} מקומות`;
+  // At the end the last card is on the screen, also when two cards fit side by side
+  const at = offset >= max - 2 ? total : Math.min(Math.round(offset / step) + 1, total);
+  return `${at} מתוך ${total}`;
 }
 
 // "מתאים ל" chips (15.12.2026): only tags that at least one place has, after city and type.

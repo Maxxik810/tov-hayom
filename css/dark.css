@@ -43,7 +43,8 @@
 
 /* Blue */
 .filter-btn[aria-pressed="true"], .near-btn[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue-text); color: var(--blue-text); }
-.more-filters-btn[aria-expanded="true"] { border-color: var(--blue-text); color: var(--blue-text); }
+.more-filters-btn[aria-expanded="true"], .more-filters-btn.is-on { border-color: var(--blue-text); color: var(--blue-text); }
+.shelf-tools .more-filters-btn.is-on { background: var(--blue-tint); }
 .near-dist { color: var(--blue-text); }
 .cal__month, .done-icon--info { background: #035EF3; }
 .choice:has(input:checked) .choice__dot { box-shadow: inset 0 0 0 4px var(--surface); }

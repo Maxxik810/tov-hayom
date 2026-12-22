@@ -2,12 +2,13 @@
 // The conversation lives only in this page's memory. A refresh clears it. Nothing is saved on the server.
 // Every text, from the user or from the server, goes in with textContent only.
 import { loadLists } from './lists.js';
-import { firstPlan, nextOption } from './plan.js';
+import { firstPlan, nextOption, knownPlaces, pickExamples, planAreas } from './plan.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 
 const MAX_MESSAGE = 200;
-const GREETING = 'ספרו לי מה בא לכם, ואראה לכם מקומות מאומתים. למשל: מוזיאון בבאר שבע';
+const GREETING = 'ספרו לי מה בא לכם, ואראה לכם מקומות מאומתים.';
+const START_HERE = 'אפשר להתחיל מכאן:';
 const NOT_UNDERSTOOD = 'לא הצלחתי להבין, נסו לבחור קטגוריה או אזור';
 const NO_MATCH = 'אין לנו המלצה מאומתת לזה';
 const FAILED = 'משהו השתבש. נסו שוב';
@@ -65,7 +66,24 @@ function chips() {
 
 async function greet() {
   const bubble = botBubble();
-  bubble.append(el('p', 'bubble__text', GREETING));
+  // Ready questions (22.12.2026, F49), only ones that have a verified place now. No list yet: the chips are enough.
+  const examples = pickExamples(knownPlaces());
+  bubble.append(el('p', 'bubble__text', examples.length ? `${GREETING} ${START_HERE}` : GREETING));
+  if (examples.length) {
+    const list = el('div', 'examples');
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'שאלות לדוגמה');
+    for (const { text } of examples) {
+      const button = el('button', 'example');
+      button.type = 'button';
+      button.dataset.example = text;
+      const arrow = el('span', '', '‹');
+      arrow.setAttribute('aria-hidden', 'true');
+      button.append(el('span', '', text), arrow);
+      list.append(button);
+    }
+    bubble.append(list, el('p', 'caption', 'או לבחור סוג:'));
+  }
   try {
     bubble.append(await chips());
   } catch {
@@ -91,7 +109,11 @@ async function areaChips() {
   const row = el('div', 'chips');
   row.setAttribute('role', 'group');
   row.setAttribute('aria-label', 'באיזה אזור לתכנן יום');
-  for (const [id, item] of lists.areas) {
+  // Only areas with a place to visit (22.12.2026). The list did not load: all areas, and the server answers honestly.
+  const all = [...lists.areas.keys()];
+  const withPlaces = planAreas(all, knownPlaces());
+  for (const id of withPlaces.length ? withPlaces : all) {
+    const item = lists.areas.get(id);
     const chip = el('button', 'chip', item.label);
     chip.type = 'button';
     chip.dataset.planArea = id;
@@ -236,6 +258,12 @@ log.addEventListener('click', async e => {
     bubble.append(el('p', 'bubble__text', PLAN_ASK_AREA));
     try { bubble.append(await areaChips()); } catch { /* the user can still type */ }
     add(bubble);
+    return;
+  }
+  const example = e.target.closest('[data-example]');
+  if (example) {
+    ask({ message: example.dataset.example }, example.dataset.example);
+    input.focus();
     return;
   }
   const areaChip = e.target.closest('[data-plan-area]');

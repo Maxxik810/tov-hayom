@@ -75,24 +75,26 @@
         <h2 id="shelf-title" class="section-title">מקומות נוספים</h2>
         <button type="button" id="surprise" class="surprise-btn" aria-haspopup="dialog"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> הפתיעו אותי</button>
       </div>
-      <div class="near-row">
-        <button type="button" id="near-me" class="filter-btn filter-btn--sm near-btn" aria-pressed="false"><span aria-hidden="true">📍</span> קרוב אליי</button>
-        <p id="near-status" class="caption near-status" role="status" aria-live="polite"></p>
+      <!-- One row above the shelf (22.12.2026, milestone 10d, Max chose direction א): the cities moved into "סינון" -->
+      <div class="shelf-tools">
+        <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
+          <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true">מקומות לבקר</button>
+          <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
+        </div>
+        <button type="button" id="near-me" class="filter-btn near-btn" aria-pressed="false"><span aria-hidden="true">📍</span> קרוב אליי</button>
+        <button type="button" id="more-filters" class="filter-btn more-filters-btn" aria-expanded="false" aria-controls="more-filters-box" hidden><svg class="more-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg>סינון<span class="more-count"></span></button>
       </div>
-      <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
-        <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true">מקומות לבקר</button>
-        <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
-      </div>
-      <div id="shelf-areas" class="shelf-chips" role="group" aria-label="סינון לפי עיר" hidden></div>
-      <!-- "עוד סינונים" (17.12.2026): type and "מתאים ל" open on demand, so the places show sooner on the phone -->
-      <button type="button" id="more-filters" class="filter-btn filter-btn--sm more-filters-btn" aria-expanded="false" aria-controls="more-filters-box" hidden>עוד סינונים<span class="more-count"></span> <span class="more-chev" aria-hidden="true">▾</span></button>
+      <p id="near-status" class="caption near-status" role="status" aria-live="polite"></p>
       <div id="more-filters-box" class="more-filters" hidden>
-        <div id="shelf-cats" class="shelf-chips" role="group" aria-label="סינון לפי סוג" hidden></div>
-        <div id="shelf-tags" class="shelf-chips" role="group" aria-label="סינון לפי למי זה מתאים" hidden></div>
+        <div class="filter-row" hidden><h3 id="row-area">עיר</h3><div id="shelf-areas" class="shelf-chips" role="group" aria-labelledby="row-area"></div></div>
+        <div class="filter-row" hidden><h3 id="row-cat">סוג</h3><div id="shelf-cats" class="shelf-chips" role="group" aria-labelledby="row-cat"></div></div>
+        <div class="filter-row" hidden><h3 id="row-tag">מתאים ל</h3><div id="shelf-tags" class="shelf-chips" role="group" aria-labelledby="row-tag"></div></div>
+        <div class="filter-row" hidden><h3 id="row-when">מתי</h3><div id="shelf-when" class="shelf-chips" role="group" aria-labelledby="row-when"><button type="button" id="open-saturday" class="filter-btn filter-btn--sm" aria-pressed="false">פתוח בשבת</button></div></div>
       </div>
       <p id="shelf-empty" class="shelf-empty" role="status" hidden>אין לנו כרגע מקומות אוכל מאומתים</p>
       <div id="shelf" class="shelf" role="region" aria-label="רשימת המקומות" tabindex="0"></div>
-      <div id="shelf-dots" class="dots" aria-hidden="true"></div>
+      <p id="shelf-count" class="shelf-count" aria-hidden="true"></p>
+      <p id="shelf-status" class="sr-only" role="status"></p>
     </section>
   </main>
 

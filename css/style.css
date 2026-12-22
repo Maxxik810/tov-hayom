@@ -182,8 +182,13 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 .reel__actions[hidden] { display: none; }
 .reel__actions .btn { flex: 1 1 0; }
 /* Shelf filter (14.12.2026): two pill buttons, the pressed one is light blue */
-.shelf-filter { display: flex; gap: 8px; margin-bottom: 12px; }
-.shelf-filter[hidden], .shelf[hidden], .dots[hidden], .shelf-empty[hidden] { display: none; }
+.shelf-filter { display: flex; gap: 6px; }
+.shelf-filter[hidden], .shelf[hidden], .shelf-count[hidden], .shelf-empty[hidden] { display: none; }
+/* One row above the shelf (22.12.2026). On a very narrow phone it wraps to a second row. */
+.shelf-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 6px; margin-bottom: 12px; }
+.shelf-tools .filter-btn { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 0 11px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 379px) { .shelf-tools, .shelf-filter { column-gap: 5px; } .shelf-tools .filter-btn { padding: 0 8px; gap: 3px; } }
+@media (min-width: 521px) { .shelf-tools { justify-content: flex-start; } .shelf-tools .filter-btn { padding: 0 16px; font-size: 14px; } }
 .filter-btn {
   position: relative; height: 36px; padding: 0 16px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
@@ -222,9 +227,7 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 .card--shelf .card__meta { display: block; font-size: 13px; }
 .card--shelf .tile img { width: 36px; height: 36px; }
 
-.dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; min-height: 6px; }
-.dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--border); transition: width .2s; }
-.dots span.on { width: 18px; background: var(--blue); }
+.shelf-count { margin-top: 8px; text-align: center; font-size: 14px; line-height: 1.5; min-height: 21px; color: var(--text-2); }
 
 /* ---------- מסך הפתיחה (22.12.2026, Max בחר בכיוון ד) ----------
    The daily card: a framed photo on a flat sun band, a trust strip under the photo,
@@ -514,6 +517,14 @@ button.badge--button { font-family: inherit; cursor: pointer; }
   font-size: 14px; font-weight: 500; cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) { .chip:hover { border-color: var(--blue); color: var(--blue-text); } }
+/* Ready questions (22.12.2026) */
+.examples { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.example {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  min-height: 44px; padding: 8px 14px; border: 0; border-radius: 14px;
+  background: var(--blue-tint); color: var(--blue-text); font-size: 15px; text-align: start; cursor: pointer;
+}
+.example:active { transform: scale(.98); }
 /* Day plan in the chat (15.12.2026) */
 .chip--plan { background: #FFF1DC; border-color: #F3C98B; color: #7A4500; font-weight: 700; }
 .plan { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%; }
@@ -547,7 +558,6 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .typing span { animation: none; }
   .sheet[open] { animation: none; }
-  .dots span { transition: none; }
   .reel__card--final { animation: none; }
 }
 
@@ -726,25 +736,28 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .open-pill--closed { background: #ECEDF0; color: #4B5260; }
 
 /* "קרוב אליי" (15.12.2026) */
-.near-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; }
-.near-btn { min-height: 36px; }
 .near-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; }
-.near-status { margin: 0; }
+.near-status { margin: 0 0 10px; }
 .near-status:empty { display: none; }
 .near-dist { font-size: 13px; font-weight: 700; color: #0A57D0; }
 
 /* "עוד סינונים" (17.12.2026) */
-.more-filters-btn { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 10px; }
-.more-filters-btn[hidden], .more-filters[hidden] { display: none; }
-.more-chev { display: inline-block; transition: transform .15s ease-out; }
-.more-filters-btn[aria-expanded="true"] .more-chev { transform: rotate(180deg); }
-.more-filters-btn[aria-expanded="true"] { border-color: #0A57D0; color: #0A57D0; }
-@media (prefers-reduced-motion: reduce) { .more-chev { transition: none; } }
+.shelf-tools .more-filters-btn[hidden], .more-filters[hidden], .filter-row[hidden] { display: none; }
+.more-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* The number takes the place of the icon, so the row keeps its width */
+.more-filters-btn.is-on .more-icon { display: none; }
+.more-count { white-space: pre; }
+.more-filters-btn[aria-expanded="true"], .more-filters-btn.is-on { border-color: #0A57D0; color: #0A57D0; }
+.shelf-tools .more-filters-btn.is-on { background: #E8F2FE; gap: 0; }
+.more-filters { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px 4px; margin-bottom: 14px; }
+.filter-row h3 { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--text-2); }
+.filter-row .shelf-chips { gap: 12px 6px; margin: 6px 0 14px; }
 
 /* Computer (17.12.2026, Max chose a wide column with a card grid): the phone layout does not change.
    Today's card: photo and text side by side. The shelf: 3 cards in a row instead of side scrolling. */
 @media (min-width: 900px) {
   .page { max-width: 960px; padding: 24px 24px 40px; }
+  .more-filters:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 16px 18px 6px; }
   .card--today.skeleton { display: block; }
   /* Only the home shelf (#shelf). The chat's card row stays a side-scrolling row inside its narrow window. */
   #shelf {
@@ -753,7 +766,6 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
   }
   #shelf .card--shelf { min-width: 0; }
   @media (hover: hover) and (pointer: fine) { #shelf .card--shelf:hover { box-shadow: var(--shadow-md); } }
-  #shelf-dots { display: none; }
 }
 
 /* Motion on the main buttons (18.12.2026, Max chose option 1 + rolling dice).
@@ -801,5 +813,5 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 }
 @media (prefers-reduced-motion: reduce) {
   .filter-btn, .chip, .plan__swap, .food-next, .card--shelf, .close-btn, .btn--secondary { transition: none; }
-  .filter-btn:active, .chip:active, .plan__swap:active, .food-next:active, .card--shelf:active, .close-btn:active, .btn--secondary:active { transform: none; }
+  .filter-btn:active, .chip:active, .example:active, .plan__swap:active, .food-next:active, .card--shelf:active, .close-btn:active, .btn--secondary:active { transform: none; }
 }

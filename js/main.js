@@ -1,6 +1,7 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
 import { loadLists, imageCredit, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
-import { filterShelf, chipValues, typeChips, tagChips, surpriseCandidates, RAINY } from './shelf-filter.js';
+import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, RAINY } from './shelf-filter.js';
+import { setKnownPlaces } from './plan.js';
 import { openSurprise } from './surprise.js';
 import { renderCard, setTodayDate, getTodayDate } from './card.js';
 import { sortByDistance, distanceText } from './near.js';
@@ -11,7 +12,8 @@ import { foodRow } from './card.js';
 const todayBox = document.getElementById('today');
 const shelfSection = document.getElementById('shelf-section');
 const shelf = document.getElementById('shelf');
-const dots = document.getElementById('shelf-dots');
+const count = document.getElementById('shelf-count');
+const shelfStatus = document.getElementById('shelf-status');
 const main = document.getElementById('main');
 let placesById = new Map();
 
@@ -91,7 +93,10 @@ const areasBox = document.getElementById('shelf-areas');
 const catsBox = document.getElementById('shelf-cats');
 const tagsBox = document.getElementById('shelf-tags');
 let shelfTag = 'all';
-// "עוד סינונים" (17.12.2026): the type and "מתאים ל" rows open on demand
+// "פתוח בשבת" (22.12.2026)
+const saturdayBtn = document.getElementById('open-saturday');
+let shelfSaturday = false;
+// "סינון": every row opens on demand, the cities too since 22.12.2026
 const moreBtn = document.getElementById('more-filters');
 const moreBox = document.getElementById('more-filters-box');
 const moreCount = moreBtn.querySelector('.more-count');
@@ -112,6 +117,10 @@ let shownPlaces = [];
 surpriseBtn.addEventListener('click', () => openSurprise(() => shownPlaces, surpriseBtn));
 const NO_MATCH = 'אין מקומות מאומתים שמתאימים לבחירה';
 
+// A row in the box = its heading and its chips
+const rowOf = box => box.closest('.filter-row');
+const showRow = (box, on) => { rowOf(box).hidden = !on; };
+
 function chipRow(box, values, current, labelOf, key) {
   const all = ['all', ...values];
   box.replaceChildren(...all.map(v => {
@@ -131,29 +140,38 @@ function chipRow(box, values, current, labelOf, key) {
     return b;
   }));
   // One value only: the row adds nothing, so it is not shown
-  box.hidden = values.length < 2;
+  showRow(box, values.length >= 2);
 }
 
 function refreshShelf() {
-  const areas = chipValues(shelfPlaces, shelfFilter, 'area', areaOrder());
+  // With "פתוח בשבת" on, the other rows offer only what is open on Saturday, so no press switches it off
+  if (shelfSaturday && !shelfPlaces.some(p => matchesKind(p, shelfFilter) && openOnSaturday(p))) shelfSaturday = false;
+  const pool = shelfSaturday ? shelfPlaces.filter(openOnSaturday) : shelfPlaces;
+  const areas = chipValues(pool, shelfFilter, 'area', areaOrder());
   if (!areas.includes(shelfArea)) shelfArea = 'all';
   chipRow(areasBox, areas, shelfArea, areaLabel, 'area');
   const indoor = indoorCategories();
-  const cats = typeChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, order: categoryOrder(), indoor });
+  const cats = typeChips(pool, { kind: shelfFilter, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
   chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', 'יום גשום'] : categoryShort(id)), 'cat');
   // "מתאים ל" (15.12.2026): only tags that a place in this city and type has
-  const tags = tagChips(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
+  const tags = tagChips(pool, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
   if (!tags.includes(shelfTag)) shelfTag = 'all';
   chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? [t.icon, t.short] : id; }, 'tag');
-  tagsBox.hidden = tags.length === 0;
-  const hasMore = !catsBox.hidden || !tagsBox.hidden;
+  showRow(tagsBox, tags.length > 0);
+  const chosen = { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag };
+  // Shown only when a place in this choice is open on Saturday
+  const hasSaturday = filterShelf(shelfPlaces, chosen).some(openOnSaturday);
+  showRow(saturdayBtn, hasSaturday);
+  saturdayBtn.setAttribute('aria-pressed', String(shelfSaturday));
+  const hasMore = [areasBox, catsBox, tagsBox, saturdayBtn].some(box => !rowOf(box).hidden);
   moreBtn.hidden = !hasMore;
   moreBox.hidden = !hasMore || moreBtn.getAttribute('aria-expanded') !== 'true';
   // How many of these filters are on, so a closed box still shows that the shelf is filtered
-  const active = (shelfCat !== 'all' ? 1 : 0) + (shelfTag !== 'all' ? 1 : 0);
+  const active = [shelfArea !== 'all', shelfCat !== 'all', shelfTag !== 'all', shelfSaturday].filter(Boolean).length;
   moreCount.textContent = active ? ` (${active})` : '';
-  const filtered = filterShelf(shelfPlaces, { kind: shelfFilter, area: shelfArea, category: shelfCat, indoor, tag: shelfTag });
+  moreBtn.classList.toggle('is-on', active > 0);
+  const filtered = filterShelf(shelfPlaces, { ...chosen, saturday: shelfSaturday });
   // "קרוב אליי": sorted by distance only after the user allowed location. Nothing is saved.
   const near = sortByDistance(filtered, nearOrigin);
   nearKm = near.km;
@@ -170,7 +188,6 @@ function setShelfPlaces(places) {
   filterBox.hidden = !places.some(p => p.category === FOOD);
   if (filterBox.hidden) shelfFilter = 'visit';
   if (places.length === 0) {
-    observer?.disconnect();
     shelfSection.hidden = true;
     return;
   }
@@ -201,6 +218,11 @@ function onChip(box, key, set) {
 onChip(areasBox, 'area', v => { shelfArea = v; });
 onChip(catsBox, 'cat', v => { shelfCat = v; });
 onChip(tagsBox, 'tag', v => { shelfTag = v; });
+saturdayBtn.addEventListener('click', () => {
+  shelfSaturday = !shelfSaturday;
+  refreshShelf();
+  shelf.scrollTo({ left: 0 });
+});
 
 // "קרוב אליי" (15.12.2026). The location stays in this page only (a variable), never sent or saved.
 const nearBtn = document.getElementById('near-me');
@@ -228,36 +250,33 @@ nearBtn.addEventListener('click', () => {
   );
 });
 
-// One dot per card. The dot of the card nearest the start (right side) of the view is "on".
-let observer = null;
+// "3 מתוך 20" under the shelf (22.12.2026, in place of the dots). It follows the finger.
+let shelfTotal = 0;
+let countFrame = 0;
+function updateCount() {
+  countFrame = 0;
+  const [first, second] = shelf.children;
+  const step = first && second ? Math.abs(second.getBoundingClientRect().left - first.getBoundingClientRect().left) : 0;
+  // In a right to left shelf scrollLeft is negative
+  count.textContent = countText({
+    total: shelfTotal, offset: Math.abs(shelf.scrollLeft), max: shelf.scrollWidth - shelf.clientWidth, step
+  });
+}
+const askCount = () => { countFrame ||= requestAnimationFrame(updateCount); };
+shelf.addEventListener('scroll', askCount, { passive: true });
+window.addEventListener('resize', askCount);
+
+let shownOnce = false;
 function renderShelf(places) {
-  observer?.disconnect();
+  shelfTotal = places.length;
   shelfEmpty.hidden = places.length > 0;
   shelf.hidden = places.length === 0;
-  dots.hidden = places.length === 0;
-  if (places.length === 0) {
-    shelf.replaceChildren();
-    dots.replaceChildren();
-    return;
-  }
-  const cards = places.map(p => renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) }));
-  shelf.replaceChildren(...cards);
-  dots.replaceChildren(...cards.map(() => el('span')));
-
-  const visible = new Set();
-  const update = () => {
-    const first = cards.findIndex(c => visible.has(c));
-    dots.querySelectorAll('span').forEach((d, i) => d.classList.toggle('on', i === Math.max(first, 0)));
-  };
-  observer = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.intersectionRatio >= 0.6) visible.add(e.target);
-      else visible.delete(e.target);
-    }
-    update();
-  }, { root: shelf, threshold: [0, 0.6, 1] });
-  cards.forEach(c => observer.observe(c));
-  update();
+  count.hidden = places.length === 0;
+  shelf.replaceChildren(...places.map(p => renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) })));
+  updateCount();
+  // After a filter the screen reader hears how many places are left. Not on the first load.
+  if (shownOnce) shelfStatus.textContent = places.length === 0 ? '' : countText({ total: places.length });
+  shownOnce = true;
 }
 
 // Credits for the photos that are on the screen now (Wikimedia Commons, free licenses).
@@ -330,6 +349,7 @@ async function load() {
 
     setTodayDate(data.date);
     setFoodPlaces(data.shelf ?? [], data.date);
+    setKnownPlaces([...placesById.values()]);
     if (data.today) {
       const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });
       const food = foodNear(data.today.place);
