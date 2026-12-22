@@ -1,0 +1,18 @@
+{
+  "name": "Tov Hayom",
+  "short_name": "Tov Hayom",
+  "description": "כל יום מקום אחד מאומת, עם תג אימות ותאריך בדיקה.",
+  "lang": "he",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBFAF7",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "img/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

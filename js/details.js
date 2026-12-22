@@ -211,17 +211,47 @@ export function openDetails(place, from) {
   };
   report.addEventListener('click', () => renderReportForm(body, place, backToDetails));
 
-  body.replaceChildren(...details);
-  if (!dialog.open) dialog.showModal();
-  dialog.querySelector('.close-btn').focus();
+  const id = openId;
+  const show = () => {
+    // Pressed twice, or closed in the meantime: only the last press opens
+    if (id !== openId) return;
+    body.replaceChildren(...details);
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('.close-btn').focus();
+    if (rating) loadRating(place, rating.valueBox, id);
+  };
+  growFrom(cardOf(from), show);
+}
 
-  if (rating) loadRating(place, rating.valueBox, openId);
+// The card on the main screen that was pressed. Inside another window (chat, surprise) there is no growing.
+function cardOf(from) {
+  if (dialog.open || from?.closest?.('dialog')) return null;
+  return from?.closest?.('.card') ?? null;
+}
+
+// The window grows out of the card (22.12.2026). No support, or "reduce motion": it opens as before.
+function growFrom(card, show) {
+  if (!card || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
+  card.style.viewTransitionName = 'place';
+  const move = document.startViewTransition(() => {
+    card.style.viewTransitionName = '';
+    dialog.style.viewTransitionName = 'place';
+    dialog.classList.add('is-growing');
+    show();
+  });
+  const done = () => {
+    dialog.style.viewTransitionName = '';
+    // Leaves "is-growing" on while open, so the slide up does not start again. It goes when the window closes.
+  };
+  move.ready.catch(() => {}); // skipped by the browser (for example a hidden tab): the window is open anyway
+  move.finished.then(done, done);
 }
 
 // X, a click on the dark background, and Esc (built into <dialog>) close it
 dialog.querySelector('.close-btn').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => {
+  dialog.classList.remove('is-growing');
   openId += 1;
   if (opener && document.contains(opener)) opener.focus();
   opener = null;
