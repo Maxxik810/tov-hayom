@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>האוטומציות | Tov Hayom</title>
+  <meta name="description" content="שתי זרימות n8n שמפעילות את טוב היום: מה כל אחת עושה, מה נשבר ואיך תוקן.">
+  <link rel="preload" href="fonts/varela-round-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cs-page { max-width: 720px; }
+    .cs-lead { font-size: 17px; line-height: 1.6; }
+    .au-shot{margin:12px 0}
+    .au-shot img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border)}
+    .au-shot figcaption{font-size:13px;color:var(--text-2);margin-top:6px}
+.au-steps{padding-inline-start:22px;line-height:1.7}
+.au-fix{background:var(--success-bg);border-radius:12px;padding:12px 16px;margin:12px 0}
+    .au-fix h3{margin:0 0 6px;font-size:17px}
+    .au-fix p{margin:4px 0}
+  </style>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <p class="logo" dir="ltr" lang="en"><a href="/" style="color:inherit;text-decoration:none"><span class="logo-tov">Tov</span> Hayom</a></p>
+  </header>
+
+  <main class="page doc-page cs-page">
+<h1 class="section-title">האוטומציות של טוב היום</h1>
+<p class="cs-lead">שתי זרימות ב-n8n מפעילות את האתר ביום-יום. אחת מכינה את הכרטיס של מחר, והשנייה מביאה אליי דיווחים על טעויות. כאן כתוב איזו בעיה כל אחת פותרת, מה נשבר ואיך תיקנתי.</p>
+
+<h2>אוטומציה 1: הכרטיס היומי</h2>
+<p><strong>הבעיה:</strong> האתר מבטיח מקום חדש בכל יום. בלי אוטומציה, הייתי צריך לבחור מקום ולפרסם אותו ידנית בכל ערב.</p>
+<ol class="au-steps"><li>בכל ערב ב-20:00, n8n פונה לשרת של האתר.</li><li>השרת בוחר מקום מאומת ופתוח, שלא הוצג ב-14 הימים האחרונים.</li><li>ה-AI מנסח משפט קצר, והקוד בודק אותו.</li><li>הכרטיס נשמר, ומופיע באתר למחרת.</li></ol>
+<figure class="au-shot"><img src="docs/screenshots/n8n-daily-card.png" alt="הזרימה של הכרטיס היומי ב-n8n: הפעלה ב-20:00, הפעלת גיבוי ב-06:00 ומייל במקרה של כישלון" width="1523" height="784" loading="lazy"><figcaption>הזרימה ב-n8n, עם היסטוריית ריצות מוצלחות מ-30.11 עד 9.12.2026</figcaption></figure>
+<div class="au-fix"><h3>מה נשבר, ואיך תיקנתי</h3><p><strong>התקלה:</strong> בנובמבר, אחרי שינוי הגדרה ב-Railway, שרת ה-n8n קרס. מפתח ההצפנה נשמר במקום זמני ואבד, ולכן n8n לא הצליח לקרוא את החיבורים השמורים.</p><p><strong>התיקון:</strong> הקמתי את n8n מחדש, עם מפתח שנשמר באופן קבוע. אחר כך חזרתי בכוונה על הפעולה שהפילה אותו, ובדקתי שהכול ממשיך לעבוד.</p><p><strong>מה הוספתי בדצמבר, כדי למנוע את התקלה הבאה:</strong> עד 3 ניסיונות בכל ריצה, וריצת גיבוי ב-06:00 בבוקר. מייל במקרה של כישלון היה שם מההתחלה.</p></div>
+
+<h2>אוטומציה 2: דיווח על טעות</h2>
+<p><strong>הבעיה:</strong> שעות פתיחה משתנות ומקומות נסגרים. מי שמגלה את זה ראשון הוא המשתמש, והייתי צריך דרך לשמוע ממנו.</p>
+<ol class="au-steps"><li>המשתמש ממלא טופס קצר בעמוד המקום, בלי פרטים אישיים.</li><li>סוכן AI ממיין את הדיווח לפי סוג ודחיפות.</li><li>הדיווח נשמר, ו-n8n שולח לי מייל עם קישור למקור הרשמי.</li><li>אני בודק ומחליט. ה-AI לא משנה שום דבר באתר.</li></ol>
+<figure class="au-shot"><img src="docs/screenshots/n8n-report-email.png" alt="הזרימה של דיווח על טעות ב-n8n: קבלת דיווח ושליחת מייל" width="1523" height="784" loading="lazy"><figcaption>הזרימה ב-n8n: דיווח נכנס, ומייל יוצא</figcaption></figure>
+<div class="au-fix"><h3>מה תכננתי מראש למקרה של תקלה</h3><p>הדיווח נשמר לפני השליחה ל-n8n. לכן גם אם n8n לא זמין, הדיווח לא הולך לאיבוד ומופיע במסך הניהול.</p><p>אחרי 5 דיווחים פתוחים על אותו מקום, המערכת לא מקבלת עוד. כך אי אפשר להציף אותי במיילים.</p></div>
+
+<h2>במה השתמשתי</h2>
+<p>n8n על Railway, פונקציה ב-Vercel, בסיס נתונים ב-Supabase, Gemini ו-Gmail. שתי הזרימות נמצאות ב-GitHub, בלי מפתחות וסיסמאות.</p>
+<p><a href="https://github.com/Maxxik810/tov-hayom/tree/main/n8n">לזרימות ב-GitHub</a> · <a href="case-study.html">לסיפור הפרויקט המלא</a></p>
+<p class="caption doc-updated">מקסימיליאן אליסייב. עדכון אחרון: 22.12.2026</p>
+</main>
+
+  <footer class="site-links">
+    <a href="/">לדף הבית</a>
+    <a href="accessibility.html">הצהרת נגישות</a>
+    <a href="privacy.html">פרטיות</a>
+  </footer>
+</body>
+</html>
