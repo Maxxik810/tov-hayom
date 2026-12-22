@@ -18,7 +18,7 @@ The project story, in Hebrew: **https://tov-hayom.vercel.app/case-study.html**
 - **The product:** every evening an automation picks one place for tomorrow. Each place shows a "Verified" badge and the date it was last checked against an official source.
 - **The rule that makes it trustworthy:** a place is "Verified" only if it has an official source, its hours match that source, and the check is no older than 90 days. After 90 days the badge drops by itself.
 - **Where AI is used, and where it is not:** Gemini only writes the short daily sentence, understands what the visitor typed in the chat, and sorts error reports. It never picks a place and never verifies anything. Places come only from the verified list.
-- **Built by me, end to end:** product spec, design, front end, serverless back end, database, two n8n automations, tests and launch. Solo project, AI and automation implementation course, John Bryce, 2026.
+- **Built by me, end to end:** product spec, design, front end, serverless back end, database, three n8n automations, tests and launch. Solo project, AI and automation implementation course, John Bryce, 2026.
 - **Tested by 7 peers from my course, average score 95.7/100.**
 
 ## What the visitor gets
@@ -66,8 +66,9 @@ flowchart LR
 
 1. **Daily card:** every evening at 20:00 Israel time, n8n asks the server to create tomorrow's card. It retries up to 3 times, runs again at 06:00 as a backup, and emails me if it still fails.
 2. **Report email:** when a visitor reports a mistake, n8n emails me the report so I can fix the place.
+3. **Expiry email:** every Sunday, n8n emails me the places whose check runs out in the next two weeks, with a link to each official source.
 
-Both workflows are in the [`n8n`](n8n) folder, without any secrets.
+All three workflows are in the [`n8n`](n8n) folder, without any secrets.
 
 ## AI safety and tests
 

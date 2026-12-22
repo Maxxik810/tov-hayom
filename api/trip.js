@@ -3,6 +3,7 @@ import { sendOk, sendError, HttpError, readJsonBody, requireAutomationSecret } f
 import { buildHome } from '../lib/home.js';
 import { runDaily } from '../lib/daily.js';
 import { runSimulate } from '../lib/simulate.js';
+import { runExpiring } from '../lib/expiring.js';
 import { runAiTest } from '../lib/aitest.js';
 import { requireAdmin } from '../lib/auth.js';
 import { adminList, adminUpdate, adminReport } from '../lib/admin.js';
@@ -28,6 +29,13 @@ const ACTIONS = {
     run: async req => {
       requireAutomationSecret(req);
       return runSimulate(await readJsonBody(req));
+    }
+  },
+  expiring: {
+    method: 'POST',
+    run: async req => {
+      requireAutomationSecret(req);
+      return runExpiring(await readJsonBody(req));
     }
   },
   ai_test: {

@@ -63,3 +63,10 @@ curl.exe -s -X POST "https://tov-hayom.vercel.app/api/trip?action=daily" -H "Aut
 1. Connect a Header Auth credential to the "New report" node. Header name `x-webhook-secret`, value = the `N8N_WEBHOOK_SECRET` value in Vercel.
 2. Connect the Gmail OAuth2 credential to the "Email to Max" node and replace `YOUR_EMAIL`.
 3. Publish, then put the production webhook URL in Vercel as `N8N_WEBHOOK_URL` and redeploy.
+
+## n8n: expiry email workflow
+
+`n8n/expiry-email.json` is automation 3: every Sunday at 09:00 (Israel time) it asks the server (action `expiring`) which places have a check that runs out in the next two weeks, and emails the list. No places, no email. It never changes a date or a level. It has no secrets. After importing it into n8n:
+
+1. Connect the same Header Auth credential as in the daily card workflow to the "Get expiring places" node.
+2. Connect the Gmail OAuth2 credential to both email nodes and replace `YOUR_EMAIL`.

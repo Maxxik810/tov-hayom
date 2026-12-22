@@ -1,0 +1,176 @@
+{
+  "name": "Tov Hayom – expiry email",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                0
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "0e6dc16d-8971-4d92-a5ae-d292f6142d15",
+      "name": "Every Sunday 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://tov-hayom.vercel.app/api/trip?action=expiring",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "6f973e71-e10c-41eb-9142-1b53d175487f",
+      "name": "Get expiring places",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        256,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        }
+      },
+      "id": "28a4bba2-589f-4ab0-9e0a-a6b545cdcd89",
+      "name": "Any place this week?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        512,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "YOUR_EMAIL",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "34787bf7-5960-4f95-8efe-296d344fcec4",
+      "name": "Email the list",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "YOUR_EMAIL",
+        "subject": "[Tov Hayom] הבדיקה השבועית של התוקף נכשלה",
+        "emailType": "text",
+        "message": "הקריאה השבועית לאתר נכשלה, ולכן לא ידוע אם יש מקומות שתוקף הבדיקה שלהם נגמר. פתח את ההרצות ב-n8n כדי לראות את השגיאה.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "3517f3b3-287f-47bf-95d7-c8c1dae28aac",
+      "name": "Email on failure",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        512,
+        224
+      ]
+    }
+  ],
+  "connections": {
+    "Every Sunday 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get expiring places",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get expiring places": {
+      "main": [
+        [
+          {
+            "node": "Any place this week?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email on failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any place this week?": {
+      "main": [
+        [
+          {
+            "node": "Email the list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Jerusalem",
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
