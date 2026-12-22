@@ -1,0 +1,59 @@
+/* Dark mode (22.12.2026, F48, Max approved the look). It follows the phone or computer setting, with no button on the site.
+   Loaded only on the visitor pages, after style.css, with media="(prefers-color-scheme: dark)".
+   The admin screen stays light. A new light colour in style.css needs its dark pair here. */
+:root {
+  color-scheme: dark;
+  --bg: #14161A;
+  --surface: #1E2126;
+  --border: #343943;
+  --muted-bg: #2A2E35;
+  --text: #F3F1EC;
+  --text-2: #B4BAC6;
+  --muted: #98A0AE;
+  --blue: #7FB0FF;
+  --blue-text: #8FB9FF;
+  --blue-tint: #1B2C47;
+  --success-bg: #17301F;
+  --error-bg: #3A1D1A;
+  --error-border: #7A3A33;
+  --empty-border: #4A505C;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Green and red stay as they are behind white text (buttons, chat). As text on dark they are lighter. */
+.badge--verified, .open-pill--open, .trust__title { color: #7AD79A; }
+.trust__head svg { stroke: #7AD79A; }
+.open-pill--closed { background: #30343C; color: #C3C9D4; }
+.badge--unsafe, .error-text, .field-error, .form-error { color: #FF9D92; }
+.badge--checked svg circle { stroke: #8FB9FF; }
+.strip--verified, .trust { border-color: #2C5A3C; }
+.strip--checked { border-color: #35527E; }
+.state-icon--error { box-shadow: none; }
+
+/* Sun */
+.sun-band { background: #2B2114; }
+.tag-today { background: #3A2A12; color: #FFC46B; }
+.tag-pill { background: #3A2E14; color: #FFD98A; }
+.surprise-btn, .chip--plan { background: #3A2A12; border-color: #75521F; color: #FFD08A; }
+.reel__card--final { border-color: #75521F; }
+.reel__tada { color: #FFC46B; }
+
+/* Blue */
+.filter-btn[aria-pressed="true"], .near-btn[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue-text); color: var(--blue-text); }
+.more-filters-btn[aria-expanded="true"] { border-color: var(--blue-text); color: var(--blue-text); }
+.near-dist { color: var(--blue-text); }
+.cal__month, .done-icon--info { background: #035EF3; }
+.choice:has(input:checked) .choice__dot { box-shadow: inset 0 0 0 4px var(--surface); }
+
+/* Food */
+.food-next { background: #12312F; border-color: #24544F; }
+
+/* The white label on a photo ("איור", "תמונה להמחשה") stays white in both modes */
+.card__illus { color: #14161A; }
+@media (hover: hover) and (pointer: fine) {
+  .filter-btn:hover { border-color: var(--blue-text); }
+  .surprise-btn:hover { border-color: #FFC46B; }
+}

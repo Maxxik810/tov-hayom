@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2126">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Tov Hayom">
@@ -24,6 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/varela-round-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css" media="(prefers-color-scheme: dark)">
   <!-- Ask for everything the first screen needs at once, not one file after another (Lighthouse, 15.12.2026) -->
   <link rel="preload" href="/api/trip?action=home" as="fetch" crossorigin>
   <link rel="preload" href="data/categories.json" as="fetch" crossorigin>

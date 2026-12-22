@@ -232,13 +232,17 @@ function cardOf(from) {
 // The window grows out of the card (22.12.2026). No support, or "reduce motion": it opens as before.
 function growFrom(card, show) {
   if (!card || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
+  let shown = false;
+  const showOnce = () => { if (!shown) { shown = true; show(); } };
   card.style.viewTransitionName = 'place';
   const move = document.startViewTransition(() => {
     card.style.viewTransitionName = '';
     dialog.style.viewTransitionName = 'place';
-    dialog.classList.add('is-growing');
-    show();
+    if (!shown) dialog.classList.add('is-growing');
+    showOnce();
   });
+  // A busy phone may take long to prepare the movement. The window never waits for it more than 0.3 seconds.
+  setTimeout(() => { if (!shown) { showOnce(); move.skipTransition(); } }, 300);
   const done = () => {
     dialog.style.viewTransitionName = '';
     // Leaves "is-growing" on while open, so the slide up does not start again. It goes when the window closes.

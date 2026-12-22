@@ -534,7 +534,7 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 .chat-row { display: flex; gap: 8px; align-items: center; }
 .chat-row input {
   flex: 1; min-width: 0; height: 48px; padding: 0 14px;
-  border: 1px solid var(--muted); border-radius: 12px; font: inherit; background: var(--surface);
+  border: 1px solid var(--muted); border-radius: 12px; font: inherit; background: var(--surface); color: var(--text);
 }
 .chat-row input:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
 .chat-send {

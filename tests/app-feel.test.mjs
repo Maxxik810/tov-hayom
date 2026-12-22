@@ -41,3 +41,27 @@ test('touch: every hover style is only for a real pointer', () => {
     if (line.includes(':hover')) assert.match(line, /@media \(hover: hover\) and \(pointer: fine\)/, line);
   }
 });
+
+test('dark mode: on every visitor page, only by the device setting, and not on the admin screen', () => {
+  for (const f of ['index.html', 'accessibility.html', 'privacy.html']) {
+    const html = read(f);
+    assert.match(html, /href="css\/dark\.css" media="\(prefers-color-scheme: dark\)"/, f);
+    assert.ok(html.indexOf('css/dark.css') > html.indexOf('css/style.css'), f);
+  }
+  assert.doesNotMatch(read('admin.html'), /dark\.css/);
+});
+
+test('dark mode: main text pairs reach a contrast of 4.5', () => {
+  const dark = read('css/dark.css');
+  const v = name => dark.match(new RegExp(`--${name}: (#[0-9A-F]{6})`))[1];
+  const lum = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  for (const bg of ['bg', 'surface', 'muted-bg', 'success-bg', 'blue-tint', 'error-bg']) {
+    for (const fg of ['text', 'text-2']) assert.ok(ratio(v(fg), v(bg)) >= 4.5, `${fg} on ${bg}`);
+  }
+  for (const fg of ['blue', 'blue-text', 'muted']) assert.ok(ratio(v(fg), v('surface')) >= 4.5, fg);
+});
