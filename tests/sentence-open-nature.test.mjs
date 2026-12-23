@@ -52,3 +52,11 @@ test('after a sentence about hours, the hours are not sent again and the instruc
   assert.match(bodies[1].systemInstruction.parts[0].text, /הניסיון הקודם נפסל/);
   assert.doesNotMatch(bodies[0].systemInstruction.parts[0].text, /הניסיון הקודם נפסל/);
 });
+test('underwater ("תת-ימי") is not days: the two sentences rejected for Eilat on 23.12.2026', () => {
+  const eilat = { name: 'המצפה התת-ימי באילת' };
+  for (const s of ['בואו ליהנות מחוויה של כיף ופנאי לכל המשפחה במצפה התת-ימי באילת שבאזור אילת והערבה 🎉!',
+    'בואו ליהנות מחוויה של כיף ופנאי עם כל המשפחה במצפה התת-ימי באילת שבאזור אילת והערבה 🎉!', 'בואו למצפה התת־ימי באילת 🎉!']) {
+    assert.equal(checkSentence({ sentence: s }, eilat).reason, 'ok', s);
+  }
+  assert.equal(checkSentence({ sentence: 'בואו למצפה התת-ימי בימי שישי 🎉!' }, eilat).reason, 'mentions_hours');
+});
