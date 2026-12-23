@@ -37,7 +37,10 @@ export const EXAMPLES = [
   { text: 'איפה אוכלים בגדרה?', category: FOOD, area: 'gedera' },
   { text: 'משהו בטבע בכנרת ובגולן', category: 'nature_parks', area: 'kinneret_golan' },
   { text: 'משהו בטבע בגליל העליון', category: 'nature_parks', area: 'upper_galilee' },
-  { text: 'אתר מורשת בעמקים ובגליל התחתון', category: 'heritage_sites', area: 'valleys' }
+  { text: 'אתר מורשת בעמקים ובגליל התחתון', category: 'heritage_sites', area: 'valleys' },
+  { text: 'מוזיאון בתל אביב', category: 'museums', area: 'tel_aviv' },
+  { text: 'משהו בטבע בשרון', category: 'nature_parks', area: 'sharon' },
+  { text: 'מוזיאון ברחובות', category: 'museums', area: 'rehovot' }
 ];
 const verified = p => p.verification_level === 'verified';
 

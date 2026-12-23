@@ -37,7 +37,7 @@ test('regions: the whole country shows one of the cards, and it changes', () => 
 });
 
 test('regions: a general question stays in the chosen region, a named area wins', { skip: !liveRegions().includes('north') }, async () => {
-  const { runChat, takeRegion } = await import('../lib/chat.js');
+  const { runChat, takeRegion, areaInMessage } = await import('../lib/chat.js');
   const { israelToday } = await import('../lib/date.js');
   const row = (name, area) => ({ id: name, name, area, category: 'nature_parks', verification_level: 'verified', last_verified_at: israelToday(), is_blocked: false, tags: [], open_days: null });
   const rows = [row('דרומי', 'ashdod'), row('צפוני', 'valleys')];
@@ -50,6 +50,9 @@ test('regions: a general question stays in the chosen region, a named area wins'
   for (const message of ['משהו בטבע בצפון', 'מה יש לעשות בצפון?', 'צפון']) assert.deepEqual(await names({ message, region: 'south' }), ['צפוני'], message);
   assert.deepEqual(takeRegion('טיול עם הילדים בצפון'), { region: 'north', message: 'טיול עם הילדים' });
   assert.equal(takeRegion('חיפה עם חברים'), null);
+  assert.equal(takeRegion('טיול במרכז')?.region, 'center');
+  for (const m of ['במרכז העיר', 'מרכז מסחרי', 'מרכז מבקרים']) assert.equal(takeRegion(m), null, m);
+  assert.equal(areaInMessage('מה עושים בחולון'), 'tel_aviv');
   await assert.rejects(names({ message: 'מה יש לעשות', region: 'mars' }), e => e.status === 400);
 });
 

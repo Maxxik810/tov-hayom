@@ -6,7 +6,10 @@
   {"id": "latrun", "label": "לטרון", "in_label": "בלטרון", "region": "south"},
   {"id": "gedera", "label": "גדרה", "in_label": "בגדרה", "region": "south"},
   {"id": "negev", "label": "נגב", "in_label": "בנגב", "region": "south"},
-  {"id": "kinneret_golan", "label": "הכנרת והגולן", "in_label": "בכנרת ובגולן", "region": "north"},
-  {"id": "upper_galilee", "label": "הגליל העליון", "in_label": "בגליל העליון", "region": "north"},
-  {"id": "valleys", "label": "העמקים והגליל התחתון", "in_label": "בעמקים ובגליל התחתון", "region": "north"}
+  {"id": "kinneret_golan", "label": "הכנרת והגולן", "in_label": "בכנרת ובגולן", "region": "north", "aliases": ["הכנרת", "כנרת", "הגולן", "גולן", "טבריה"]},
+  {"id": "upper_galilee", "label": "הגליל העליון", "in_label": "בגליל העליון", "region": "north", "aliases": ["הגליל העליון", "גליל עליון"]},
+  {"id": "valleys", "label": "העמקים והגליל התחתון", "in_label": "בעמקים ובגליל התחתון", "region": "north", "aliases": ["העמקים", "הגליל התחתון", "בית שאן", "עפולה"]},
+  {"id": "tel_aviv", "label": "תל אביב וגוש דן", "in_label": "בתל אביב ובגוש דן", "region": "center", "aliases": ["תל אביב", "תל אביב יפו", "גוש דן", "יפו", "רמת גן", "חולון"]},
+  {"id": "sharon", "label": "השרון", "in_label": "בשרון", "region": "center", "aliases": ["הרצליה", "ראש העין"]},
+  {"id": "rehovot", "label": "רחובות והסביבה", "in_label": "ברחובות ובסביבה", "region": "center", "aliases": ["רחובות"]}
 ]
