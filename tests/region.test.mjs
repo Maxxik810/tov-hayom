@@ -67,7 +67,7 @@ test('chat: a place of ours named in the message is found, and a written city wi
   assert.deepEqual((await ask('כיף עם הילדים בחולון', { area: 'negev', keywords: ['כיף'] })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('הספארי', { category: 'leisure', area: 'ashdod' })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('מוזיאון ישראל', {})).places.map(p => p.name), ['מוזיאון ישראל']);
-  assert.equal((await ask('מלון באילת', { out_of_area: true })).reply, NO_MATCH);
+  assert.equal((await ask('מלון בפריז', { out_of_area: true })).reply, NO_MATCH);
 });
 
 test('regions: daily makes a card only for a live region that has none', async () => {

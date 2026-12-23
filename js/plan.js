@@ -43,7 +43,10 @@ export const EXAMPLES = [
   { text: 'מוזיאון ברחובות', category: 'museums', area: 'rehovot' },
   { text: 'מוזיאון בירושלים', category: 'museums', area: 'jerusalem' },
   { text: 'משהו בטבע בהרי ירושלים', category: 'nature_parks', area: 'judean_hills' },
-  { text: 'אתר מורשת בשפלת יהודה', category: 'heritage_sites', area: 'shfela' }
+  { text: 'אתר מורשת בשפלת יהודה', category: 'heritage_sites', area: 'shfela' },
+  { text: 'משהו בטבע באילת', category: 'nature_parks', area: 'eilat_arava' },
+  { text: 'אתר מורשת בים המלח', category: 'heritage_sites', area: 'dead_sea' },
+  { text: 'משהו בטבע במצפה רמון', category: 'nature_parks', area: 'negev_highlands' }
 ];
 const verified = p => p.verification_level === 'verified';
 

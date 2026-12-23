@@ -14,5 +14,8 @@
   {"id": "rehovot", "label": "רחובות והסביבה", "in_label": "ברחובות ובסביבה", "region": "center", "aliases": ["רחובות"]},
   {"id": "judean_hills", "label": "הרי ירושלים", "in_label": "בהרי ירושלים", "region": "jerusalem"},
   {"id": "shfela", "label": "שפלת יהודה", "in_label": "בשפלת יהודה", "region": "jerusalem", "aliases": ["השפלה", "שפלה", "בית שמש", "בית גוברין"]},
-  {"id": "jerusalem", "label": "ירושלים", "in_label": "בירושלים", "region": "jerusalem"}
+  {"id": "jerusalem", "label": "ירושלים", "in_label": "בירושלים", "region": "jerusalem"},
+  {"id": "dead_sea", "label": "ים המלח וערד", "in_label": "בים המלח ובערד", "region": "desert", "aliases": ["ים המלח", "ערד"]},
+  {"id": "negev_highlands", "label": "הר הנגב ומצפה רמון", "in_label": "בהר הנגב ובמצפה רמון", "region": "desert", "aliases": ["הר הנגב", "מצפה רמון", "שדה בוקר"]},
+  {"id": "eilat_arava", "label": "אילת והערבה", "in_label": "באילת ובערבה", "region": "desert", "aliases": ["אילת", "הערבה", "ערבה"]}
 ]

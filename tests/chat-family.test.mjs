@@ -51,7 +51,7 @@ test('family: no tag means no information, and the reply says so', async () => {
 
 test('family: food, another city, a wish we do not have, and "without children" work as before', async () => {
   assert.deepEqual((await ask('מסעדה לילדים באשדוד')).names, ['בית קפה']);
-  assert.deepEqual((await ask('משהו לילדים באילת', req({ out_of_area: true }))).names, []);
+  assert.deepEqual((await ask('משהו לילדים בפריז', req({ out_of_area: true }))).names, []);
   assert.equal((await ask('סקי לילדים', req({ keywords: ['סקי', 'ילדים'] }))).res.understood, false);
   assert.ok((await ask('ערב בלי הילדים באשדוד', req({ area: 'ashdod', keywords: ['ערב'] }))).names.includes('בית קפה'));
   assert.equal(fastExtract('ערב בלי הילדים באשדוד'), null);
@@ -63,5 +63,5 @@ test('family: "activity with the children" is not only the leisure kind', async 
 
 test('a city from our list wins when the model says "another area"', async () => {
   assert.deepEqual((await ask('מקום למשפחה עם נכדים ליד באר שבע', req({ out_of_area: true }))).names, ['תל הרוח']);
-  assert.deepEqual((await ask('לאן אפשר לקחת ילדים באילת', req({ out_of_area: true }))).names, []);
+  assert.deepEqual((await ask('לאן אפשר לקחת ילדים בפריז', req({ out_of_area: true }))).names, []);
 });

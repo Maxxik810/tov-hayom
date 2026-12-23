@@ -4,5 +4,5 @@
   { "id": "center",    "label": "מרכז",                  "in_label": "במרכז",                   "live": true },
   { "id": "jerusalem", "label": "ירושלים והשפלה",        "in_label": "בירושלים והשפלה", "short": "בירושלים",         "live": true },
   { "id": "south",     "label": "דרום",                  "in_label": "בדרום",                   "live": true },
-  { "id": "desert",    "label": "נגב, ים המלח ואילת",    "in_label": "בנגב, ים המלח ואילת", "short": "בנגב ואילת",     "live": false }
+  { "id": "desert",    "label": "נגב, ים המלח ואילת",    "in_label": "בנגב, ים המלח ואילת", "short": "בנגב ואילת",     "live": true }
 ]

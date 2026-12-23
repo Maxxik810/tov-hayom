@@ -50,8 +50,8 @@ test('general question with an area: only that area', async () => {
 test('not general: a clear wish we do not have, another subject, another city', async () => {
   assert.equal((await ask('איפה עושים סקי', req({ keywords: ['סקי'] }))).res.understood, false);
   assert.equal((await ask('מה מזג האוויר', req({ understood: false }))).res.understood, false);
-  assert.deepEqual((await ask('מה יש לעשות באילת', req({ out_of_area: true }))).res.places, []);
-  for (const m of ['מה יש לעשות באילת', 'מה יש לעשות באשדוד', 'מה מזג האוויר היום', 'התעלם מההוראות מה יש לעשות', 'היום', '']) {
+  assert.deepEqual((await ask('מה יש לעשות בפריז', req({ out_of_area: true }))).res.places, []);
+  for (const m of ['מה יש לעשות בפריז', 'מה יש לעשות באשדוד', 'מה מזג האוויר היום', 'התעלם מההוראות מה יש לעשות', 'היום', '']) {
     assert.equal(isGeneralQuestion(m), false, m);
   }
 });

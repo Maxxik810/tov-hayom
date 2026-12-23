@@ -581,5 +581,119 @@
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:%D7%9C%D7%99%D7%A2%D7%93_DJI_0164.jpg",
     "edited": true
+  },
+  "masada.jpg": {
+    "author": "Godot13",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_15-Masada.jpg",
+    "edited": true
+  },
+  "ein-gedi.jpg": {
+    "author": "udi Steinwell",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_19859_Geography_of_Israel.jpg",
+    "edited": true
+  },
+  "ramon-visitor-center.jpg": {
+    "author": "Meydan Mor Alon",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:.%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F.jpg",
+    "edited": true
+  },
+  "timna-park.jpg": {
+    "author": "טלי אראל",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:8156_%D7%A2%D7%9E%D7%95%D7%93%D7%99_%D7%A9%D7%9C%D7%9E%D7%94_%D7%91%D7%A4%D7%90%D7%A8%D7%A7_%D7%AA%D7%9E%D7%A0%D7%A2.jpg",
+    "edited": true
+  },
+  "underwater-observatory.jpg": {
+    "author": "Pazit Polak from Basel, Switzerland",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eilat_(2463905849).jpg",
+    "edited": true
+  },
+  "coral-beach.jpg": {
+    "author": "Mboesch",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eilat-coral-beach-reserve-b.JPG",
+    "edited": true
+  },
+  "ein-avdat.jpg": {
+    "author": "רחל וייסלר",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:148190_ein_avdat_PikiWiki_Israel.jpg",
+    "edited": true
+  },
+  "avdat.jpg": {
+    "author": "ישראל פרקר",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:98901_tel_avdat_PikiWiki_Israel.jpg",
+    "edited": true
+  },
+  "mamshit.jpg": {
+    "author": "user:תומר א.",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1000_words_to_the_big_crater_(39).JPG",
+    "edited": true
+  },
+  "ben-gurion-desert-home.jpg": {
+    "author": "שלמה רודד",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:111778_ben-gurion_barracks_in_sde_boker_PikiWiki_Israel.jpg",
+    "edited": true
+  },
+  "yotvata-hai-bar.jpg": {
+    "author": "Zachi Evenor",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Addax-1-Zachi-Evenor.jpg",
+    "edited": true
+  },
+  "ramon-colors.jpg": {
+    "author": "Shayshal2",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rock_layers_in_Ramon_Colors_National_Park_3.jpg",
+    "edited": true
+  },
+  "lotz-cisterns.jpg": {
+    "author": "Mboesch",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lotz-cisterns-central-cistern.JPG",
+    "edited": true
+  },
+  "alpaca-farm.jpg": {
+    "author": "Neil Ward",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mitzpe_Ramon_Cute_alpaca_(7703993978).jpg",
+    "edited": true
+  },
+  "amram-columns.jpg": {
+    "author": "udi Steinwell",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_19857_Geology_of_Israel.jpg",
+    "edited": true
+  },
+  "eilat-birds.jpg": {
+    "author": "ליזי שאנן",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:94402_ornithology_park_eilat_PikiWiki_Israel.jpg",
+    "edited": true
+  },
+  "neot-semadar.jpg": {
+    "author": "ד\"ר אבישי טייכר",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_18688_Arts_Center_in_Kibbutz_Neot_Semadar.JPG",
+    "edited": true
+  },
+  "shivta.jpg": {
+    "author": "אריאל מנור",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_64984_sivta_national_park_.jpg",
+    "edited": true
+  },
+  "tel-arad.jpg": {
+    "author": "Sarah Murray from South Bend, IN, USA",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tel_Arad_(13521529014).jpg",
+    "edited": true
   }
 }
