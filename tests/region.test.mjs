@@ -36,6 +36,19 @@ test('regions: the whole country shows one of the cards, and it changes', () => 
   assert.notEqual(cardFor(cards, ALL, '2026-12-23').p, cardFor(cards, ALL, '2026-12-24').p);
 });
 
+test('regions: a general question stays in the chosen region, a named area wins', async () => {
+  const { runChat } = await import('../lib/chat.js');
+  const { israelToday } = await import('../lib/date.js');
+  const row = (name, area) => ({ id: name, name, area, category: 'nature_parks', verification_level: 'verified', last_verified_at: israelToday(), is_blocked: false, tags: [], open_days: null });
+  const rows = [row('דרומי', 'ashdod'), row('צפוני', 'valleys')];
+  const q = { select: () => q, eq: () => q, then: (ok, no) => Promise.resolve({ data: rows, error: null }).then(ok, no) };
+  const names = async body => (await runChat(body, { db: { from: () => q } })).places.map(p => p.name);
+  assert.deepEqual(await names({ message: 'מה יש לעשות', region: 'north' }), ['צפוני']);
+  assert.deepEqual(await names({ category: 'nature_parks', region: 'south' }), ['דרומי']);
+  assert.deepEqual(await names({ message: 'משהו בטבע באשדוד', region: 'north' }), ['דרומי']);
+  await assert.rejects(names({ message: 'מה יש לעשות', region: 'mars' }), e => e.status === 400);
+});
+
 test('regions: daily makes a card only for a live region that has none', async () => {
   const { runDaily } = await import('../lib/daily.js');
   const db = { from: () => { const q = { select: () => q, eq: () => q, lt: () => q, then: (ok, no) => Promise.resolve({ data: liveRegions().map(region => ({ region, place_id: `p-${region}` })), error: null }).then(ok, no) }; return q; } };

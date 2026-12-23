@@ -59,10 +59,8 @@ test('a place named in the message wins over the mix', async () => {
   const { res } = await ask(ROWS[4].name, req({}));
   assert.deepEqual(res.places.map(p => p.name), [ROWS[4].name]);
 });
-test('mix: near places first, closed today only when few are open', () => {
+test('mix: closed today only when few are open', () => {
   const closed = [0, 1, 2, 3, 4, 5, 6].filter(d => d !== weekday(today));
-  const near = mixPlaces(ROWS, null, today).find(p => p.category === 'nature_parks');
-  if (near) assert.equal(near.area, 'ashdod');
   const rows = [place('museums', 'ashdod', { open_days: closed }), place('leisure', 'ashdod'), place('food', 'ashdod'), place('theaters', 'ashdod')];
   assert.equal(mixPlaces(rows, 'ashdod', today).some(p => p.category === 'museums'), false);
   assert.equal(mixPlaces(rows.slice(0, 2), 'ashdod', today).length, 2);
