@@ -36,7 +36,7 @@ test('regions: the whole country shows one of the cards, and it changes', () => 
   assert.notEqual(cardFor(cards, ALL, '2026-12-23').p, cardFor(cards, ALL, '2026-12-24').p);
 });
 
-test('regions: a general question stays in the chosen region, a named area wins', async () => {
+test('regions: a general question stays in the chosen region, a named area wins', { skip: !liveRegions().includes('north') }, async () => {
   const { runChat } = await import('../lib/chat.js');
   const { israelToday } = await import('../lib/date.js');
   const row = (name, area) => ({ id: name, name, area, category: 'nature_parks', verification_level: 'verified', last_verified_at: israelToday(), is_blocked: false, tags: [], open_days: null });
