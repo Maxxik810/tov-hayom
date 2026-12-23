@@ -60,12 +60,13 @@ test('chat: a place of ours named in the message is found, and a written city wi
   const { runChat, NO_MATCH } = await import('../lib/chat.js');
   const { israelToday } = await import('../lib/date.js');
   const row = (name, area, category) => ({ id: name, name, area, category, verification_level: 'verified', last_verified_at: israelToday(), is_blocked: false, tags: ['family'], open_days: null });
-  const q = { select: () => q, eq: () => q, then: (ok, no) => Promise.resolve({ data: [row('הספארי ברמת גן', 'tel_aviv', 'leisure'), row('פארק לכיש', 'ashdod', 'nature_parks')], error: null }).then(ok, no) };
+  const q = { select: () => q, eq: () => q, then: (ok, no) => Promise.resolve({ data: [row('הספארי ברמת גן', 'tel_aviv', 'leisure'), row('פארק לכיש', 'ashdod', 'nature_parks'), row('מוזיאון ישראל', 'jerusalem', 'museums'), row('מיני ישראל', 'latrun', 'leisure')], error: null }).then(ok, no) };
   const ask = async (message, request) => runChat({ message }, { db: { from: () => q }, fast: () => null, extract: async () => ({ request: { understood: true, category: null, area: null, keywords: [], out_of_area: false, food: false, ...request } }) });
   assert.deepEqual((await ask('הספארי', { out_of_area: true })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('הספארי', { category: 'nature_parks', area: 'negev' })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('כיף עם הילדים בחולון', { area: 'negev', keywords: ['כיף'] })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('הספארי', { category: 'leisure', area: 'ashdod' })).places.map(p => p.name), ['הספארי ברמת גן']);
+  assert.deepEqual((await ask('מוזיאון ישראל', {})).places.map(p => p.name), ['מוזיאון ישראל']);
   assert.equal((await ask('מלון באילת', { out_of_area: true })).reply, NO_MATCH);
 });
 
