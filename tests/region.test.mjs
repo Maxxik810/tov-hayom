@@ -56,6 +56,18 @@ test('regions: a general question stays in the chosen region, a named area wins'
   await assert.rejects(names({ message: 'מה יש לעשות', region: 'mars' }), e => e.status === 400);
 });
 
+test('chat: a place of ours named in the message is found, and a written city wins over the model', async () => {
+  const { runChat, NO_MATCH } = await import('../lib/chat.js');
+  const { israelToday } = await import('../lib/date.js');
+  const row = (name, area, category) => ({ id: name, name, area, category, verification_level: 'verified', last_verified_at: israelToday(), is_blocked: false, tags: ['family'], open_days: null });
+  const q = { select: () => q, eq: () => q, then: (ok, no) => Promise.resolve({ data: [row('הספארי ברמת גן', 'tel_aviv', 'leisure'), row('פארק לכיש', 'ashdod', 'nature_parks')], error: null }).then(ok, no) };
+  const ask = async (message, request) => runChat({ message }, { db: { from: () => q }, fast: () => null, extract: async () => ({ request: { understood: true, category: null, area: null, keywords: [], out_of_area: false, food: false, ...request } }) });
+  assert.deepEqual((await ask('הספארי', { out_of_area: true })).places.map(p => p.name), ['הספארי ברמת גן']);
+  assert.deepEqual((await ask('הספארי', { category: 'nature_parks', area: 'negev' })).places.map(p => p.name), ['הספארי ברמת גן']);
+  assert.deepEqual((await ask('כיף עם הילדים בחולון', { area: 'negev', keywords: ['כיף'] })).places.map(p => p.name), ['הספארי ברמת גן']);
+  assert.equal((await ask('מלון באילת', { out_of_area: true })).reply, NO_MATCH);
+});
+
 test('regions: daily makes a card only for a live region that has none', async () => {
   const { runDaily } = await import('../lib/daily.js');
   const db = { from: () => { const q = { select: () => q, eq: () => q, lt: () => q, then: (ok, no) => Promise.resolve({ data: liveRegions().map(region => ({ region, place_id: `p-${region}` })), error: null }).then(ok, no) }; return q; } };
