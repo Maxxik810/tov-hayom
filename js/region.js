@@ -52,9 +52,8 @@ export function setupRegion({ regions, places, regionOf, onChange }) {
   const labelOf = id => (id === ALL ? 'בכל הארץ' : regions.find(r => r.id === id).in_label);
   const mark = () => {
     const where = labelOf(current ?? fallback);
-    button.querySelector('.region-btn__text').textContent = where;
-    // A long name, or a very narrow phone (CSS): only the region, so that it is never cut
-    button.querySelector('.region-btn__verb').hidden = where.length > 12;
+    // The button is narrow, so a long name has a short form there. On a very narrow phone the verb is hidden too (CSS).
+    button.querySelector('.region-btn__text').textContent = regions.find(r => r.id === (current ?? fallback))?.short ?? where;
     button.setAttribute('aria-label', `מטיילים ${where}. שינוי אזור`);
     for (const b of list.querySelectorAll('[data-region]')) b.setAttribute('aria-pressed', String(b.dataset.region === current));
   };
