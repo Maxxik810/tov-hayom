@@ -65,6 +65,7 @@ test('chat: a place of ours named in the message is found, and a written city wi
   assert.deepEqual((await ask('הספארי', { out_of_area: true })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('הספארי', { category: 'nature_parks', area: 'negev' })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.deepEqual((await ask('כיף עם הילדים בחולון', { area: 'negev', keywords: ['כיף'] })).places.map(p => p.name), ['הספארי ברמת גן']);
+  assert.deepEqual((await ask('הספארי', { category: 'leisure', area: 'ashdod' })).places.map(p => p.name), ['הספארי ברמת גן']);
   assert.equal((await ask('מלון באילת', { out_of_area: true })).reply, NO_MATCH);
 });
 
