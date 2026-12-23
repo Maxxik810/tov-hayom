@@ -3,7 +3,7 @@
   {"id": "nitzanim", "label": "ניצנים", "in_label": "בניצנים", "region": "south"},
   {"id": "ashkelon", "label": "אשקלון", "in_label": "באשקלון", "region": "south"},
   {"id": "beer_sheva", "label": "באר שבע", "in_label": "בבאר שבע", "region": "south"},
-  {"id": "latrun", "label": "לטרון", "in_label": "בלטרון", "region": "south"},
+  {"id": "latrun", "label": "לטרון", "in_label": "בלטרון", "region": "jerusalem"},
   {"id": "gedera", "label": "גדרה", "in_label": "בגדרה", "region": "south"},
   {"id": "negev", "label": "נגב", "in_label": "בנגב", "region": "south"},
   {"id": "kinneret_golan", "label": "הכנרת והגולן", "in_label": "בכנרת ובגולן", "region": "north", "aliases": ["הכנרת", "כנרת", "הגולן", "גולן", "טבריה"]},
@@ -11,5 +11,8 @@
   {"id": "valleys", "label": "העמקים והגליל התחתון", "in_label": "בעמקים ובגליל התחתון", "region": "north", "aliases": ["העמקים", "הגליל התחתון", "עפולה"]},
   {"id": "tel_aviv", "label": "תל אביב וגוש דן", "in_label": "בתל אביב ובגוש דן", "region": "center", "aliases": ["תל אביב", "תל אביב יפו", "גוש דן", "יפו", "רמת גן", "חולון"]},
   {"id": "sharon", "label": "השרון", "in_label": "בשרון", "region": "center", "aliases": ["הרצליה", "ראש העין"]},
-  {"id": "rehovot", "label": "רחובות והסביבה", "in_label": "ברחובות ובסביבה", "region": "center", "aliases": ["רחובות"]}
+  {"id": "rehovot", "label": "רחובות והסביבה", "in_label": "ברחובות ובסביבה", "region": "center", "aliases": ["רחובות"]},
+  {"id": "judean_hills", "label": "הרי ירושלים", "in_label": "בהרי ירושלים", "region": "jerusalem"},
+  {"id": "shfela", "label": "שפלת יהודה", "in_label": "בשפלת יהודה", "region": "jerusalem", "aliases": ["השפלה", "שפלה", "בית שמש", "בית גוברין"]},
+  {"id": "jerusalem", "label": "ירושלים", "in_label": "בירושלים", "region": "jerusalem"}
 ]

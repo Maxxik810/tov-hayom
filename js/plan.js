@@ -40,7 +40,10 @@ export const EXAMPLES = [
   { text: 'אתר מורשת בעמקים ובגליל התחתון', category: 'heritage_sites', area: 'valleys' },
   { text: 'מוזיאון בתל אביב', category: 'museums', area: 'tel_aviv' },
   { text: 'משהו בטבע בשרון', category: 'nature_parks', area: 'sharon' },
-  { text: 'מוזיאון ברחובות', category: 'museums', area: 'rehovot' }
+  { text: 'מוזיאון ברחובות', category: 'museums', area: 'rehovot' },
+  { text: 'מוזיאון בירושלים', category: 'museums', area: 'jerusalem' },
+  { text: 'משהו בטבע בהרי ירושלים', category: 'nature_parks', area: 'judean_hills' },
+  { text: 'אתר מורשת בשפלת יהודה', category: 'heritage_sites', area: 'shfela' }
 ];
 const verified = p => p.verification_level === 'verified';
 

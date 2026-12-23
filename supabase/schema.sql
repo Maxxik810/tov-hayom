@@ -31,7 +31,7 @@ create table public.places (
   constraint places_category_check
     check (category in ('museums','nature_parks','theaters','heritage_sites','leisure','food')),
   constraint places_area_check
-    check (area in ('ashdod','nitzanim','ashkelon','beer_sheva','latrun','gedera','negev','kinneret_golan','upper_galilee','valleys','tel_aviv','sharon','rehovot')),
+    check (area in ('ashdod','nitzanim','ashkelon','beer_sheva','latrun','gedera','negev','kinneret_golan','upper_galilee','valleys','tel_aviv','sharon','rehovot','jerusalem','judean_hills','shfela')),
   constraint places_verified_date_check
     check (verification_level in ('unverified','unsafe') or last_verified_at is not null),
   constraint places_image_file_check
