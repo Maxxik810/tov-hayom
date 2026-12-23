@@ -1,6 +1,6 @@
 [
   { "id": "north",     "label": "צפון",                  "in_label": "בצפון",                   "live": true },
-  { "id": "haifa",     "label": "חיפה והכרמל",           "in_label": "בחיפה והכרמל", "short": "בחיפה",            "live": false },
+  { "id": "haifa",     "label": "חיפה והכרמל",           "in_label": "בחיפה והכרמל", "short": "בחיפה",            "live": true },
   { "id": "center",    "label": "מרכז",                  "in_label": "במרכז",                   "live": true },
   { "id": "jerusalem", "label": "ירושלים והשפלה",        "in_label": "בירושלים והשפלה", "short": "בירושלים",         "live": true },
   { "id": "south",     "label": "דרום",                  "in_label": "בדרום",                   "live": true },

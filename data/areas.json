@@ -17,5 +17,8 @@
   {"id": "jerusalem", "label": "ירושלים", "in_label": "בירושלים", "region": "jerusalem"},
   {"id": "dead_sea", "label": "ים המלח וערד", "in_label": "בים המלח ובערד", "region": "desert", "aliases": ["ים המלח", "ערד"]},
   {"id": "negev_highlands", "label": "הר הנגב ומצפה רמון", "in_label": "בהר הנגב ובמצפה רמון", "region": "desert", "aliases": ["הר הנגב", "מצפה רמון", "שדה בוקר"]},
-  {"id": "eilat_arava", "label": "אילת והערבה", "in_label": "באילת ובערבה", "region": "desert", "aliases": ["אילת", "הערבה", "ערבה"]}
+  {"id": "eilat_arava", "label": "אילת והערבה", "in_label": "באילת ובערבה", "region": "desert", "aliases": ["אילת", "הערבה", "ערבה"]},
+  {"id": "carmel_coast", "label": "חוף הכרמל", "in_label": "בחוף הכרמל", "region": "haifa", "aliases": ["זכרון יעקב"]},
+  {"id": "carmel", "label": "הכרמל ורמות מנשה", "in_label": "בכרמל וברמות מנשה", "region": "haifa", "aliases": ["הכרמל", "כרמל", "רמות מנשה"]},
+  {"id": "haifa_city", "label": "חיפה", "in_label": "בחיפה", "region": "haifa"}
 ]

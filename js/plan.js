@@ -46,7 +46,10 @@ export const EXAMPLES = [
   { text: 'אתר מורשת בשפלת יהודה', category: 'heritage_sites', area: 'shfela' },
   { text: 'משהו בטבע באילת', category: 'nature_parks', area: 'eilat_arava' },
   { text: 'אתר מורשת בים המלח', category: 'heritage_sites', area: 'dead_sea' },
-  { text: 'משהו בטבע במצפה רמון', category: 'nature_parks', area: 'negev_highlands' }
+  { text: 'משהו בטבע במצפה רמון', category: 'nature_parks', area: 'negev_highlands' },
+  { text: 'מוזיאון בחיפה', category: 'museums', area: 'haifa_city' },
+  { text: 'משהו בטבע בכרמל', category: 'nature_parks', area: 'carmel' },
+  { text: 'אתר מורשת בחוף הכרמל', category: 'heritage_sites', area: 'carmel_coast' }
 ];
 const verified = p => p.verification_level === 'verified';
 
