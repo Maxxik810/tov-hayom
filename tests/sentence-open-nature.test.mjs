@@ -60,3 +60,10 @@ test('underwater ("תת-ימי") is not days: the two sentences rejected for Eil
   }
   assert.equal(checkSentence({ sentence: 'בואו למצפה התת-ימי בימי שישי 🎉!' }, eilat).reason, 'mentions_hours');
 });
+
+test('"המוזיאון הימי" (the maritime museum in Haifa) is not days, and "בימי" still is', () => {
+  const sea = { name: 'המוזיאון הימי הלאומי' };
+  assert.equal(checkSentence({ sentence: 'בואו להפסקה שקטה במוזיאון הימי הלאומי בחיפה 🚢!' }, sea).reason, 'ok');
+  assert.equal(checkSentence({ sentence: 'המוזיאון הימי הלאומי מחכה לכם לזמן נעים ביחד 🚢!' }, sea).reason, 'ok');
+  assert.equal(checkSentence({ sentence: 'בואו למוזיאון הימי הלאומי בימי שישי 🚢!' }, sea).reason, 'mentions_hours');
+});
