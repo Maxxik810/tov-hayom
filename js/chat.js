@@ -2,7 +2,7 @@
 // The conversation lives only in this page's memory. A refresh clears it. Nothing is saved on the server.
 // Every text, from the user or from the server, goes in with textContent only.
 import { loadLists } from './lists.js';
-import { firstPlan, nextOption, knownPlaces, pickExamples, planAreas } from './plan.js';
+import { firstPlan, nextOption, knownRegion, knownPlaces, pickExamples, planAreas } from './plan.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 
@@ -207,7 +207,8 @@ async function ask(body, shownText) {
     const res = await fetch('/api/trip?action=chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+      // The chosen region goes with a general question only. A day plan names its own area.
+      body: JSON.stringify(knownRegion() && !body.plan ? { ...body, region: knownRegion() } : body)
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);

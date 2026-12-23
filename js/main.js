@@ -1,5 +1,6 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo } from './lists.js';
+import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo, liveRegions, regionOf } from './lists.js';
+import { setupRegion, cardFor, ALL } from './region.js';
 import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, RAINY } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
 import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
@@ -88,6 +89,7 @@ const FOOD = 'food';
 const filterBox = document.getElementById('shelf-filter');
 const shelfEmpty = document.getElementById('shelf-empty');
 let shelfPlaces = [];
+let countryPlaces = [];
 let shelfFilter = 'visit';
 // City and type chips (15.12.2026). 'all' = no limit. Works on the screen only, nothing is saved.
 const areasBox = document.getElementById('shelf-areas');
@@ -199,7 +201,8 @@ favsDelete.addEventListener('click', e => { if (e.target === favsDelete) favsDel
 favsDelete.addEventListener('close', () => (favsClear.hidden ? filterBox.querySelector('[data-filter]') : favsClear).focus());
 
 function refreshShelf() {
-  const everything = favsOnly ? favorites() : shelfPlaces;
+  // Near me looks at the whole country: the nearest place may be in the next region
+  const everything = favsOnly ? favorites() : nearOrigin ? countryPlaces : shelfPlaces;
   const kind = favsOnly ? 'all' : shelfFilter;
   // "קרוב אליי": distances only after the user allowed location. Nothing is saved.
   nearKm = sortByDistance(everything, nearOrigin).km;
@@ -440,6 +443,31 @@ function renderCredits(places) {
   creditsBox.hidden = items.length === 0;
 }
 
+// Today's card and the shelf of one region (23.12.2026). "all" = the whole country.
+let home = null;
+function showRegion(region) {
+  const today = home.cards ? cardFor(home.cards, region, home.date) : home.today;
+  if (today) {
+    const card = renderCard(today.place, { variant: 'today', sentence: today.sentence });
+    const food = foodNear(today.place);
+    if (food) card.querySelector('.today__foot').append(foodRow(food, today.place));
+    card.querySelector('.today__photo').append(heartButton(today.place));
+    todayBox.replaceChildren(card);
+  } else {
+    showNoCard();
+  }
+  const rest = [...placesById.values()].filter(p => p.id !== today?.place.id);
+  countryPlaces = rest;
+  // A city, a type or a distance of another region means nothing here
+  shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfRange = 'all'; shelfSaturday = false;
+  setShelfPlaces(region === ALL ? rest : rest.filter(p => regionOf(p) === region));
+  // The chat follows the region too: its examples, its day plan and its general answers
+  const here = [...placesById.values()].filter(p => region === ALL || regionOf(p) === region);
+  setKnownPlaces(here, liveRegions().length > 1 && region !== ALL ? region : null);
+  shelf.scrollTo({ left: 0 });
+  renderCredits([...(today ? [today.place] : []), ...rest]);
+}
+
 async function load() {
   showLoading();
   try {
@@ -451,19 +479,11 @@ async function load() {
     if (data.today) placesById.set(data.today.place.id, data.today.place);
 
     setTodayDate(data.date);
-    setFoodPlaces(data.shelf ?? [], data.date);
-    setKnownPlaces([...placesById.values()]);
-    if (data.today) {
-      const card = renderCard(data.today.place, { variant: 'today', sentence: data.today.sentence });
-      const food = foodNear(data.today.place);
-      if (food) card.querySelector('.today__foot').append(foodRow(food, data.today.place));
-      card.querySelector('.today__photo').append(heartButton(data.today.place));
-      todayBox.replaceChildren(card);
-    } else {
-      showNoCard();
-    }
-    setShelfPlaces(data.shelf ?? []);
-    renderCredits([...(data.today ? [data.today.place] : []), ...(data.shelf ?? [])]);
+    for (const c of Object.values(data.cards ?? {})) if (c) placesById.set(c.place.id, c.place);
+    setFoodPlaces([...placesById.values()], data.date);
+    home = data;
+    // The page opens with the saved region, or the first one behind the window on a first visit
+    showRegion(setupRegion({ regions: liveRegions(), places: [...placesById.values()], regionOf, onChange: showRegion }));
   } catch (err) {
     console.error(err);
     showError();

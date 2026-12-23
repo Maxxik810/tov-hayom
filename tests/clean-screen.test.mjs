@@ -1,5 +1,6 @@
 // The clean screen (22.12.2026, milestone 10d): "פתוח בשבת", the counter, ready questions, areas with places
 import test from 'node:test';
+import { isLive } from '../lib/lists.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { filterShelf, countText } from '../js/shelf-filter.js';
@@ -25,7 +26,8 @@ test('counter: the place at the start, the last one at the end, and only a numbe
 });
 
 test('ready questions: the code understands each one, without the model', () => {
-  for (const e of EXAMPLES) {
+  // Examples of a region that is not live yet are never shown: no place of it reaches the screen (23.12.2026)
+  for (const e of EXAMPLES.filter(isLive)) {
     const r = fastExtract(e.text);
     assert.ok(r, e.text);
     assert.equal(r.category, e.category, e.text);

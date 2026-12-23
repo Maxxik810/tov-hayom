@@ -1,0 +1,8 @@
+[
+  { "id": "north",     "label": "צפון",                  "in_label": "בצפון",                   "live": false },
+  { "id": "haifa",     "label": "חיפה והכרמל",           "in_label": "בחיפה והכרמל",            "live": false },
+  { "id": "center",    "label": "מרכז",                  "in_label": "במרכז",                   "live": false },
+  { "id": "jerusalem", "label": "ירושלים והשפלה",        "in_label": "בירושלים והשפלה",         "live": false },
+  { "id": "south",     "label": "דרום",                  "in_label": "בדרום",                   "live": true },
+  { "id": "desert",    "label": "נגב, ים המלח ואילת",    "in_label": "בנגב, ים המלח ואילת",     "live": false }
+]

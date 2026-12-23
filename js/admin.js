@@ -22,7 +22,7 @@ const editForm = $('edit-form');
 const confirmDialog = $('confirm-dialog');
 
 // What admin_list returned
-const state = { date: null, todayId: null, places: [] };
+const state = { date: null, todayIds: [], places: [] };
 let lists = null;
 
 function el(tag, className, text) {
@@ -178,7 +178,7 @@ async function showPlaces() {
   try {
     const [data] = await Promise.all([api('admin_list'), loadLists().then(l => { lists = l; }), loadReportTypes()]);
     state.date = data.date;
-    state.todayId = data.today_place_id;
+    state.todayIds = data.today_place_ids ?? [];
     state.places = data.places.sort(byName);
     renderTable();
   } catch (err) {
@@ -213,7 +213,7 @@ function renderRow(place) {
   nameBtn.type = 'button';
   nameBtn.addEventListener('click', () => openEdit(place.id));
   nameWrap.append(nameBtn);
-  if (place.id === state.todayId) nameWrap.append(el('span', 'tag-today', 'היום'));
+  if (state.todayIds.includes(place.id)) nameWrap.append(el('span', 'tag-today', 'היום'));
 
   const levelCell = el('td');
   levelCell.append(renderBadge(place.verification_level));
@@ -272,7 +272,7 @@ async function toggleBlocked(id, btn) {
   if (!place) return;
   const next = !place.is_blocked;
   // 10. Blocking today's place asks first. "Cancel" leaves the switch as it was.
-  if (next && id === state.todayId && !(await confirmBlockToday())) {
+  if (next && state.todayIds.includes(id) && !(await confirmBlockToday())) {
     btn.focus();
     return;
   }

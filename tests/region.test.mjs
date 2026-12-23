@@ -1,0 +1,43 @@
+// Regions (23.12.2026, Milestone 14). Run: npm test
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validRegion, regionByLocation, cardFor, ALL } from '../js/region.js';
+import { regionIds, liveRegions, regionOf } from '../lib/lists.js';
+
+const read = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
+
+test('regions: every area belongs to a known region', () => {
+  for (const a of read('areas')) assert.ok(regionIds().includes(a.region), a.id);
+  assert.ok(liveRegions().includes('south'));
+  assert.equal(regionOf({ area: 'valleys' }), 'north');
+});
+
+test('regions: an old or strange saved value is not used', () => {
+  assert.equal(validRegion('north', ['south', 'north']), 'north');
+  assert.equal(validRegion(ALL, ['south']), ALL);
+  for (const v of ['mars', '', null]) assert.equal(validRegion(v, ['south']), null);
+});
+
+test('regions: by location, the nearest place to visit decides, not a restaurant', () => {
+  const places = [
+    { id: 'a', category: 'food', area: 'ashdod', lat: 32.5, lng: 35.4 },
+    { id: 'b', category: 'nature_parks', area: 'valleys', lat: 32.51, lng: 35.45 },
+    { id: 'c', category: 'museums', area: 'ashdod', lat: 31.8, lng: 34.65 }
+  ];
+  assert.equal(regionByLocation(places, { lat: 32.5, lng: 35.4 }, regionOf), 'north');
+  assert.equal(regionByLocation([], { lat: 32.5, lng: 35.4 }, regionOf), null);
+});
+
+test('regions: the whole country shows one of the cards, and it changes', () => {
+  const cards = { south: { p: 's' }, north: { p: 'n' }, haifa: null };
+  assert.equal(cardFor(cards, 'north', '2026-12-23').p, 'n');
+  assert.equal(cardFor(cards, 'haifa', '2026-12-23'), null);
+  assert.notEqual(cardFor(cards, ALL, '2026-12-23').p, cardFor(cards, ALL, '2026-12-24').p);
+});
+
+test('regions: daily makes a card only for a live region that has none', async () => {
+  const { runDaily } = await import('../lib/daily.js');
+  const db = { from: () => { const q = { select: () => q, eq: () => q, lt: () => q, then: (ok, no) => Promise.resolve({ data: liveRegions().map(region => ({ region, place_id: `p-${region}` })), error: null }).then(ok, no) }; return q; } };
+  assert.deepEqual(await runDaily({ date: '2026-12-24' }, { db }), { date: '2026-12-24', place_id: 'p-south', created: false });
+});

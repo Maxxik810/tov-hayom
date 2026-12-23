@@ -31,7 +31,7 @@ create table public.places (
   constraint places_category_check
     check (category in ('museums','nature_parks','theaters','heritage_sites','leisure','food')),
   constraint places_area_check
-    check (area in ('ashdod','nitzanim','ashkelon','beer_sheva','latrun','gedera','negev')),
+    check (area in ('ashdod','nitzanim','ashkelon','beer_sheva','latrun','gedera','negev','kinneret_golan','upper_galilee','valleys')),
   constraint places_verified_date_check
     check (verification_level in ('unverified','unsafe') or last_verified_at is not null),
   constraint places_image_file_check
@@ -69,10 +69,13 @@ create trigger places_set_updated_at
 
 -- ---------- daily_cards ----------
 create table public.daily_cards (
-  card_date  date primary key,
+  card_date  date not null,
+  region     text not null default 'south'
+    constraint daily_cards_region_check check (region in ('north','haifa','center','jerusalem','south','desert')),
   place_id   uuid not null references public.places(id) on delete restrict,
   sentence   text not null,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  primary key (card_date, region)
 );
 
 create index daily_cards_place_id_idx on public.daily_cards (place_id);

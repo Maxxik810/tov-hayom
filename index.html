@@ -44,6 +44,7 @@
   <link rel="modulepreload" href="js/favs.js">
   <link rel="modulepreload" href="js/pair.js">
   <link rel="modulepreload" href="js/near.js">
+  <link rel="modulepreload" href="js/region.js">
   <link rel="modulepreload" href="js/plan.js">
   <link rel="modulepreload" href="js/report.js">
   <script defer src="js/analytics.js"></script>
@@ -66,6 +67,8 @@
   <header class="topbar">
     <h1 class="logo" dir="ltr" lang="en" aria-label="Tov Hayom"><span class="logo-tov">Tov</span><img class="logo-icon" src="img/logo.svg" alt="" width="32" height="32"><span>Hayom</span></h1>
     <p class="tagline">כל יום מקום אחד שבדקנו בשבילכם</p>
+    <!-- Regions (23.12.2026): shown only when more than one region is live -->
+    <button type="button" id="region-btn" class="region-btn" aria-haspopup="dialog" hidden><span aria-hidden="true">📍</span><span class="region-btn__verb">מטיילים</span><span class="region-btn__text"></span><span class="region-btn__arrow" aria-hidden="true"></span></button>
   </header>
 
   <div class="sun-band" aria-hidden="true"></div>
@@ -157,6 +160,17 @@
       <p>ייתכן שהשמירה חסומה בהגדרות, או שזה חלון פרטי. אפשר להמשיך להשתמש באתר כרגיל, בלי מועדפים.</p>
       <div class="fav-actions"><button type="button" class="btn btn--primary" data-fav-close>הבנתי</button></div>
     </div>
+  </dialog>
+
+  <!-- "איפה מטיילים?" (23.12.2026, Milestone 14, direction א) -->
+  <dialog id="region-ask" class="sheet" aria-labelledby="region-title">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <h2 id="region-title" class="fav-title" tabindex="-1">איפה מטיילים?</h2>
+    <p>נראה לכם מקום יומי ומקומות מאומתים באזור שתבחרו.</p>
+    <div class="region-list" role="group" aria-labelledby="region-title"></div>
+    <button type="button" class="region-option region-option--near" data-region-near><span aria-hidden="true">📍</span> לפי המיקום שלי</button>
+    <p class="caption region-status" role="status" aria-live="polite"></p>
+    <p class="caption">הבחירה נשמרת רק במכשיר הזה. אפשר לשנות אותה בכל רגע.</p>
   </dialog>
 
   <dialog id="fav-delete" class="sheet" aria-labelledby="fav-delete-title">

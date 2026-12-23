@@ -1,9 +1,12 @@
 [
-  { "id": "ashdod",     "label": "אשדוד",   "in_label": "באשדוד" },
-  { "id": "nitzanim",   "label": "ניצנים",  "in_label": "בניצנים" },
-  { "id": "ashkelon",   "label": "אשקלון",  "in_label": "באשקלון" },
-  { "id": "beer_sheva", "label": "באר שבע", "in_label": "בבאר שבע" },
-  { "id": "latrun",     "label": "לטרון",   "in_label": "בלטרון" },
-  { "id": "gedera",     "label": "גדרה",    "in_label": "בגדרה" },
-  { "id": "negev",      "label": "נגב",     "in_label": "בנגב" }
+  {"id": "ashdod", "label": "אשדוד", "in_label": "באשדוד", "region": "south"},
+  {"id": "nitzanim", "label": "ניצנים", "in_label": "בניצנים", "region": "south"},
+  {"id": "ashkelon", "label": "אשקלון", "in_label": "באשקלון", "region": "south"},
+  {"id": "beer_sheva", "label": "באר שבע", "in_label": "בבאר שבע", "region": "south"},
+  {"id": "latrun", "label": "לטרון", "in_label": "בלטרון", "region": "south"},
+  {"id": "gedera", "label": "גדרה", "in_label": "בגדרה", "region": "south"},
+  {"id": "negev", "label": "נגב", "in_label": "בנגב", "region": "south"},
+  {"id": "kinneret_golan", "label": "הכנרת והגולן", "in_label": "בכנרת ובגולן", "region": "north"},
+  {"id": "upper_galilee", "label": "הגליל העליון", "in_label": "בגליל העליון", "region": "north"},
+  {"id": "valleys", "label": "העמקים והגליל התחתון", "in_label": "בעמקים ובגליל התחתון", "region": "north"}
 ]

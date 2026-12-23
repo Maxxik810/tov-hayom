@@ -34,7 +34,10 @@ export const EXAMPLES = [
   { text: 'איפה אוכלים באשקלון?', category: FOOD, area: 'ashkelon' },
   { text: 'משהו בטבע בנגב', category: 'nature_parks', area: 'negev' },
   { text: 'תיאטרון באשדוד', category: 'theaters', area: 'ashdod' },
-  { text: 'איפה אוכלים בגדרה?', category: FOOD, area: 'gedera' }
+  { text: 'איפה אוכלים בגדרה?', category: FOOD, area: 'gedera' },
+  { text: 'משהו בטבע בכנרת ובגולן', category: 'nature_parks', area: 'kinneret_golan' },
+  { text: 'משהו בטבע בגליל העליון', category: 'nature_parks', area: 'upper_galilee' },
+  { text: 'אתר מורשת בעמקים ובגליל התחתון', category: 'heritage_sites', area: 'valleys' }
 ];
 const verified = p => p.verification_level === 'verified';
 
@@ -48,5 +51,8 @@ export function planAreas(areaIds, places) {
 }
 
 let known = [];
-export const setKnownPlaces = places => { known = places; };
+let regionId = null;
+// region: only when there is more than one to choose from, and one of them was chosen (23.12.2026)
+export const setKnownPlaces = (places, region = null) => { known = places; regionId = region; };
+export const knownRegion = () => regionId;
 export const knownPlaces = () => known;

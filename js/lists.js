@@ -1,5 +1,5 @@
 // Hebrew labels for the English ids, loaded once from data/*.json
-const files = ['categories', 'areas', 'verification-levels', 'tags'];
+const files = ['categories', 'areas', 'verification-levels', 'tags', 'regions'];
 let lists = null;
 let credits = new Map(); // image_file -> { author, license, source_url }
 
@@ -9,7 +9,7 @@ export async function loadLists() {
   const creditsReq = fetch('data/image-credits.json')
     .then(res => (res.ok ? res.json() : null))
     .catch(() => null);
-  const [categories, areas, levels, tags] = await Promise.all(
+  const [categories, areas, levels, tags, regions] = await Promise.all(
     files.map(async name => {
       const res = await fetch(`data/${name}.json`);
       if (!res.ok) throw new Error(`lists ${name}: ${res.status}`);
@@ -17,7 +17,7 @@ export async function loadLists() {
     })
   );
   const byId = list => new Map(list.map(item => [item.id, item]));
-  lists = { categories: byId(categories), areas: byId(areas), levels: byId(levels), tags: byId(tags) };
+  lists = { categories: byId(categories), areas: byId(areas), levels: byId(levels), tags: byId(tags), regions };
   // A photo is shown only when its source is known. If this file is missing, every card shows its tile.
   const creditData = await creditsReq;
   if (creditData) credits = new Map(Object.entries(creditData));
@@ -37,6 +37,9 @@ export const tagOrder = () => [...(lists?.tags?.keys() ?? [])];
 export const tagInfo = id => lists?.tags?.get(id) ?? null;
 export const allTags = () => [...(lists?.tags?.values() ?? [])];
 export const areaLabel = id => label(lists?.areas, id);
+// Regions (23.12.2026): only the live ones are offered
+export const liveRegions = () => (lists?.regions ?? []).filter(r => r.live);
+export const regionOf = place => lists?.areas?.get(place?.area)?.region ?? null;
 export const areaInLabel = id => lists?.areas?.get(id)?.in_label ?? '';
 export const levelLabel = id => label(lists?.levels, id);
 export const imageCredit = file => (file ? credits.get(file) ?? null : null);
