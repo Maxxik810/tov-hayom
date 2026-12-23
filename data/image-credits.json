@@ -909,5 +909,33 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Fried_Instant_Noodle_with_Shrimp_at_Hong_Kong_Cha_Shui_Tan_(14753802822).jpg",
     "edited": true,
     "stock": true
+  },
+  "de-karina-food.jpg": {
+    "author": "Ferm Creative",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pralines_bij_Chocolaterie_Van_Parijs_in_Roeselare_3A4A0253.jpg",
+    "edited": true,
+    "stock": true
+  },
+  "sheyan-food.jpg": {
+    "author": "LeonardKong",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chinese_DimSum_(9023590541).jpg",
+    "edited": true,
+    "stock": true
+  },
+  "tandoori-food.jpg": {
+    "author": "Ewan Munro",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ganapati,_Peckham,_London.jpg",
+    "edited": true,
+    "stock": true
+  },
+  "blackout-food.jpg": {
+    "author": "MOs810",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg",
+    "edited": true,
+    "stock": true
   }
 }
