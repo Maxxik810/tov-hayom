@@ -56,3 +56,12 @@ test('family: food, another city, a wish we do not have, and "without children" 
   assert.ok((await ask('ערב בלי הילדים באשדוד', req({ area: 'ashdod', keywords: ['ערב'] }))).names.includes('בית קפה'));
   assert.equal(fastExtract('ערב בלי הילדים באשדוד'), null);
 });
+
+test('family: "activity with the children" is not only the leisure kind', async () => {
+  assert.deepEqual((await ask('רעיון לפעילות עם הילדים באשדוד', req({ category: 'leisure', area: 'ashdod', keywords: ['פעילות'] }))).names, ['מוזיאון הכוכב', 'פארק הגל']);
+});
+
+test('a city from our list wins when the model says "another area"', async () => {
+  assert.deepEqual((await ask('מקום למשפחה עם נכדים ליד באר שבע', req({ out_of_area: true }))).names, ['תל הרוח']);
+  assert.deepEqual((await ask('לאן אפשר לקחת ילדים באילת', req({ out_of_area: true }))).names, []);
+});
