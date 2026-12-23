@@ -806,25 +806,12 @@
     "edited": true,
     "stock": true
   },
-  "uri-buri-food.jpg": {
-    "author": "Gerda Arendt",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Boaventura,_Madeira,_grilled_parrotfish.jpg",
-    "edited": true,
-    "stock": true
-  },
   "habokrim-food.jpg": {
     "author": "مانفی",
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Chenjeh.jpg",
     "edited": true,
     "stock": true
-  },
-  "fattoush-food.jpg": {
-    "author": "Sarah Stierch",
-    "license": "CC BY 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Food_in_haifa_-_Stierch.jpg",
-    "edited": true
   },
   "dona-rosa-food.jpg": {
     "author": "Pierre André Leclercq",
@@ -875,13 +862,6 @@
     "edited": true,
     "stock": true
   },
-  "machneyuda-food.jpg": {
-    "author": "mfa",
-    "license": "Public domain",
-    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_39619_Cities_in_Israel.JPG",
-    "edited": true,
-    "stock": true
-  },
   "josef-rimon-food.jpg": {
     "author": "HaJunkiyada",
     "license": "CC BY-SA 4.0",
@@ -893,13 +873,6 @@
     "author": "Mohammad Shad Siddiqui",
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Food_in_Israel-_Besides_Falafel,_Shwarma,_and_hummus,_delicious_Israeli_food_is_a_treat._It_is_usually_served_in_many_types_of_bread._Plenty_of_options_for_both_veg_and_non-vegetarians.jpg",
-    "edited": true,
-    "stock": true
-  },
-  "abu-gosh-food.jpg": {
-    "author": "Orenrosenfeld",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hummus_plate.jpg",
     "edited": true,
     "stock": true
   },
@@ -916,17 +889,24 @@
     "edited": true,
     "stock": true
   },
-  "muza-arad-food.jpg": {
-    "author": "quentin lagache quentinlagache",
-    "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Burgers_and_Fries_(Unsplash).jpg",
-    "edited": true,
-    "stock": true
-  },
   "hahavit-food.jpg": {
     "author": "Rocky Masum",
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:A_plate_of_red_sauce_pasta.jpg",
+    "edited": true,
+    "stock": true
+  },
+  "naura-food.jpg": {
+    "author": "Orenrosenfeld",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hummus_plate.jpg",
+    "edited": true,
+    "stock": true
+  },
+  "giraffe-haifa-food.jpg": {
+    "author": "bryan...",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fried_Instant_Noodle_with_Shrimp_at_Hong_Kong_Cha_Shui_Tan_(14753802822).jpg",
     "edited": true,
     "stock": true
   }
