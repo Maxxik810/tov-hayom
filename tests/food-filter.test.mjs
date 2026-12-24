@@ -49,6 +49,7 @@ test('the approved table: 35 places, each with 1 or 2 types; Minato is not koshe
   const rows = [...read('supabase/food-tags-2026-12-24.sql').matchAll(/^ {2}\('(.+)', array\[(.+)\]::text\[\]\)/gm)]
     .map(m => [m[1].replaceAll("''", "'"), m[2].replaceAll("'", '').split(',')]);
   assert.equal(rows.length, 35);
+  assert.ok(rows.some(r => r[0] === 'אווז הזהב') && !rows.some(r => r[0] === "בוצ'רי"));
   for (const [name, tags] of rows) {
     const n = tags.filter(t => order.includes(t)).length;
     assert.ok(n === 1 || n === 2, name);
