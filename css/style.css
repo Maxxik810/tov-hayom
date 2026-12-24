@@ -480,6 +480,10 @@ button.badge--button { font-family: inherit; cursor: pointer; }
   background: var(--green); color: #fff; font-weight: 700; cursor: pointer;
   box-shadow: var(--shadow-lg);
 }
+/* It can be moved with a finger (24.12.2026): the page does not scroll with it */
+.chat-fab { touch-action: none; }
+.chat-fab.is-dragging { cursor: grabbing; filter: none; transform: scale(1.08); }
+.chat-fab svg { pointer-events: none; }
 .chat-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 /* Phone (24.12.2026, Max): a round button at the bottom left. The row of buttons above the shelf leaves it room,
    so it does not sit on "סינון". The words stay for screen readers. */

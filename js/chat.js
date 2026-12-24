@@ -5,6 +5,7 @@ import { loadLists } from './lists.js';
 import { firstPlan, nextOption, knownRegion, knownPlaces, pickExamples, planAreas } from './plan.js';
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
+import { enableDrag } from './drag.js';
 
 const MAX_MESSAGE = 200;
 const GREETING = 'ספרו לי מה בא לכם, ואראה לכם מקומות מאומתים.';
@@ -14,6 +15,7 @@ const NO_MATCH = 'אין לנו המלצה מאומתת לזה';
 const FAILED = 'משהו השתבש. נסו שוב';
 
 const openBtn = document.getElementById('chat-open');
+enableDrag(openBtn, document.querySelector('.topbar'));
 const dialog = document.getElementById('chat');
 const log = document.getElementById('chat-log');
 const form = document.getElementById('chat-form');
