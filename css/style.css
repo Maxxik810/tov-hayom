@@ -241,7 +241,7 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 .card--today .card__media, .card--today .sk-media { aspect-ratio: 3 / 2; border-radius: 14px 14px 0 0; }
 .card--today .sk-media { border-radius: 14px; }
 .card--today .card__body { padding: 12px 6px 4px; gap: 8px; align-items: stretch; }
-.card--today .card__title { font-size: 26px; line-height: 1.15; overflow-wrap: anywhere; }
+.card--today .card__title { font-size: 26px; line-height: 1.15; overflow-wrap: break-word; }
 .card--today .card__sentence, .card--today .card__ai-note { margin-top: 0; }
 
 .strip {
@@ -360,6 +360,8 @@ button.badge--button { font-family: inherit; cursor: pointer; }
   display: grid; place-items: center; cursor: pointer;
 }
 .close-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+/* The X stays on the screen while the window scrolls (24.12.2026). The chat window does not scroll as a whole. */
+.sheet:not(.sheet--chat) > .close-btn { position: sticky; top: 12px; left: auto; z-index: 3; margin: -4px auto -40px 0; }
 .sheet__title { font-size: 24px; font-weight: 800; line-height: 1.25; padding-left: 52px; margin-bottom: 4px; }
 .sheet__head { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding-bottom: 12px; }
 
@@ -479,12 +481,15 @@ button.badge--button { font-family: inherit; cursor: pointer; }
   box-shadow: var(--shadow-lg);
 }
 .chat-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-/* Phone (17.12.2026): a round icon button, so it covers less of the cards behind it.
-   The words stay for screen readers (same as .sr-only), so the button keeps its name. */
+/* Phone (24.12.2026): a bar at the bottom with the words. The round button used to sit on "סינון",
+   and older people did not know what the icon means. */
 @media (max-width: 520px) {
-  .chat-fab { width: 56px; height: 56px; padding: 0; justify-content: center; }
-  .chat-fab__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .chat-fab svg { width: 26px; height: 26px; }
+  .chat-bar {
+    position: fixed; z-index: 6; inset: auto 0 0;
+    padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  .chat-fab { position: static; width: 100%; height: 48px; justify-content: center; box-shadow: none; }
 }
 .sheet--chat { padding: 0; overflow: hidden; }
 .sheet--chat[open] { height: 85vh; height: 85dvh; display: flex; }
@@ -912,3 +917,34 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 #region-ask p { margin-bottom: 6px; }
 .region-option--near { margin-bottom: 10px; }
 .region-status:empty { display: none; }
+
+/* Enlarged view (24.12.2026): a phone at 125 to 200 percent zoom is 195 to 312px wide.
+   Things that sat side by side go one under the other, so no name is cut or broken in the middle of a word. */
+@media (max-width: 319px) {
+  .topbar { position: static; }
+  .topbar--region { flex-wrap: wrap; gap: 8px; }
+  .page { padding-inline: 10px; }
+  .shelf { margin-inline: -10px; padding-inline: 10px; scroll-padding: 0 10px; }
+  .today__head { flex-direction: column; align-items: stretch; }
+  .cal { width: auto; align-self: stretch; }
+  .cal > span:not(.sr-only) { padding: 0; }
+  .cal__day { font-size: 24px; }
+  .card--today .card__title { font-size: 24px; }
+  .today__foot { flex-direction: column; align-items: stretch; }
+  .today__foot .link-btn { align-self: flex-start; }
+  .today__foot .food-next { width: 100%; }
+  .strip__what { flex-wrap: wrap; }
+  .strip__date { white-space: normal; }
+  .shelf-tools .filter-btn, .shelf-filter { flex: 1 1 auto; justify-content: center; }
+  .shelf-item { flex-basis: 78%; min-width: 0; }
+  .region-list, .nav-row { grid-template-columns: 1fr; }
+  .nav-row, .fav-actions, .reel__actions { flex-direction: column; }
+  .fav-actions .btn, .reel__actions .btn { flex: none; }
+  .sheet:not(.sheet--chat) { padding-inline: 12px; overflow-x: hidden; }
+  .sheet--chat[open] { height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .chat-inner { padding-inline: 12px; }
+  .chat-ai-note { margin-bottom: 4px; line-height: 1.35; }
+  .sheet__title, .fav-title { font-size: 21px; overflow-wrap: break-word; }
+  .chat-bar { padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .chat-fab { height: 44px; padding: 0 8px; }
+}
