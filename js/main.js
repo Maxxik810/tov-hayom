@@ -387,10 +387,10 @@ function renderShelf(places) {
   const addRest = from => {
     shelf.append(...places.slice(from, from + NEXT_CARDS).map(shelfItem));
     if (from + NEXT_CARDS < places.length) restTimer = setTimeout(addRest, 0, from + NEXT_CARDS);
-    else updateCount();
+    else askCount();
   };
   if (places.length > FIRST_CARDS) restTimer = setTimeout(addRest, 0, FIRST_CARDS);
-  updateCount();
+  askCount();
   // After a filter the screen reader hears how many places are left. Not on the first load.
   if (shownOnce) shelfStatus.textContent = places.length === 0 ? '' : countText({ total: places.length });
   shownOnce = true;
