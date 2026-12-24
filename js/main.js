@@ -1,7 +1,7 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
-import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, tagInfo, liveRegions, regionOf } from './lists.js';
+import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, foodOrder, tagInfo, liveRegions, regionOf } from './lists.js';
 import { setupRegion, cardFor, ALL } from './region.js';
-import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, RAINY } from './shelf-filter.js';
+import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, foodChips, isKosher, RAINY } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
 import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
 import { openSurprise } from './surprise.js';
@@ -99,6 +99,11 @@ let shelfTag = 'all';
 // "פתוח בשבת" (22.12.2026)
 const saturdayBtn = document.getElementById('open-saturday');
 let shelfSaturday = false;
+// "מה בא לכם לאכול?" and "כשר" (24.12.2026, F52), only while "אוכל" is chosen
+const foodsBox = document.getElementById('shelf-foods');
+const kosherBtn = document.getElementById('only-kosher');
+let shelfFood = 'all';
+let shelfKosher = false;
 // "סינון": every row opens on demand, the cities too since 22.12.2026
 const moreBtn = document.getElementById('more-filters');
 const moreBox = document.getElementById('more-filters-box');
@@ -175,7 +180,7 @@ function showFavsRow() {
 favsRow.addEventListener('click', () => {
   favsOnly = !favsOnly;
   // Start with the whole list, so the number on the row is the number on the shelf
-  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfSaturday = false; shelfRange = 'all'; }
+  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfFood = 'all'; shelfKosher = false; shelfSaturday = false; shelfRange = 'all'; }
   showFavsRow();
   refreshShelf();
   shelf.scrollTo({ left: 0 });
@@ -212,7 +217,10 @@ function refreshShelf() {
   const source = everything.filter(inRange);
   // With "פתוח בשבת" on, the other rows offer only what is open on Saturday, so no press switches it off
   if (shelfSaturday && !source.some(p => matchesKind(p, kind) && openOnSaturday(p))) shelfSaturday = false;
-  const pool = shelfSaturday ? source.filter(openOnSaturday) : source;
+  const openPool = shelfSaturday ? source.filter(openOnSaturday) : source;
+  // The same with "כשר"
+  if (shelfKosher && !openPool.some(p => kind === FOOD && matchesKind(p, kind) && isKosher(p))) shelfKosher = false;
+  const pool = shelfKosher ? openPool.filter(isKosher) : openPool;
   const areas = chipValues(pool, kind, 'area', areaOrder());
   if (!areas.includes(shelfArea)) shelfArea = 'all';
   chipRow(areasBox, areas, shelfArea, areaLabel, 'area');
@@ -225,16 +233,22 @@ function refreshShelf() {
   if (!tags.includes(shelfTag)) shelfTag = 'all';
   chipRow(tagsBox, tags, shelfTag, id => { const t = tagInfo(id); return t ? [t.icon, t.short] : id; }, 'tag');
   showRow(tagsBox, tags.length > 0);
-  const chosen = { kind, area: shelfArea, category: shelfCat, indoor, tag: shelfTag };
+  const foods = foodChips(pool, { kind, area: shelfArea, order: foodOrder() });
+  if (!foods.includes(shelfFood)) shelfFood = 'all';
+  chipRow(foodsBox, foods, shelfFood, id => { const t = tagInfo(id); return [t.icon, t.short]; }, 'food');
+  const chosen = { kind, area: shelfArea, category: shelfCat, indoor, tag: shelfTag, food: shelfFood, kosher: shelfKosher };
+  const hasKosher = kind === FOOD && filterShelf(source, { ...chosen, saturday: shelfSaturday }).some(isKosher);
+  showRow(kosherBtn, hasKosher);
+  kosherBtn.setAttribute('aria-pressed', String(shelfKosher));
   // Shown only when a place in this choice is open on Saturday
   const hasSaturday = filterShelf(source, chosen).some(openOnSaturday);
   showRow(saturdayBtn, hasSaturday);
   saturdayBtn.setAttribute('aria-pressed', String(shelfSaturday));
-  const hasMore = [areasBox, catsBox, tagsBox, saturdayBtn].some(box => !rowOf(box).hidden);
+  const hasMore = [areasBox, catsBox, foodsBox, kosherBtn, tagsBox, saturdayBtn].some(box => !rowOf(box).hidden);
   moreBtn.hidden = !hasMore;
   moreBox.hidden = !hasMore || moreBtn.getAttribute('aria-expanded') !== 'true';
   // How many of these filters are on, so a closed box still shows that the shelf is filtered
-  const active = [shelfArea !== 'all', shelfCat !== 'all', shelfTag !== 'all', shelfSaturday].filter(Boolean).length;
+  const active = [shelfArea !== 'all', shelfCat !== 'all', shelfTag !== 'all', shelfFood !== 'all', shelfKosher, shelfSaturday].filter(Boolean).length;
   moreCount.textContent = active ? ` (${active})` : '';
   moreBtn.classList.toggle('is-on', active > 0);
   const filtered = filterShelf(source, { ...chosen, saturday: shelfSaturday });
@@ -302,6 +316,12 @@ function onChip(box, key, set) {
 onChip(areasBox, 'area', v => { shelfArea = v; });
 onChip(catsBox, 'cat', v => { shelfCat = v; });
 onChip(tagsBox, 'tag', v => { shelfTag = v; });
+onChip(foodsBox, 'food', v => { shelfFood = v; });
+kosherBtn.addEventListener('click', () => {
+  shelfKosher = !shelfKosher;
+  refreshShelf();
+  shelf.scrollTo({ left: 0 });
+});
 onChip(rangeBox, 'range', v => { shelfRange = v === 'all' ? v : Number(v); });
 saturdayBtn.addEventListener('click', () => {
   shelfSaturday = !shelfSaturday;
@@ -482,7 +502,7 @@ function showRegion(region) {
   const rest = [...placesById.values()].filter(p => p.id !== today?.place.id);
   countryPlaces = rest;
   // A city, a type or a distance of another region means nothing here
-  shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfRange = 'all'; shelfSaturday = false;
+  shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfFood = 'all'; shelfKosher = false; shelfRange = 'all'; shelfSaturday = false;
   setShelfPlaces(region === ALL ? rest : rest.filter(p => regionOf(p) === region));
   // The chat follows the region too: its examples, its day plan and its general answers
   const here = [...placesById.values()].filter(p => region === ALL || regionOf(p) === region);

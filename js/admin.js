@@ -379,7 +379,7 @@ function openEdit(id) {
   $('f-gplace').value = place.google_place_id ?? '';
   $('f-image').value = place.image_file ?? '';
   $('f-url').value = place.source_url ?? '';
-  renderTagChecks(place.tags ?? []);
+  renderTagChecks(place.tags ?? [], place.category);
   renderDayChecks(place.open_days);
   // "נבדק היום" needs the date from admin_list. Without it: disabled, type the date by hand.
   $('f-today').disabled = !state.date;
@@ -395,9 +395,11 @@ $('f-today').addEventListener('click', () => {
 });
 
 // "מתאים ל" (15.12.2026): one checkbox per tag from data/tags.json
-function renderTagChecks(selected) {
+// Food type and kosher (24.12.2026, F52): only for a food place, or when already saved
+function renderTagChecks(selected, category) {
   const box = $('f-tags');
-  box.replaceChildren(...[...(lists?.tags?.values() ?? [])].map(t => {
+  const shown = [...(lists?.tags?.values() ?? [])].filter(t => !t.group || category === 'food' || selected.includes(t.id));
+  box.replaceChildren(...shown.map(t => {
     const label = el('label', 'tags-check');
     const input = document.createElement('input');
     input.type = 'checkbox';

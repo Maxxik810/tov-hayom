@@ -96,6 +96,9 @@
       <div id="near-range" class="shelf-chips near-range" role="group" aria-label="עד איזה מרחק" hidden></div>
       <p id="near-status" class="caption near-status" role="status" aria-live="polite"></p>
       <div id="more-filters-box" class="more-filters" hidden>
+        <!-- Food type (24.12.2026, F52): only after "אוכל" -->
+        <div class="filter-row" hidden><h3 id="row-food">מה בא לכם לאכול?</h3><div id="shelf-foods" class="shelf-chips" role="group" aria-labelledby="row-food" aria-describedby="food-note"></div><p id="food-note" class="caption food-note">סוג האוכל לא אומר אם המקום כשר.</p></div>
+        <div class="filter-row" hidden><h3 id="row-kosher">כשרות</h3><div class="shelf-chips" role="group" aria-labelledby="row-kosher" aria-describedby="kosher-note"><button type="button" id="only-kosher" class="filter-btn filter-btn--sm" aria-pressed="false">כשר</button></div><p id="kosher-note" class="caption food-note">לפי האתר הרשמי של המקום. את התעודה לא בדקנו.</p></div>
         <div class="filter-row" hidden><h3 id="row-area">עיר</h3><div id="shelf-areas" class="shelf-chips" role="group" aria-labelledby="row-area"></div></div>
         <div class="filter-row" hidden><h3 id="row-cat">סוג</h3><div id="shelf-cats" class="shelf-chips" role="group" aria-labelledby="row-cat"></div></div>
         <div class="filter-row" hidden><h3 id="row-tag">מתאים ל</h3><div id="shelf-tags" class="shelf-chips" role="group" aria-labelledby="row-tag"></div></div>

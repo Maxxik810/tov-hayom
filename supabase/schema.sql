@@ -41,7 +41,8 @@ create table public.places (
   constraint places_source_url_check
     check (source_url is null or source_url ~ '^https://'),
   constraint places_tags_check
-    check (tags <@ array['family','free','accessible']::text[]),
+    check (tags <@ array['family','free','accessible',
+      'food_meat','food_fish','food_cafe','food_world','food_special','kosher']::text[]),
   constraint places_open_days_check
     check (open_days is null or (cardinality(open_days) between 1 and 7 and open_days <@ array[0,1,2,3,4,5,6]::smallint[])),
   constraint places_reports_array_check

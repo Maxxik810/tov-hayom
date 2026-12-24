@@ -12,18 +12,30 @@ export const RAINY = 'rainy';
 const matchesCategory = (p, category, indoor) =>
   category === 'all' || (category === RAINY ? indoor.has(p.category) : p.category === category);
 
-export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all', saturday = false } = {}) {
+export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all', saturday = false, food = 'all', kosher = false } = {}) {
   return places.filter(p =>
     matchesKind(p, kind) &&
     (area === 'all' || p.area === area) &&
     (kind === 'food' || matchesCategory(p, category, indoor)) &&
     (tag === 'all' || (p.tags ?? []).includes(tag)) &&
+    (food === 'all' || (p.tags ?? []).includes(food)) &&
+    (!kosher || isKosher(p)) &&
     (!saturday || openOnSaturday(p)));
 }
 
 // "פתוח בשבת" (22.12.2026, F47): only places whose checked opening days include Saturday.
 // Unknown days do not count: here the user asked for a fact, so there is no guess.
 export const openOnSaturday = p => hasOpenDays(p) && p.open_days.includes(6);
+
+// "כשר" (24.12.2026, F52): only when the official site says so. No tag means that we found no information.
+export const isKosher = p => (p.tags ?? []).includes('kosher');
+
+// "מה בא לכם לאכול?" (24.12.2026, F52): only after "אוכל", and only types that a place in this city has.
+export function foodChips(places, { kind, area, order }) {
+  if (kind !== FOOD) return [];
+  const present = new Set(filterShelf(places, { kind, area }).flatMap(p => p.tags ?? []));
+  return order.filter(id => present.has(id));
+}
 
 // The line under the shelf (22.12.2026): "3 מתוך 20", or only how many when all of them are on the screen.
 // offset = how far the shelf was scrolled, max = how far it can go, step = one card with its gap.

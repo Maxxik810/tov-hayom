@@ -1,5 +1,11 @@
 [
   { "id": "family",     "label": "מתאים למשפחות וילדים", "short": "למשפחות", "icon": "👨‍👩‍👧" },
   { "id": "free",       "label": "כניסה בחינם",          "short": "בחינם",   "icon": "₪0" },
-  { "id": "accessible", "label": "יש הסדרי נגישות",       "short": "נגיש",    "icon": "♿" }
+  { "id": "accessible", "label": "יש הסדרי נגישות",       "short": "נגיש",    "icon": "♿" },
+  { "id": "food_meat",    "label": "בשרים",           "short": "בשרים",           "icon": "🥩", "group": "food" },
+  { "id": "food_fish",    "label": "דגים ופירות ים",  "short": "דגים ופירות ים",  "icon": "🐟", "group": "food" },
+  { "id": "food_cafe",    "label": "בית קפה ומתוק",   "short": "בית קפה ומתוק",   "icon": "☕", "group": "food" },
+  { "id": "food_world",   "label": "מטבחים מהעולם",   "short": "מטבחים מהעולם",   "icon": "🍜", "group": "food" },
+  { "id": "food_special", "label": "מקום מיוחד",      "short": "מקום מיוחד",      "icon": "✨", "group": "food" },
+  { "id": "kosher",       "label": "כשר, לפי האתר הרשמי", "short": "כשר",         "icon": "✓",  "group": "kosher" }
 ]

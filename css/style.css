@@ -761,6 +761,7 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .more-filters { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px 4px; margin-bottom: 14px; }
 .filter-row h3 { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--text-2); }
 .filter-row .shelf-chips { gap: 12px 6px; margin: 6px 0 14px; }
+.food-note { margin: -4px 0 14px; }
 
 /* Computer (17.12.2026, Max chose a wide column with a card grid): the phone layout does not change.
    Today's card: photo and text side by side. The shelf: 3 cards in a row instead of side scrolling. */

@@ -33,7 +33,9 @@ export const indoorCategories = () => new Set([...(lists?.categories.values() ??
 export const areaOrder = () => [...(lists?.areas.keys() ?? [])];
 export const categoryOrder = () => [...(lists?.categories.keys() ?? [])];
 // "מתאים ל" (15.12.2026)
-export const tagOrder = () => [...(lists?.tags?.keys() ?? [])];
+// Tags with a "group" (food type, kosher: 24.12.2026, F52) have their own rows, so they are not here
+export const tagOrder = () => allTags().filter(t => !t.group).map(t => t.id);
+export const foodOrder = () => allTags().filter(t => t.group === 'food').map(t => t.id);
 export const tagInfo = id => lists?.tags?.get(id) ?? null;
 export const allTags = () => [...(lists?.tags?.values() ?? [])];
 export const areaLabel = id => label(lists?.areas, id);

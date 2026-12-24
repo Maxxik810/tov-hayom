@@ -150,7 +150,8 @@ function trustStrip(place) {
 
 // "מתאים ל" (15.12.2026): small tags, or null when the place has none. full = the long label (details).
 export function tagsEl(place, { full = false } = {}) {
-  const tags = (place.tags ?? []).map(tagInfo).filter(Boolean);
+  // Food type and kosher are only for the filter (24.12.2026, F52), not pills on the card
+  const tags = (place.tags ?? []).map(tagInfo).filter(t => t && !t.group);
   if (tags.length === 0) return null;
   const box = el('span', 'tags');
   box.setAttribute('aria-label', 'מתאים ל: ' + tags.map(t => t.label).join(', '));
