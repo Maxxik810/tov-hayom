@@ -364,18 +364,32 @@ const askCount = () => { countFrame ||= requestAnimationFrame(updateCount); };
 shelf.addEventListener('scroll', askCount, { passive: true });
 window.addEventListener('resize', askCount);
 
+const FIRST_CARDS = 12;
+const NEXT_CARDS = 8;
+let restTimer = 0;
+// The card is one button, so the heart sits next to it and not inside it
+function shelfItem(p) {
+  const item = el('div', 'shelf-item');
+  item.append(renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) }), heartButton(p));
+  return item;
+}
+
 let shownOnce = false;
 function renderShelf(places) {
   shelfTotal = places.length;
   shelfEmpty.hidden = places.length > 0;
   shelf.hidden = places.length === 0;
   count.hidden = places.length === 0;
-  // The card is one button, so the heart sits next to it and not inside it
-  shelf.replaceChildren(...places.map(p => {
-    const item = el('div', 'shelf-item');
-    item.append(renderCard(p, { variant: 'shelf', distance: distanceText(nearKm.get(p.id)) }), heartButton(p));
-    return item;
-  }));
+  // The first cards at once, the rest in small groups right after, so a press answers fast also with
+  // the whole country on a slow phone (24.12.2026). A newer drawing stops the older one.
+  clearTimeout(restTimer);
+  shelf.replaceChildren(...places.slice(0, FIRST_CARDS).map(shelfItem));
+  const addRest = from => {
+    shelf.append(...places.slice(from, from + NEXT_CARDS).map(shelfItem));
+    if (from + NEXT_CARDS < places.length) restTimer = setTimeout(addRest, 0, from + NEXT_CARDS);
+    else updateCount();
+  };
+  if (places.length > FIRST_CARDS) restTimer = setTimeout(addRest, 0, FIRST_CARDS);
   updateCount();
   // After a filter the screen reader hears how many places are left. Not on the first load.
   if (shownOnce) shelfStatus.textContent = places.length === 0 ? '' : countText({ total: places.length });
@@ -393,6 +407,15 @@ function licenseLink(license) {
   return null;
 }
 
+// The list is long, so it is built only when somebody opens it (24.12.2026)
+let creditPlaces = [];
+function setCredits(places) {
+  creditPlaces = places;
+  creditsBox.hidden = places.length === 0;
+  if (creditsBox.open) renderCredits(places);
+}
+creditsBox.addEventListener('toggle', () => { if (creditsBox.open) renderCredits(creditPlaces); });
+
 function renderCredits(places) {
   const seen = new Set();
   const items = [];
@@ -409,8 +432,9 @@ function renderCredits(places) {
       items.push(li);
       continue;
     }
-    // A stock photo (food 14.12.2026, two leisure places 15.12.2026): a free Pexels photo of the style, not of the place itself
-    if (c.stock) {
+    // A stock photo (food 14.12.2026, two leisure places 15.12.2026): a free photo of the style, not of the place itself.
+    // From Pexels: no license to name. From Wikimedia Commons (23.12.2026): the license and the source, like every other photo.
+    if (c.stock && /pexels\.com/.test(c.source_url)) {
       const link = el('a', '', 'Pexels');
       link.href = c.source_url;
       link.target = '_blank';
@@ -423,7 +447,7 @@ function renderCredits(places) {
     link.href = c.source_url;
     link.target = '_blank';
     link.rel = 'noopener';
-    li.append(`${name}: ${c.author}, `);
+    li.append(`${name}: ${c.stock ? 'תמונה להמחשה, ' : ''}${c.author}, `);
     const licenseUrl = licenseLink(c.license);
     if (licenseUrl) {
       const lic = el('a', '', c.license);
@@ -440,7 +464,6 @@ function renderCredits(places) {
     items.push(li);
   }
   creditsList.replaceChildren(...items);
-  creditsBox.hidden = items.length === 0;
 }
 
 // Today's card and the shelf of one region (23.12.2026). "all" = the whole country.
@@ -465,7 +488,7 @@ function showRegion(region) {
   const here = [...placesById.values()].filter(p => region === ALL || regionOf(p) === region);
   setKnownPlaces(here, liveRegions().length > 1 && region !== ALL ? region : null);
   shelf.scrollTo({ left: 0 });
-  renderCredits([...(today ? [today.place] : []), ...rest]);
+  setCredits([...(today ? [today.place] : []), ...rest]);
 }
 
 async function load() {
