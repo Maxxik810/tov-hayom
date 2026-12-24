@@ -937,5 +937,33 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg",
     "edited": true,
     "stock": true
+  },
+  "galita-food.jpg": {
+    "author": "Theo Crazzolara",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Belgian_Waffle_Breakfast_(33960865713).jpg",
+    "edited": true,
+    "stock": true
+  },
+  "minato-food.jpg": {
+    "author": "star5112",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:JOH_8454_-_Raku.jpg",
+    "edited": true,
+    "stock": true
+  },
+  "taizu-food.jpg": {
+    "author": "Francesc Fort",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Empanadilles_xineses_(1).jpg",
+    "edited": true,
+    "stock": true
+  },
+  "greco-eilat-food.jpg": {
+    "author": "Michael Wittwer",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Griechischer_Salat_2023.jpg",
+    "edited": true,
+    "stock": true
   }
 }
