@@ -486,10 +486,10 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 @media (max-width: 520px) {
   .chat-bar {
     position: fixed; z-index: 6; inset: auto 0 0;
-    padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     background: var(--surface); border-top: 1px solid var(--border);
   }
-  .chat-fab { position: static; width: 100%; height: 48px; justify-content: center; box-shadow: none; }
+  .chat-fab { position: static; width: 100%; height: 44px; justify-content: center; box-shadow: none; }
 }
 .sheet--chat { padding: 0; overflow: hidden; }
 .sheet--chat[open] { height: 85vh; height: 85dvh; display: flex; }
@@ -945,6 +945,6 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
   .chat-inner { padding-inline: 12px; }
   .chat-ai-note { margin-bottom: 4px; line-height: 1.35; }
   .sheet__title, .fav-title { font-size: 21px; overflow-wrap: break-word; }
-  .chat-bar { padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px)); }
-  .chat-fab { height: 44px; padding: 0 8px; }
+  .chat-fab { padding: 0 8px; }
+  input:placeholder-shown { text-overflow: ellipsis; }
 }
