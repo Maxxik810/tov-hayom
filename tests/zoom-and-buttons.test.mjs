@@ -20,8 +20,8 @@ test('the X stays on the screen while a window scrolls', () => {
   }
 });
 
-test('the chat button sits in its own bar and keeps its words on a phone', () => {
-  assert.match(html, /<div class="chat-bar">\s*<button type="button" id="chat-open"/);
-  assert.match(css, /\.chat-fab \{ position: static; width: 100%/);
-  assert.doesNotMatch(css, /\.chat-fab__text \{ position: absolute/);
+test('the round chat button has room next to the buttons above the shelf, and keeps its words for screen readers', () => {
+  assert.match(css, /\.shelf-tools \{ justify-content: flex-start; padding-left: 54px; \}/);
+  assert.match(html, /chat-fab__text">מה עושים היום\?</);
+  assert.doesNotMatch(html + css, /chat-bar/);
 });

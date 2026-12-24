@@ -86,7 +86,7 @@
       <!-- One row above the shelf (22.12.2026, milestone 10d, Max chose direction א): the cities moved into "סינון" -->
       <div class="shelf-tools">
         <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
-          <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true">מקומות לבקר</button>
+          <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true" aria-label="לבקר, מקומות לבקר">לבקר</button>
           <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">אוכל</button>
         </div>
         <button type="button" id="near-me" class="filter-btn near-btn" aria-pressed="false"><span aria-hidden="true">📍</span> קרוב אליי</button>
@@ -195,13 +195,10 @@
     <ul class="level-rows"></ul>
   </dialog>
 
-  <!-- Phone (24.12.2026): a bar with the words, so the button never sits on another button -->
-  <div class="chat-bar">
   <button type="button" id="chat-open" class="chat-fab" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>
     <span class="chat-fab__text">מה עושים היום?</span>
   </button>
-  </div>
 
   <dialog id="chat" class="sheet sheet--chat" aria-labelledby="chat-title">
     <div class="chat-inner">
