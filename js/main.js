@@ -364,8 +364,8 @@ const askCount = () => { countFrame ||= requestAnimationFrame(updateCount); };
 shelf.addEventListener('scroll', askCount, { passive: true });
 window.addEventListener('resize', askCount);
 
-const FIRST_CARDS = 12;
-const NEXT_CARDS = 8;
+const FIRST_CARDS = 6;
+const NEXT_CARDS = 6;
 let restTimer = 0;
 // The card is one button, so the heart sits next to it and not inside it
 function shelfItem(p) {
