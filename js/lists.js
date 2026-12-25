@@ -1,4 +1,6 @@
 // Hebrew labels for the English ids, loaded once from data/*.json
+// In another language (25.12.2026) every label goes through t(): the Hebrew text is the key in js/lang-<lang>.js
+import { t, lang } from './i18n.js';
 const files = ['categories', 'areas', 'verification-levels', 'tags', 'regions'];
 let lists = null;
 let credits = new Map(); // image_file -> { author, license, source_url }
@@ -16,8 +18,15 @@ export async function loadLists() {
       return res.json();
     })
   );
-  const byId = list => new Map(list.map(item => [item.id, item]));
-  lists = { categories: byId(categories), areas: byId(areas), levels: byId(levels), tags: byId(tags), regions };
+  const TEXT = ['label', 'short', 'in_label', 'fallback', 'explanation'];
+  const local = item => {
+    if (lang === 'he') return item;
+    const out = { ...item };
+    for (const k of TEXT) if (typeof out[k] === 'string') out[k] = t(out[k]);
+    return out;
+  };
+  const byId = list => new Map(list.map(item => [item.id, local(item)]));
+  lists = { categories: byId(categories), areas: byId(areas), levels: byId(levels), tags: byId(tags), regions: regions.map(local) };
   // A photo is shown only when its source is known. If this file is missing, every card shows its tile.
   const creditData = await creditsReq;
   if (creditData) credits = new Map(Object.entries(creditData));

@@ -9,6 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Tov Hayom">
+  <!-- Language and direction before the page is drawn (25.12.2026) -->
+  <script src="js/lang-early.js"></script>
   <title>Tov Hayom | המלצה יומית אחת, מאומתת</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <meta name="description" content="כל יום מקום אחד מאומת, עם תג אימות ותאריך בדיקה.">
@@ -24,7 +26,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="הלוגו של Tov Hayom: שמש עם סימן וי, והמשפט המלצה יומית אחת, מאומתת">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/varela-round-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dark.css" media="(prefers-color-scheme: dark)">
   <!-- Ask for everything the first screen needs at once, not one file after another (Lighthouse, 15.12.2026) -->
@@ -70,6 +72,8 @@
     <p class="tagline">כל יום מקום אחד שבדקנו בשבילכם</p>
     <!-- Regions (23.12.2026): shown only when more than one region is live -->
     <button type="button" id="region-btn" class="region-btn" aria-haspopup="dialog" hidden><span aria-hidden="true">📍</span><span class="region-btn__verb">מטיילים</span><span class="region-btn__text"></span><span class="region-btn__arrow" aria-hidden="true"></span></button>
+    <!-- Language (25.12.2026): Hebrew and Russian -->
+    <button type="button" id="lang-btn" class="region-btn lang-btn" aria-haspopup="dialog" aria-label="שפה" hidden><svg class="lang-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-btn__text"></span></button>
   </header>
 
   <div class="sun-band" aria-hidden="true"></div>
@@ -175,6 +179,13 @@
     <button type="button" class="region-option region-option--near" data-region-near><span aria-hidden="true">📍</span> לפי המיקום שלי</button>
     <p class="caption region-status" role="status" aria-live="polite"></p>
     <p class="caption">הבחירה נשמרת רק במכשיר הזה. אפשר לשנות אותה בכל רגע.</p>
+  </dialog>
+
+  <dialog id="lang-ask" class="sheet" aria-labelledby="lang-title">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <h2 id="lang-title" class="fav-title" tabindex="-1">באיזו שפה להציג?</h2>
+    <div class="lang-list region-list" role="group" aria-labelledby="lang-title"></div>
+    <p class="caption">הבחירה נשמרת רק במכשיר הזה.</p>
   </dialog>
 
   <dialog id="fav-delete" class="sheet" aria-labelledby="fav-delete-title">

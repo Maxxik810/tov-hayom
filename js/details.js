@@ -8,6 +8,7 @@ import { renderBadge } from './badge.js';
 import { metaText, foodRow, tagsEl, openEl } from './card.js';
 import { foodNear } from './pair.js';
 import { renderReportForm } from './report.js';
+import { t } from './i18n.js';
 
 const dialog = document.getElementById('details');
 const body = dialog.querySelector('.sheet__body');
@@ -42,7 +43,7 @@ function icon(name) {
   return svg;
 }
 
-const noInfo = () => el('span', 'no-info', 'אין לנו מידע');
+const noInfo = () => el('span', 'no-info', t('אין לנו מידע'));
 
 function infoRow(iconName, label, value) {
   const li = el('li');
@@ -81,7 +82,7 @@ function navLink(text, href, placeName) {
   a.href = href;
   a.target = '_blank';
   a.rel = 'noopener';
-  a.setAttribute('aria-label', `ניווט ל${placeName} ב-${text}, נפתח בחלון חדש`);
+  a.setAttribute('aria-label', t('ניווט ל{name} ב-{app}, נפתח בחלון חדש', { name: placeName, app: text }));
   const svg = icon('nav');
   svg.setAttribute('aria-hidden', 'true');
   const label = el('span', '', text);
@@ -130,23 +131,23 @@ export function trustBox(place) {
   const head = el('div', 'trust__head');
   const svg = icon('shield');
   svg.setAttribute('aria-hidden', 'true');
-  const title = el('h3', 'trust__title', 'למה לסמוך?');
+  const title = el('h3', 'trust__title', t('למה לסמוך?'));
   title.id = 'trust-title';
   head.append(svg, title);
   box.append(head);
 
-  const source = el('p', 'trust__line', 'בדקנו מול: ');
+  const source = el('p', 'trust__line', `${t('בדקנו מול:')} `);
   source.append(place.verification_source ? el('strong', '', place.verification_source) : noInfo());
-  const date = el('p', 'trust__line', 'שעות הפתיחה הושוו למקור ב-');
+  const date = el('p', 'trust__line', t('שעות הפתיחה הושוו למקור ב-'));
   date.append(place.last_verified_at ? formatDate(place.last_verified_at) : noInfo());
   box.append(source, date);
 
   if (place.source_url) {
-    const a = el('a', 'trust__link', 'לאתר הרשמי');
+    const a = el('a', 'trust__link', t('לאתר הרשמי'));
     a.href = place.source_url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.setAttribute('aria-label', `לאתר הרשמי של ${place.name}, נפתח בחלון חדש`);
+    a.setAttribute('aria-label', t('לאתר הרשמי של {name}, נפתח בחלון חדש', { name: place.name }));
     box.append(a);
   }
   return box;
@@ -174,7 +175,7 @@ export function openDetails(place, from) {
   dialog.setAttribute('aria-labelledby', 'details-title');
   const check = el('div', 'card__check');
   check.append(renderBadge(place.verification_level, { interactive: true }),
-    el('span', 'caption', `נבדק לאחרונה: ${formatDate(place.last_verified_at)}`));
+    el('span', 'caption', t('נבדק לאחרונה: {date}', { date: formatDate(place.last_verified_at) })));
   head.append(title, el('p', 'card__meta', metaText(place)), check);
   const open = openEl(place);
   if (open) check.append(open);
@@ -182,19 +183,19 @@ export function openDetails(place, from) {
   if (tags) head.append(tags);
 
   const rows = el('ul', 'info-rows');
-  const hours = infoRow('clock', 'שעות פתיחה', place.opening_hours ? place.opening_hours : noInfo());
+  const hours = infoRow('clock', t('שעות פתיחה'), place.opening_hours ? place.opening_hours : noInfo());
   hours.valueBox.classList.add('hours-text');
   // No rating for this place: the row is left out, so the sheet does not open on a missing fact (19.12.2026)
-  const rating = place.has_rating ? infoRow('star', 'דירוג', 'טוען...') : null;
+  const rating = place.has_rating ? infoRow('star', t('דירוג'), t('טוען...')) : null;
   if (rating) rating.valueBox.setAttribute('aria-live', 'polite');
-  const area = infoRow('pin', 'אזור', areaLabel(place.area));
+  const area = infoRow('pin', t('אזור'), areaLabel(place.area));
   rows.append(...[hours.li, rating?.li, area.li].filter(Boolean));
 
   const report = el('button', 'report-link');
   report.type = 'button';
   const flag = icon('flag');
   flag.setAttribute('aria-hidden', 'true');
-  report.append(flag, el('span', '', 'דווחו על טעות'));
+  report.append(flag, el('span', '', t('דווחו על טעות')));
   const nav = navButtons(place);
   const trust = trustBox(place);
   // The photos (22.12.2026, F46). A place with no photo, or with no recorded source, has no photo row.

@@ -6,13 +6,16 @@ import { firstPlan, nextOption, knownRegion, knownPlaces, pickExamples, planArea
 import { renderCard } from './card.js';
 import { openDetails } from './details.js';
 import { enableDrag } from './drag.js';
+import { t, isRtl } from './i18n.js';
+import { localPlace, loadPlaceTexts } from './places-i18n.js';
+import { localReply } from './chat-reply.js';
 
 const MAX_MESSAGE = 200;
-const GREETING = 'ספרו לי מה בא לכם, ואראה לכם מקומות מאומתים.';
-const START_HERE = 'אפשר להתחיל מכאן:';
-const NOT_UNDERSTOOD = 'לא הצלחתי להבין, נסו לבחור קטגוריה או אזור';
-const NO_MATCH = 'אין לנו המלצה מאומתת לזה';
-const FAILED = 'משהו השתבש. נסו שוב';
+const GREETING = t('ספרו לי מה בא לכם, ואראה לכם מקומות מאומתים.');
+const START_HERE = t('אפשר להתחיל מכאן:');
+const NOT_UNDERSTOOD = t('לא הצלחתי להבין, נסו לבחור קטגוריה או אזור');
+const NO_MATCH = t('אין לנו המלצה מאומתת לזה');
+const FAILED = t('משהו השתבש. נסו שוב');
 
 const openBtn = document.getElementById('chat-open');
 enableDrag(openBtn, document.querySelector('.topbar'));
@@ -49,7 +52,7 @@ const botBubble = () => el('div', 'bubble bubble--bot');
 function chips() {
   const row = el('div', 'chips');
   row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', 'בחירה מהירה לפי קטגוריה');
+  row.setAttribute('aria-label', t('בחירה מהירה לפי קטגוריה'));
   return loadLists().then(lists => {
     for (const [id, item] of lists.categories) {
       const chip = el('button', 'chip', item.label);
@@ -58,7 +61,7 @@ function chips() {
       row.append(chip);
     }
     // "תכנן לי יום" (15.12.2026): asks for the area here, without a call to the server
-    const plan = el('button', 'chip chip--plan', '🗓️ תכנן לי יום');
+    const plan = el('button', 'chip chip--plan', t('🗓️ תכנן לי יום'));
     plan.type = 'button';
     plan.dataset.planStart = '';
     row.append(plan);
@@ -74,17 +77,18 @@ async function greet() {
   if (examples.length) {
     const list = el('div', 'examples');
     list.setAttribute('role', 'group');
-    list.setAttribute('aria-label', 'שאלות לדוגמה');
+    list.setAttribute('aria-label', t('שאלות לדוגמה'));
     for (const { text } of examples) {
       const button = el('button', 'example');
       button.type = 'button';
       button.dataset.example = text;
-      const arrow = el('span', '', '‹');
+      const arrow = el('span', '', isRtl ? '‹' : '›');
       arrow.setAttribute('aria-hidden', 'true');
-      button.append(el('span', '', text), arrow);
+      // The question is sent in Hebrew, so the code in lib/chat.js understands it at once. The button shows it translated.
+      button.append(el('span', '', t(text)), arrow);
       list.append(button);
     }
-    bubble.append(list, el('p', 'caption', 'או לבחור סוג:'));
+    bubble.append(list, el('p', 'caption', t('או לבחור סוג:')));
   }
   try {
     bubble.append(await chips());
@@ -110,7 +114,7 @@ async function areaChips() {
   const lists = await loadLists();
   const row = el('div', 'chips');
   row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', 'באיזה אזור לתכנן יום');
+  row.setAttribute('aria-label', t('באיזה אזור לתכנן יום'));
   // Only areas with a place to visit (22.12.2026). The list did not load: all areas, and the server answers honestly.
   const all = [...lists.areas.keys()];
   const withPlaces = planAreas(all, knownPlaces());
@@ -124,11 +128,11 @@ async function areaChips() {
   return row;
 }
 
-const PLAN_ASK_AREA = 'באיזה אזור לתכנן לכם יום?';
+const PLAN_ASK_AREA = t('באיזה אזור לתכנן לכם יום?');
 const SLOTS = [
-  { key: 'morning', label: '☀️ בוקר', name: 'בוקר', from: 'visit' },
-  { key: 'lunch', label: '🍽️ צהריים', name: 'צהריים', from: 'food' },
-  { key: 'afternoon', label: '🌇 אחר הצהריים', name: 'אחר הצהריים', from: 'visit' }
+  { key: 'morning', label: t('☀️ בוקר'), name: t('בוקר'), from: 'visit' },
+  { key: 'lunch', label: t('🍽️ צהריים'), name: t('צהריים'), from: 'food' },
+  { key: 'afternoon', label: t('🌇 אחר הצהריים'), name: t('אחר הצהריים'), from: 'visit' }
 ];
 
 // A day plan (15.12.2026): three slots, each with "החלף" that moves to another verified option.
@@ -143,7 +147,7 @@ function planAnswer(reply, plan) {
     if (!chosen[slot.key]) {
       if (slot.key === 'lunch') {
         const li = el('li', 'plan__slot');
-        li.append(el('p', 'plan__label', slot.label), el('p', 'plan__none', 'אין לנו מקום אוכל מאומת באזור'));
+        li.append(el('p', 'plan__label', slot.label), el('p', 'plan__none', t('אין לנו מקום אוכל מאומת באזור')));
         list.append(li);
       }
       continue;
@@ -159,9 +163,9 @@ function planAnswer(reply, plan) {
     show(chosen[slot.key]);
     const others = SLOTS.filter(o => o.key !== slot.key && o.from === slot.from).map(o => o.key);
     if (options.length > 1 + others.filter(k => chosen[k]).length) {
-      const swap = el('button', 'plan__swap', '🔄 החלף');
+      const swap = el('button', 'plan__swap', t('🔄 החלף'));
       swap.type = 'button';
-      swap.setAttribute('aria-label', `החלפת המקום של ${slot.name}`);
+      swap.setAttribute('aria-label', t('החלפת המקום של {slot}', { slot: slot.name }));
       swap.addEventListener('click', () => {
         chosen[slot.key] = nextOption(options, chosen[slot.key], others.map(k => chosen[k]));
         show(chosen[slot.key]);
@@ -201,7 +205,7 @@ async function ask(body, shownText) {
   const dotsBox = el('span', 'typing');
   dotsBox.setAttribute('aria-hidden', 'true');
   dotsBox.append(el('span'), el('span'), el('span'));
-  waiting.append(dotsBox, el('span', 'bubble__text', 'מחפש...'));
+  waiting.append(dotsBox, el('span', 'bubble__text', t('מחפש...')));
   add(waiting);
 
   let answer;
@@ -214,7 +218,11 @@ async function ask(body, shownText) {
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-    await loadLists();
+    await Promise.all([loadLists(), loadPlaceTexts()]);
+    // Another language (25.12.2026): the fixed line and the place texts
+    data.reply = localReply(data.reply);
+    if (Array.isArray(data.places)) data.places = data.places.map(localPlace);
+    if (data.plan) data.plan = { ...data.plan, visit: (data.plan.visit ?? []).map(localPlace), food: (data.plan.food ?? []).map(localPlace) };
     if (data.understood && data.ask_area) {
       answer = botBubble();
       answer.append(el('p', 'bubble__text', data.reply || PLAN_ASK_AREA), await areaChips());
@@ -255,7 +263,7 @@ log.addEventListener('click', async e => {
   if (e.target.closest('[data-plan-start]')) {
     if (busy) return;
     const mine = el('div', 'bubble bubble--user');
-    mine.append(el('p', 'bubble__text', 'תכנן לי יום'));
+    mine.append(el('p', 'bubble__text', t('תכנן לי יום')));
     add(mine);
     const bubble = botBubble();
     bubble.append(el('p', 'bubble__text', PLAN_ASK_AREA));
@@ -265,13 +273,13 @@ log.addEventListener('click', async e => {
   }
   const example = e.target.closest('[data-example]');
   if (example) {
-    ask({ message: example.dataset.example }, example.dataset.example);
+    ask({ message: example.dataset.example }, t(example.dataset.example));
     input.focus();
     return;
   }
   const areaChip = e.target.closest('[data-plan-area]');
   if (areaChip) {
-    ask({ plan: areaChip.dataset.planArea }, `תכנן לי יום ${areaChip.textContent}`);
+    ask({ plan: areaChip.dataset.planArea }, t('תכנן לי יום {area}', { area: areaChip.textContent }));
     return;
   }
   const chip = e.target.closest('[data-category]');

@@ -4,6 +4,7 @@ import { distanceKm } from './near.js';
 import { categoryLabel, categoryFallback, areaLabel, areaInLabel, formatDate, imageCredit, tagInfo } from './lists.js';
 import { renderBadge } from './badge.js';
 import { openState, weekday } from './open-days.js';
+import { t } from './i18n.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -76,13 +77,13 @@ export function media(place, { eager, size = 'today', decorative = false }) {
   box.append(img);
   // An illustration, not a photo of the place: say so on the image
   if (imageCredit(place.image_file).illustration) {
-    img.alt = `איור: ${img.alt}`;
-    box.append(el('span', 'card__illus', 'איור'));
+    img.alt = `${t('איור')}: ${img.alt}`;
+    box.append(el('span', 'card__illus', t('איור')));
   }
   // A free stock photo that shows the style, not the place itself (food 14.12.2026, two leisure places 15.12.2026)
   if (imageCredit(place.image_file).stock) {
-    img.alt = `תמונה להמחשה: ${img.alt}`;
-    box.append(el('span', 'card__illus', 'תמונה להמחשה'));
+    img.alt = `${t('תמונה להמחשה')}: ${img.alt}`;
+    box.append(el('span', 'card__illus', t('תמונה להמחשה')));
   }
   if (decorative) img.alt = '';
   return box;
@@ -102,9 +103,9 @@ export function foodRow(food, after = null) {
   const name = el('span', 'food-next__name', food.name);
   const km = Number.isFinite(after?.lat) && Number.isFinite(food.lat) ? distanceKm(after, food) : 0;
   const far = km >= 10;
-  name.append(el('span', 'food-next__area', ` · ${areaLabel(food.area)}${far ? `, כ-${Math.round(km)} ק"מ משם` : ''}`));
+  name.append(el('span', 'food-next__area', ` · ${areaLabel(food.area)}${far ? t(', כ-{km} ק"מ משם', { km: Math.round(km) }) : ''}`));
   if (far) row.classList.add('food-next--far');
-  text.append(el('span', 'food-next__label', 'ואחרי זה לאכול'), ' ', name);
+  text.append(el('span', 'food-next__label', t('ואחרי זה לאכול')), ' ', name);
   // No aria-label: the spoken name is the visible text, so voice control finds the button (WCAG 2.5.3).
   row.append(icon, text, ' ', renderBadge(food.verification_level));
   return row;
@@ -112,8 +113,8 @@ export function foodRow(food, after = null) {
 
 // "22 דצמבר, יום שלישי" (22.12.2026): a small calendar page that says this is the pick of today.
 // The date is the Israel date from the server. No valid date: no page.
-const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
-const WEEKDAYS = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
+const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'].map(m => t(m));
+const WEEKDAYS = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'].map(d => t(d));
 export function calendarParts(date) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date ?? '');
   if (!m || !MONTHS[m[2] - 1]) return null;
@@ -125,7 +126,7 @@ function calendarEl(date) {
   const box = el('time', 'cal');
   box.dateTime = date;
   // One sentence for the screen reader, three lines for the eyes
-  box.append(el('span', 'sr-only', `${parts.weekday}, ${parts.day} ב${parts.month}`));
+  box.append(el('span', 'sr-only', t('{weekday}, {day} ב{month}', parts)));
   for (const key of ['month', 'day', 'weekday']) {
     const line = el('span', `cal__${key}`, parts[key]);
     line.setAttribute('aria-hidden', 'true');
@@ -140,10 +141,10 @@ function trustStrip(place) {
   const strip = el('div', `strip strip--${place.verification_level}`);
   const what = el('span', 'strip__what');
   what.append(renderBadge(place.verification_level, { interactive: true }));
-  if (place.verification_source) what.append(' ', el('span', 'strip__source', `מול ${place.verification_source}`));
-  const date = el('span', 'strip__date', 'נבדק');
+  if (place.verification_source) what.append(' ', el('span', 'strip__source', t('מול {source}', { source: place.verification_source })));
+  const date = el('span', 'strip__date', t('נבדק'));
   // The phone has no room for the word "לאחרונה": hidden from the eyes there, still read aloud
-  date.append(el('span', 'strip__last', ' לאחרונה'), `: ${formatDate(place.last_verified_at)}`);
+  date.append(el('span', 'strip__last', ` ${t('לאחרונה')}`), `: ${formatDate(place.last_verified_at)}`);
   strip.append(what, ' ', date);
   return strip;
 }
@@ -154,7 +155,7 @@ export function tagsEl(place, { full = false } = {}) {
   const tags = (place.tags ?? []).map(tagInfo).filter(t => t && !t.group);
   if (tags.length === 0) return null;
   const box = el('span', 'tags');
-  box.setAttribute('aria-label', 'מתאים ל: ' + tags.map(t => t.label).join(', '));
+  box.setAttribute('aria-label', t('מתאים ל: ') + tags.map(x => x.label).join(', '));
   box.setAttribute('role', 'note');
   for (const t of tags) {
     const pill = el('span', 'tag-pill');
@@ -172,7 +173,7 @@ export const getTodayDate = () => todayDate;
 export function openEl(place) {
   const state = openState(place, todayDate);
   if (!state) return null;
-  return el('span', `open-pill open-pill--${state}`, state === 'open' ? 'פתוח היום' : 'סגור היום');
+  return el('span', `open-pill open-pill--${state}`, state === 'open' ? t('פתוח היום') : t('סגור היום'));
 }
 
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
@@ -199,7 +200,7 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
     const todayTag = el('span', 'tag-today');
     const sun = el('span', '', '☀');
     sun.setAttribute('aria-hidden', 'true');
-    todayTag.append(sun, ' טיול היום');
+    todayTag.append(sun, ` ${t('טיול היום')}`);
     const names = el('div', 'today__names');
     names.append(todayTag, el('h2', 'card__title', place.name), el('p', 'card__meta', metaText(place)));
     const head = el('div', 'today__head');
@@ -217,9 +218,9 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
 
     body.append(el('p', 'card__sentence', sentence));
     if (sentence && !isTemplateSentence(place, sentence)) {
-      body.append(el('p', 'caption card__ai-note', 'המשפט נוסח בעזרת בינה מלאכותית'));
+      body.append(el('p', 'caption card__ai-note', t('המשפט נוסח בעזרת בינה מלאכותית')));
     }
-    const more = el('button', 'link-btn', 'לפרטים ‹');
+    const more = el('button', 'link-btn', t('לפרטים ‹'));
     more.type = 'button';
     more.dataset.details = '';
     // main.js adds "ואחרי זה לאכול" to this row
@@ -240,7 +241,7 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
     el('span', 'card__title', place.name),
     el('span', 'card__meta', metaText(place)),
     renderBadge(place.verification_level),
-    el('span', 'caption', `נבדק: ${date}`)
+    el('span', 'caption', t('נבדק: {date}', { date }))
   );
   // "קרוב אליי" (15.12.2026): distance only when the user asked for it
   if (distance) label.append(el('span', 'near-dist', distance));
