@@ -1,0 +1,2 @@
+# Trial branch only (25.12.2026): no server function here, /api goes to the live site (vercel.json). Remove before merging.
+api/
