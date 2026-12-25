@@ -16,6 +16,8 @@ import { templateSentence } from './sentence-local.js';
 
 translatePage();
 setupLangButton();
+// The accessibility and privacy pages have their own Russian copy (25.12.2026)
+if (lang === 'ru') for (const a of document.querySelectorAll('.site-links a[href$=".html"]')) a.href = a.getAttribute('href').replace('.html', '-ru.html');
 
 const todayBox = document.getElementById('today');
 const shelfSection = document.getElementById('shelf-section');
