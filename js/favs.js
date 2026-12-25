@@ -1,6 +1,7 @@
 // Favorites (22.12.2026, F41): kept only in this browser, and only after the visitor said yes.
 // Rules: "מועדפים בהסכמה" in product-10-definitions.md. The list is never sent to a server, to AI or to n8n.
 // The key exists only after the yes, so the key itself is the consent. Deleting everything deletes the consent too.
+import { t } from './i18n.js';
 export const KEY = 'tov-hayom-favorites';
 
 // The stored text -> a clean list of ids, or null when there was no yes. Pure, so tests run it without a browser.
@@ -63,7 +64,7 @@ export function heartButton(place) {
   button.type = 'button';
   button.className = 'heart';
   button.dataset.favId = place.id;
-  button.setAttribute('aria-label', `שמירה במועדפים: ${place.name}`);
+  button.setAttribute('aria-label', t('שמירה במועדפים: {name}', { name: place.name }));
   button.setAttribute('aria-pressed', String(isFavorite(place.id)));
   button.append(heartIcon());
   button.addEventListener('click', () => {
@@ -95,7 +96,7 @@ const blocked = from => open(from, 'blocked');
 function setup() {
   const box = askBox();
   // The rule says "בטלפון הזה". On a computer that would be wrong.
-  if (!matchMedia('(pointer: coarse)').matches) box.querySelector('#fav-ask-title').textContent = 'לשמור מועדפים במחשב הזה?';
+  if (!matchMedia('(pointer: coarse)').matches) box.querySelector('#fav-ask-title').textContent = t('לשמור מועדפים במחשב הזה?');
   box.querySelector('[data-fav-yes]').addEventListener('click', () => {
     if (store([pending.id])) box.close();
     else blocked(pending.from);

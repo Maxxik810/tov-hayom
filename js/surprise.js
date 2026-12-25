@@ -5,6 +5,7 @@ import { media, tileEl, metaText, getTodayDate } from './card.js';
 import { renderBadge } from './badge.js';
 import { pickSurprise, surpriseCandidates } from './shelf-filter.js';
 import { openDetails } from './details.js';
+import { t } from './i18n.js';
 
 const dialog = document.getElementById('surprise-dialog');
 const reel = dialog.querySelector('.reel');
@@ -46,8 +47,8 @@ function frame(place, final) {
 function reveal(place) {
   dialog.classList.remove('is-rolling');
   chosen = place;
-  reel.replaceChildren(el('p', 'reel__tada', '🎉 יצא לכם:'), frame(place, true));
-  result.textContent = `יצא לכם: ${place.name}, ${metaText(place)}`;
+  reel.replaceChildren(el('p', 'reel__tada', t('🎉 יצא לכם:')), frame(place, true));
+  result.textContent = t('יצא לכם: {name}, {meta}', { name: place.name, meta: metaText(place) });
   actions.hidden = false;
   detailsBtn.focus();
 }
@@ -62,7 +63,7 @@ function spin() {
   const id = spinId;
   clearTimeout(timer);
   actions.hidden = true;
-  result.textContent = 'מגרילים...';
+  result.textContent = t('מגרילים...');
   if (reduceMotion.matches || places.length < 2) {
     reveal(pick);
     return;

@@ -2,6 +2,7 @@
 // Two or three: they slide with a finger, with the arrows, or with the arrow keys.
 // Texts go in with textContent only. Every photo has its credit in data/image-credits.json.
 import { media } from './card.js';
+import { t, isRtl } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false };
@@ -35,7 +36,7 @@ export function gallery(place, files) {
   const photos = files.map((file, i) => {
     const photo = media({ ...place, image_file: file }, { eager: i === 0, size: 'detail' });
     const img = photo.querySelector('img.card__img');
-    if (img && files.length > 1) img.alt = `${img.alt}, תמונה ${i + 1} מתוך ${files.length}`;
+    if (img && files.length > 1) img.alt = t('{alt}, תמונה {n} מתוך {total}', { alt: img.alt, n: i + 1, total: files.length });
     return photo;
   });
   track.append(...photos);
@@ -44,11 +45,11 @@ export function gallery(place, files) {
 
   track.tabIndex = 0;
   track.setAttribute('role', 'region');
-  track.setAttribute('aria-label', `תמונות של ${place.name}`);
+  track.setAttribute('aria-label', t('תמונות של {name}', { name: place.name }));
   // Next is to the left in Hebrew
-  const prev = arrow('התמונה הקודמת', 'm9 6 6 6-6 6');
-  const next = arrow('התמונה הבאה', 'm15 6-6 6 6 6');
-  const count = el('span', 'gallery__count', `1 מתוך ${files.length}`);
+  const prev = arrow(t('התמונה הקודמת'), isRtl ? 'm9 6 6 6-6 6' : 'm15 6-6 6 6 6');
+  const next = arrow(t('התמונה הבאה'), isRtl ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6');
+  const count = el('span', 'gallery__count', t('{at} מתוך {total}', { at: 1, total: files.length }));
   count.setAttribute('role', 'status');
   const bar = el('div', 'gallery__bar');
   bar.append(prev, count, next);
@@ -57,7 +58,7 @@ export function gallery(place, files) {
   let at = 0;
   const show = i => {
     at = i;
-    const text = `${i + 1} מתוך ${files.length}`;
+    const text = t('{at} מתוך {total}', { at: i + 1, total: files.length });
     if (count.textContent !== text) count.textContent = text;
     // A button that turns off must not lose the keyboard focus
     const focused = document.activeElement;
@@ -70,7 +71,7 @@ export function gallery(place, files) {
   const go = i => {
     const to = Math.max(0, Math.min(i, files.length - 1));
     // scrollLeft is negative in a right to left row
-    track.scrollTo({ left: -to * step(), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    track.scrollTo({ left: (isRtl ? -to : to) * step(), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
   };
   prev.addEventListener('click', () => go(at - 1));
   next.addEventListener('click', () => go(at + 1));

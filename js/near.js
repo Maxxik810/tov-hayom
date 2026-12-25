@@ -1,5 +1,6 @@
 // "קרוב אליי" (15.12.2026): sort by distance, in the browser only.
 // The user's location is never sent, saved or given to the AI. Pure functions, so tests run them.
+import { t } from './i18n.js';
 const R = 6371; // km
 const rad = d => (d * Math.PI) / 180;
 const hasCoords = p => Number.isFinite(p?.lat) && Number.isFinite(p?.lng);
@@ -26,8 +27,8 @@ export function sortByDistance(places, origin) {
 // Text for the card
 export function distanceText(km) {
   if (!Number.isFinite(km)) return '';
-  if (km < 1) return 'פחות מק"מ ממך';
-  return `כ-${Math.round(km)} ק"מ ממך`;
+  if (km < 1) return t('פחות מק"מ ממך');
+  return t('כ-{km} ק"מ ממך', { km: Math.round(km) });
 }
 
 // ---------- "הכי קרובים אליך" (22.12.2026, F42) ----------

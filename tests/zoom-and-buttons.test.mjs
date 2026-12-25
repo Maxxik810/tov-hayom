@@ -21,7 +21,7 @@ test('the X stays on the screen while a window scrolls', () => {
 });
 
 test('the round chat button has room next to the buttons above the shelf, and keeps its words for screen readers', () => {
-  assert.match(css, /\.shelf-tools \{ justify-content: flex-start; padding-left: 54px; \}/);
+  assert.match(css, /\.shelf-tools \{ justify-content: flex-start; padding-inline-end: 54px; \}/);
   assert.match(html, /chat-fab__text">מה עושים היום\?</);
   assert.doesNotMatch(html + css, /chat-bar/);
 });

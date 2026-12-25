@@ -10,6 +10,12 @@ import { sortByDistance, distanceText, mixFirst, rangeSteps } from './near.js';
 import { openDetails } from './details.js';
 import { setFoodPlaces, foodNear } from './pair.js';
 import { foodRow } from './card.js';
+import { t, lang, translatePage, setupLangButton } from './i18n.js';
+import { loadPlaceTexts, localPlace } from './places-i18n.js';
+import { templateSentence } from './sentence-local.js';
+
+translatePage();
+setupLangButton();
 
 const todayBox = document.getElementById('today');
 const shelfSection = document.getElementById('shelf-section');
@@ -41,7 +47,7 @@ function showLoading() {
   const today = el('div', 'card card--today skeleton');
   const body = el('div', 'card__body');
   body.append(skeleton('sk-line', 'sk-w30'), skeleton('sk-lg', 'sk-w70'), skeleton('sk-line', 'sk-w50'),
-    skeleton('sk-line', 'sk-w90'), skeleton('sk-line', 'sk-w80'), el('p', 'loading-text', 'טוען...'));
+    skeleton('sk-line', 'sk-w90'), skeleton('sk-line', 'sk-w80'), el('p', 'loading-text', t('טוען...')));
   today.append(skeleton('sk-media'), body);
 
   const shelfSk = el('div', 'skeleton-shelf');
@@ -64,8 +70,8 @@ function showNoCard() {
   ring.setAttribute('aria-hidden', 'true');
   box.append(
     ring,
-    el('h2', 'empty-title', 'אין לנו המלצה מאומתת להיום'),
-    el('p', 'empty-sub', 'מחר יהיה כרטיס חדש.')
+    el('h2', 'empty-title', t('אין לנו המלצה מאומתת להיום')),
+    el('p', 'empty-sub', t('מחר יהיה כרטיס חדש.'))
   );
   todayBox.replaceChildren(box);
 }
@@ -76,10 +82,10 @@ function showError() {
   box.setAttribute('role', 'alert');
   const mark = el('span', 'state-icon state-icon--error', '!');
   mark.setAttribute('aria-hidden', 'true');
-  const retry = el('button', 'btn btn--primary', 'נסו שוב');
+  const retry = el('button', 'btn btn--primary', t('נסו שוב'));
   retry.type = 'button';
   retry.addEventListener('click', load);
-  box.append(mark, el('p', 'error-text', 'משהו השתבש. נסו לרענן את הדף'), retry);
+  box.append(mark, el('p', 'error-text', t('משהו השתבש. נסו לרענן את הדף')), retry);
   todayBox.replaceChildren(box);
 }
 
@@ -123,12 +129,12 @@ const shelfTitleText = shelfTitle.textContent;
 let shelfRange = 'all';
 let shelfArea = 'all';
 let shelfCat = 'all';
-const NO_FOOD = 'אין לנו כרגע מקומות אוכל מאומתים';
+const NO_FOOD = t('אין לנו כרגע מקומות אוכל מאומתים');
 // "הפתיעו אותי" (15.12.2026): opens a random verified place from the shelf as it is filtered now
 const surpriseBtn = document.getElementById('surprise');
 let shownPlaces = [];
 surpriseBtn.addEventListener('click', () => openSurprise(() => shownPlaces, surpriseBtn));
-const NO_MATCH = 'אין מקומות מאומתים שמתאימים לבחירה';
+const NO_MATCH = t('אין מקומות מאומתים שמתאימים לבחירה');
 
 // A row in the box = its heading and its chips
 const rowOf = box => box.closest('.filter-row');
@@ -138,7 +144,7 @@ function chipRow(box, values, current, labelOf, key) {
   const all = ['all', ...values];
   box.replaceChildren(...all.map(v => {
     // labelOf returns text, or [icon, text]: the icon is hidden from screen readers (17.12.2026)
-    const label = v === 'all' ? 'הכל' : labelOf(v);
+    const label = v === 'all' ? t('הכל') : labelOf(v);
     const b = el('button', 'filter-btn filter-btn--sm');
     if (Array.isArray(label)) {
       const icon = el('span', '', label[0]);
@@ -227,7 +233,7 @@ function refreshShelf() {
   const indoor = indoorCategories();
   const cats = typeChips(pool, { kind, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
-  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', 'יום גשום'] : categoryShort(id)), 'cat');
+  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', t('יום גשום')] : categoryShort(id)), 'cat');
   // "מתאים ל" (15.12.2026): only tags that a place in this city and type has
   const tags = tagChips(pool, { kind, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
   if (!tags.includes(shelfTag)) shelfTag = 'all';
@@ -255,7 +261,7 @@ function refreshShelf() {
   const sorted = sortByDistance(filtered, nearOrigin).list;
   const list = nearOrigin && kind === 'all' && !favsOnly ? mixFirst(sorted, nearKm) : sorted;
   showRanges(filterShelf(everything, { ...chosen, saturday: shelfSaturday }));
-  shelfTitle.textContent = nearOrigin && !favsOnly ? 'הכי קרובים אליך' : shelfTitleText;
+  shelfTitle.textContent = nearOrigin && !favsOnly ? t('הכי קרובים אליך') : shelfTitleText;
   shownPlaces = list;
   surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
   shelfEmpty.textContent = filterShelf(source, { kind }).length === 0 ? NO_FOOD : NO_MATCH;
@@ -267,7 +273,7 @@ function showRanges(places) {
   const steps = nearOrigin ? rangeSteps(places, nearKm, shelfRange) : [];
   rangeBox.hidden = steps.length === 0;
   rangeBox.replaceChildren(...[{ max: 'all' }, ...steps].map(({ max, count }) => {
-    const b = el('button', 'filter-btn filter-btn--sm', max === 'all' ? 'כל מרחק' : `עד ${max} ק"מ (${count})`);
+    const b = el('button', 'filter-btn filter-btn--sm', max === 'all' ? t('כל מרחק') : t('עד {max} ק"מ ({count})', { max, count }));
     b.type = 'button';
     b.dataset.range = String(max);
     b.setAttribute('aria-pressed', String(max === shelfRange));
@@ -332,13 +338,13 @@ saturdayBtn.addEventListener('click', () => {
 // "קרוב אליי" (15.12.2026). The location stays in this page only (a variable), never sent or saved.
 const nearBtn = document.getElementById('near-me');
 const nearStatus = document.getElementById('near-status');
-const NEAR_FAIL = 'לא קיבלנו מיקום, המדף נשאר בסדר הרגיל';
+const NEAR_FAIL = t('לא קיבלנו מיקום, המדף נשאר בסדר הרגיל');
 // The wait is the phone finding itself, not the site (measured 22.12.2026). A place from the last 15 minutes is
 // good enough for distances of 10 km and more, so it is used at once. It lives in this page only.
 const NEAR_FRESH = 15 * 60 * 1000;
 let lastNear = null;
 const nearWait = on => { nearBtn.disabled = on; nearBtn.classList.toggle('is-waiting', on); nearBtn.setAttribute('aria-busy', String(on)); };
-const showNear = origin => setNear(origin, 'המרחק בקו אוויר. המיקום לא נשלח ולא נשמר.');
+const showNear = origin => setNear(origin, t('המרחק בקו אוויר. המיקום לא נשלח ולא נשמר.'));
 function setNear(origin, text) {
   nearOrigin = origin;
   nearBtn.setAttribute('aria-pressed', String(Boolean(origin)));
@@ -356,7 +362,7 @@ nearBtn.addEventListener('click', () => {
   if (!('geolocation' in navigator)) { nearStatus.textContent = NEAR_FAIL; return; }
   if (lastNear && Date.now() - lastNear.at < NEAR_FRESH) { showNear(lastNear.origin); return; }
   nearWait(true);
-  nearStatus.textContent = 'מחפשים את המיקום שלכם. זה לוקח כמה שניות.';
+  nearStatus.textContent = t('מחפשים את המיקום שלכם. זה לוקח כמה שניות.');
   navigator.geolocation.getCurrentPosition(
     pos => {
       nearWait(false);
@@ -445,7 +451,7 @@ function renderCredits(places) {
     if (seen.has(file)) continue;
     seen.add(file);
     const files = placePhotos(p.image_file);
-    const name = files.length > 1 ? `${p.name}, תמונה ${files.indexOf(file) + 1}` : p.name;
+    const name = files.length > 1 ? t('{name}, תמונה {n}', { name: p.name, n: files.indexOf(file) + 1 }) : p.name;
     const li = el('li');
     if (c.illustration) {
       li.append(`${name}: ${c.author}. ${c.license}`);
@@ -459,7 +465,7 @@ function renderCredits(places) {
       link.href = c.source_url;
       link.target = '_blank';
       link.rel = 'noopener';
-      li.append(`${name}: תמונה להמחשה, ${c.author}, `, link);
+      li.append(`${name}: ${t('תמונה להמחשה')}, ${c.author}, `, link);
       items.push(li);
       continue;
     }
@@ -467,7 +473,7 @@ function renderCredits(places) {
     link.href = c.source_url;
     link.target = '_blank';
     link.rel = 'noopener';
-    li.append(`${name}: ${c.stock ? 'תמונה להמחשה, ' : ''}${c.author}, `);
+    li.append(`${name}: ${c.stock ? `${t('תמונה להמחשה')}, ` : ''}${c.author}, `);
     const licenseUrl = licenseLink(c.license);
     if (licenseUrl) {
       const lic = el('a', '', c.license);
@@ -480,7 +486,7 @@ function renderCredits(places) {
     }
     li.append(', ', link);
     // The photo was edited (light, colour, crop): CC BY and CC BY-SA ask to say so (22.12.2026)
-    if (c.edited) li.append(', התמונה נערכה');
+    if (c.edited) li.append(`, ${t('התמונה נערכה')}`);
     items.push(li);
   }
   creditsList.replaceChildren(...items);
@@ -514,9 +520,20 @@ function showRegion(region) {
 async function load() {
   showLoading();
   try {
-    const [res] = await Promise.all([fetch('/api/trip?action=home'), loadLists()]);
+    const [res] = await Promise.all([fetch('/api/trip?action=home'), loadLists(), loadPlaceTexts()]);
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    // Another language (25.12.2026): the place texts from data/places-<lang>.json, and the fixed sentence
+    // of the category in place of the Hebrew AI sentence
+    if (lang !== 'he') {
+      data.shelf = (data.shelf ?? []).map(localPlace);
+      for (const c of [data.today, ...Object.values(data.cards ?? {})]) {
+        if (!c) continue;
+        c.place = localPlace(c.place);
+        c.sentence = templateSentence(c.place);
+        c.template = true;
+      }
+    }
 
     placesById = new Map((data.shelf ?? []).map(p => [p.id, p]));
     if (data.today) placesById.set(data.today.place.id, data.today.place);

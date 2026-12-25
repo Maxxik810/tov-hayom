@@ -1,6 +1,7 @@
 // The verification badge: a pill with an icon and a word. Never color alone.
 // It only maps verification_level to a label; no other logic.
 import { levelLabel } from './lists.js';
+import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -36,7 +37,7 @@ export function renderBadge(level, { interactive = false } = {}) {
     el.type = 'button';
     el.classList.add('badge--button');
     el.setAttribute('aria-haspopup', 'dialog');
-    el.setAttribute('aria-label', `${levelLabel(level)}. מה אומר התג?`);
+    el.setAttribute('aria-label', `${levelLabel(level)}. ${t('מה אומר התג?')}`);
     el.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('open-level-info', { detail: { from: el } }));
     });

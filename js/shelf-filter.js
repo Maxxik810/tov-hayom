@@ -1,5 +1,6 @@
 // Shelf filter by city and type (15.12.2026). Pure functions, so tests run them without a browser.
 import { isOpenOn, hasOpenDays } from './open-days.js';
+import { t } from './i18n.js';
 // kind: 'visit' | 'food' | 'all' (favorites, 22.12.2026). area / category: an id, or 'all'.
 // category 'rainy' ("יום גשום", 15.12.2026): only places whose type is indoor (data/categories.json "indoor").
 // It is a choice the user makes. By default nothing is hidden.
@@ -41,10 +42,10 @@ export function foodChips(places, { kind, area, order }) {
 // offset = how far the shelf was scrolled, max = how far it can go, step = one card with its gap.
 export function countText({ total, offset = 0, max = 0, step = 0 }) {
   if (total === 0) return '';
-  if (max <= 1 || step <= 0) return total === 1 ? 'מקום אחד' : `${total} מקומות`;
+  if (max <= 1 || step <= 0) return total === 1 ? t('מקום אחד') : t('{n} מקומות', { n: total });
   // At the end the last card is on the screen, also when two cards fit side by side
   const at = offset >= max - 2 ? total : Math.min(Math.round(offset / step) + 1, total);
-  return `${at} מתוך ${total}`;
+  return t('{at} מתוך {total}', { at, total });
 }
 
 // "מתאים ל" chips (15.12.2026): only tags that at least one place has, after city and type.

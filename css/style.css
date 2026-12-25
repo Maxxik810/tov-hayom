@@ -1,27 +1,36 @@
 /* Tov Hayom: RTL, מובייל קודם (375px). צבעים וגדלים לפי DESIGN.md */
-/* הגופן Varela Round נשמר באתר עצמו (fonts/, רישיון OFL), כדי שלא יעצור את הדף ולא ישלח את כתובת המבקר ל-Google (Lighthouse, 15.12.2026) */
+/* הגופן Rubik נשמר באתר עצמו (fonts/, רישיון OFL), כדי שלא יעצור את הדף ולא ישלח את כתובת המבקר ל-Google (Lighthouse, 15.12.2026).
+   Rubik מחליף את Varela Round (25.12.2026): יש בו גם אותיות רוסיות. קובץ משתנה, משקלים 300 עד 700 */
 @font-face {
-  font-family: "Varela Round";
+  font-family: "Rubik";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/varela-round-hebrew.woff2) format("woff2");
+  src: url(../fonts/rubik-hebrew.woff2) format("woff2");
   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
 @font-face {
-  font-family: "Varela Round";
+  font-family: "Rubik";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/varela-round-latin-ext.woff2) format("woff2");
+  src: url(../fonts/rubik-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../fonts/rubik-latin-ext.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Varela Round";
+  font-family: "Rubik";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/varela-round-latin.woff2) format("woff2");
+  src: url(../fonts/rubik-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
@@ -57,8 +66,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Varela Round", system-ui, sans-serif;
-  font-synthesis-weight: none; /* רך: בלי הדגשה מלאכותית, ל-Varela Round יש משקל אחד */
+  font-family: "Rubik", system-ui, sans-serif;
+  font-synthesis-weight: none;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -354,15 +363,15 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 .sheet.is-pulled { animation: none; }
 .sheet__handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 12px; }
 .close-btn {
-  position: absolute; top: 20px; left: 16px;
+  position: absolute; top: 20px; inset-inline-end: 16px;
   width: 44px; height: 44px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--border);
   display: grid; place-items: center; cursor: pointer;
 }
 .close-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
 /* The X stays on the screen while the window scrolls (24.12.2026). The chat window does not scroll as a whole. */
-.sheet:not(.sheet--chat) > .close-btn { position: sticky; top: 12px; left: auto; z-index: 3; margin: -4px auto -40px 0; }
-.sheet__title { font-size: 24px; font-weight: 800; line-height: 1.25; padding-left: 52px; margin-bottom: 4px; }
+.sheet:not(.sheet--chat) > .close-btn { position: sticky; top: 12px; inset-inline-end: auto; z-index: 3; margin-block: -4px -40px; margin-inline: auto 0; }
+.sheet__title { font-size: 24px; font-weight: 800; line-height: 1.25; padding-inline-end: 52px; margin-bottom: 4px; }
 .sheet__head { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding-bottom: 12px; }
 
 .info-rows, .level-rows { list-style: none; margin: 0; padding: 0; }
@@ -440,10 +449,10 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 }
 .report-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .report-form { display: flex; flex-direction: column; gap: 16px; }
-.report-head { display: flex; align-items: center; gap: 8px; padding-left: 52px; min-height: 44px; }
+.report-head { display: flex; align-items: center; gap: 8px; padding-inline-end: 52px; min-height: 44px; }
 .back-btn { background: none; border: 0; padding: 0 4px; min-height: 44px; color: var(--blue); font-weight: 700; cursor: pointer; white-space: nowrap; }
 .report-place { font-size: 14px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.report-form .sheet__title { padding-left: 0; }
+.report-form .sheet__title { padding-inline-end: 0; }
 .choice-set { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .choice {
   display: flex; align-items: center; gap: 12px;
@@ -490,7 +499,7 @@ button.badge--button { font-family: inherit; cursor: pointer; }
 @media (max-width: 520px) {
   .chat-fab { width: 48px; height: 48px; padding: 0; justify-content: center; }
   .chat-fab__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .shelf-tools { justify-content: flex-start; padding-left: 54px; }
+  .shelf-tools { justify-content: flex-start; padding-inline-end: 54px; }
 }
 .sheet--chat { padding: 0; overflow: hidden; }
 .sheet--chat[open] { height: 85vh; height: 85dvh; display: flex; }
@@ -559,6 +568,7 @@ button.badge--button { font-family: inherit; cursor: pointer; }
   background: var(--green); color: #fff; display: grid; place-items: center; cursor: pointer;
 }
 .chat-send svg { width: 22px; height: 22px; fill: currentColor; transform: scaleX(-1); } /* points left in RTL */
+[dir="ltr"] .chat-send svg { transform: none; }
 .chat-send:disabled { opacity: .5; cursor: wait; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -858,7 +868,7 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 /* Favorites (22.12.2026, F41, Max chose direction א). The heart sits on the photo in a white circle, in both modes.
    Saved = a full heart, not only another colour. Max approved red for it, and an icon on a photo. */
 .heart {
-  position: absolute; top: 10px; left: 10px; z-index: 1; width: 44px; height: 44px; padding: 0;
+  position: absolute; top: 10px; inset-inline-end: 10px; z-index: 1; width: 44px; height: 44px; padding: 0;
   display: grid; place-items: center; border: 0; border-radius: 999px; background: #fff; color: #14161A;
   box-shadow: 0 1px 3px rgba(20, 22, 26, .2); cursor: pointer; transition: transform .1s ease-out;
 }
@@ -870,14 +880,14 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 .shelf-item { flex: 0 0 42%; min-width: 150px; scroll-snap-align: start; display: flex; }
 .shelf-item > .card--shelf { flex: 1 1 auto; width: 100%; min-width: 0; }
 /* 36px to the eye, 44px to the finger */
-.shelf-item .heart { top: 6px; left: 6px; width: 36px; height: 36px; }
+.shelf-item .heart { top: 6px; inset-inline-end: 6px; width: 36px; height: 36px; }
 .shelf-item .heart::after { content: ''; position: absolute; inset: -4px; }
 .shelf-item .heart svg { width: 19px; height: 19px; }
 /* The small photo has no room for the label and the heart side by side: the label goes to the bottom corner */
 .shelf-item .card__illus { top: auto; bottom: 6px; }
 /* Several photos: the photo is 88% wide, and the heart stays on it */
-.gallery .heart { left: calc(12% + 10px); }
-.gallery--one .heart { left: 10px; }
+.gallery .heart { inset-inline-end: calc(12% + 10px); }
+.gallery--one .heart { inset-inline-end: 10px; }
 .card__check .heart { position: static; box-shadow: none; border: 1px solid var(--border); }
 .favs-row {
   display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 14px; margin-bottom: 12px;
@@ -948,3 +958,11 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
   .sheet__title, .fav-title { font-size: 21px; overflow-wrap: break-word; }
   input:placeholder-shown { text-overflow: ellipsis; }
 }
+
+/* Languages (25.12.2026). The chat button stays at the end side: bottom left in Hebrew, bottom right in Russian */
+[dir="ltr"] .chat-fab:not([style*="left"]) { left: auto; right: calc(16px + env(safe-area-inset-right, 0px)); }
+.lang-btn { flex: none; padding: 0 10px; gap: 4px; }
+.lang-btn__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.lang-btn__text { font-weight: 600; }
+/* A phone: the language button keeps only its two letters, so the region name is not cut */
+@media (max-width: 419px) { .topbar--region { gap: 8px; } .lang-btn__icon { display: none; } .lang-btn { padding: 0 10px; } }
