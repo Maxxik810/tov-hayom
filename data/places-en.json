@@ -198,7 +198,7 @@
  "1b5c3992-5bed-401b-bf5d-fedcfd0715fc": {
   "name": {
    "he": "החבית",
-   "text": "HaHavit (The Barrel)"
+   "text": "Hahavit"
   },
   "opening_hours": {
    "he": "א'-ה' 13:00-22:00, ו' ושבת סגור",
@@ -240,7 +240,7 @@
  "24171851-6f08-4bd3-8849-ebb6c6ee2be3": {
   "name": {
    "he": "מוזיאון קורין ממן",
-   "text": "Corinne Mamane Museum"
+   "text": "Corinne Maman Museum of Philistine Culture"
   },
   "opening_hours": {
    "he": "א', ג'-ה' 09:00-16:00, ב' 09:00-20:00, ו'-שבת 10:00-14:00. בערב חג ובחג סגור",
@@ -450,7 +450,7 @@
  "48abd6fa-f1cf-4b1e-bd87-194513c49a4b": {
   "name": {
    "he": "ניסו הדייג",
-   "text": "Niso the Fisherman"
+   "text": "Niso HaDayag"
   },
   "opening_hours": {
    "he": "א'-ה' 11:45-00:00, ו' 11:45 עד שעה לפני כניסת השבת. מוצאי שבת: שעה אחרי צאת השבת עד 00:00. כשר",
@@ -576,7 +576,7 @@
  "52c4f995-7a74-4261-8d15-66976a173d85": {
   "name": {
    "he": "קו תאי",
-   "text": "Ku Thai"
+   "text": "Koh Thai"
   },
   "opening_hours": {
    "he": "א'-ה' 17:00-00:00, ו' סגור. מוצאי שבת: שעה אחרי צאת השבת עד 00:00. כשר",
@@ -716,7 +716,7 @@
  "6b483e60-4b13-4664-aca0-5248ad25069c": {
   "name": {
    "he": "גומבה יס פלאנט",
-   "text": "Gumba, Yes Planet"
+   "text": "Goomba, Yes Planet"
   },
   "opening_hours": {
    "he": "א'-ד' 11:00-22:00, ה'-שבת 11:00-23:00",
@@ -786,7 +786,7 @@
  "6efe18dc-c589-44c4-8d9c-f41343a543e5": {
   "name": {
    "he": "שיאן",
-   "text": "Shian"
+   "text": "Sheyan"
   },
   "opening_hours": {
    "he": "א'-ה' 12:00-23:00, ו' סגור. מוצאי שבת: חצי שעה אחרי צאת השבת עד 23:00. כשר למהדרין",
@@ -968,7 +968,7 @@
  "8a883cb9-0af8-42f5-bf08-317d2627e29a": {
   "name": {
    "he": "אווז הזהב",
-   "text": "Avaz HaZahav (The Golden Goose)"
+   "text": "Avaz HaZahav"
   },
   "opening_hours": {
    "he": "א'-ה' 11:00-23:00, ו' 11:00-14:30. מוצאי שבת: חצי שעה אחרי צאת השבת עד 24:00. כשר",
@@ -1108,7 +1108,7 @@
  "9bb5596d-61db-456d-99f5-322aeddf7e11": {
   "name": {
    "he": "גוז' ודניאל",
-   "text": "Gozh & Daniel"
+   "text": "Gouje & Danielle"
   },
   "opening_hours": {
    "he": "א'-ד' 12:00-22:30, ה' 12:00-23:00, ו' 12:00-16:00 ו-17:30-22:30, שבת סגור",
@@ -1304,7 +1304,7 @@
  "b50654a7-afd7-48d2-8c8a-6f11fcd63388": {
   "name": {
    "he": "דילנד אשקלון",
-   "text": "Dealand Ashkelon"
+   "text": "Dyland Ashkelon"
   },
   "opening_hours": {
    "he": "א'-ה' 14:00-20:00, ו' 10:00-16:00, שבת 10:00-20:00",
@@ -1312,7 +1312,7 @@
   },
   "verification_source": {
    "he": "עמוד הסניף באתר הרשמי של דילנד",
-   "text": "branch page on the official Dealand website"
+   "text": "branch page on the official Dyland website"
   }
  },
  "b52701c1-c88d-4b21-a694-68b7407bd2a2": {
@@ -1738,7 +1738,7 @@
  "e6bf8370-471f-4a0a-b8ba-26d5ec2d28b2": {
   "name": {
    "he": "דוניה רוסה",
-   "text": "Dunia Rosa"
+   "text": "Doña Rosa"
   },
   "opening_hours": {
    "he": "א' סגור, ב'-ה' 12:00-21:30, ו' 12:00-22:00, שבת 12:00-20:30",
@@ -1934,7 +1934,7 @@
  "fb24a8ec-0177-4b44-922f-4a246c7b06bb": {
   "name": {
    "he": "ג'וזף רימון",
-   "text": "Joseph Rimon"
+   "text": "Josef Rimon"
   },
   "opening_hours": {
    "he": "א'-ה' 12:00-23:00, ו' ושבת סגור. כשר למהדרין",
