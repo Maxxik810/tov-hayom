@@ -6,6 +6,9 @@ import { t } from './i18n.js';
 
 export const REGION_KEY = 'tov-hayom-region';
 export const ALL = 'all';
+// The new home (28.12.2026): a swipe on today's photo chooses the region like the window does
+let chooseFn = null;
+export const pickRegion = id => chooseFn?.(id);
 // Shown behind the window until a region is chosen: the first region of the site
 const DEFAULT = 'south';
 const NEAR_FAIL = t('לא קיבלנו מיקום. אפשר לבחור אזור מהרשימה.');
@@ -54,11 +57,14 @@ export function setupRegion({ regions, places, regionOf, onChange }) {
   const mark = () => {
     const where = labelOf(current ?? fallback);
     // The button is narrow, so a long name has a short form there. On a very narrow phone the verb is hidden too (CSS).
-    button.querySelector('.region-btn__text').textContent = regions.find(r => r.id === (current ?? fallback))?.short ?? where;
-    button.setAttribute('aria-label', t('מטיילים {where}. שינוי אזור', { where }));
+    const shown = regions.find(r => r.id === (current ?? fallback))?.short ?? where;
+    button.querySelector('.region-btn__text').textContent = shown;
+    // The spoken name repeats the visible words first (accessibility: label in name).
+    button.setAttribute('aria-label', t('מטיילים {where}. שינוי אזור', { where: shown }));
     for (const b of list.querySelectorAll('[data-region]')) b.setAttribute('aria-pressed', String(b.dataset.region === current));
   };
-  const choose = id => { current = id; write(id); mark(); box.close(); onChange(id); };
+  const choose = id => { current = id; write(id); mark(); if (box.open) box.close(); onChange(id); };
+  chooseFn = choose;
 
   list.replaceChildren(...[...regions, { id: ALL, label: t('כל הארץ') }].map(r => {
     const b = document.createElement('button');

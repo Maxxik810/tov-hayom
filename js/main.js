@@ -1,6 +1,7 @@
 // The main screen: one call to action=home, then today's card, the shelf and the states.
 import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, foodOrder, tagInfo, liveRegions, regionOf } from './lists.js';
-import { setupRegion, cardFor, ALL } from './region.js';
+import { setupRegion, cardFor, ALL, pickRegion } from './region.js';
+import { renderHero } from './hero.js';
 import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, foodChips, isKosher, RAINY } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
 import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
@@ -266,6 +267,11 @@ function refreshShelf() {
   shelfTitle.textContent = nearOrigin && !favsOnly ? t('הכי קרובים אליך') : shelfTitleText;
   shownPlaces = list;
   surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
+  // The two cards behind the "?" show photos of places from the shelf as it is now
+  const photos = list.filter(p => imageCredit(p.image_file)).slice(0, 2);
+  surpriseBtn.querySelectorAll('.deck__card:not(.deck__q)').forEach((c, i) => {
+    c.style.backgroundImage = photos[i] ? `url("img/places/320/${photos[i].image_file.replace(/\.(jpg|webp)$/, '')}.webp")` : '';
+  });
   shelfEmpty.textContent = filterShelf(source, { kind }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
 }
@@ -496,14 +502,55 @@ function renderCredits(places) {
 
 // Today's card and the shelf of one region (23.12.2026). "all" = the whole country.
 let home = null;
+// One region's card, with the heart and "ואחרי זה לאכול"
+function todayCard(today) {
+  const card = renderCard(today.place, { variant: 'today', sentence: today.sentence });
+  const food = foodNear(today.place);
+  if (food) card.querySelector('.today__foot').append(foodRow(food, today.place));
+  card.querySelector('.today__photo').append(heartButton(today.place));
+  return card;
+}
+function noCardBox() {
+  const box = el('div', 'state-box state-box--empty');
+  const ring = el('span', 'state-icon state-icon--empty');
+  ring.setAttribute('aria-hidden', 'true');
+  box.append(ring, el('h2', 'empty-title', t('אין לנו המלצה מאומתת להיום')), el('p', 'empty-sub', t('מחר יהיה כרטיס חדש.')));
+  return box;
+}
+// The new home (28.12.2026, stage 1): every region's card as a full-screen photo, swiped sideways.
+// Built once. Moving to another region only scrolls it.
+let hero = null;
+function showHero(region, today) {
+  const regions = liveRegions();
+  const at = region === ALL ? regions.find(r => home.cards[r.id] === today)?.id : region;
+  if (!hero) {
+    hero = renderHero({
+      regions,
+      active: at,
+      slideFor: id => {
+        const card = home.cards[id];
+        if (!card) return noCardBox();
+        const node = todayCard(card);
+        node.classList.add('card--hero');
+        // The trust strip sits with the text, so it is read after the sentence and stays readable on the photo
+        node.querySelector('.card__sentence').before(node.querySelector('.strip'));
+        const kicker = el('p', 'hero__kicker', `${t('ההמלצה של היום')} · ${regions.find(r => r.id === id)?.label ?? ''}`);
+        node.querySelector('.today__names').prepend(kicker);
+        return node;
+      },
+      onPick: id => pickRegion(id)
+    });
+    todayBox.replaceChildren(hero.box);
+  } else if (at) {
+    hero.show(at);
+  }
+}
 function showRegion(region) {
   const today = home.cards ? cardFor(home.cards, region, home.date) : home.today;
-  if (today) {
-    const card = renderCard(today.place, { variant: 'today', sentence: today.sentence });
-    const food = foodNear(today.place);
-    if (food) card.querySelector('.today__foot').append(foodRow(food, today.place));
-    card.querySelector('.today__photo').append(heartButton(today.place));
-    todayBox.replaceChildren(card);
+  if (home.cards && liveRegions().length > 1) {
+    showHero(region, today);
+  } else if (today) {
+    todayBox.replaceChildren(todayCard(today));
   } else {
     showNoCard();
   }

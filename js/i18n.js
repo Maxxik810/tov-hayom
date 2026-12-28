@@ -47,6 +47,8 @@ export function setupLangButton() {
   if (!button || !box) return;
   const other = LANGS.find(l => l.id !== lang);
   button.querySelector('.lang-btn__text').textContent = other.short;
+  // The spoken name starts with the visible letters, so voice control finds the button (accessibility).
+  button.setAttribute('aria-label', `${other.short} · ${t('שפה')}`);
   button.hidden = false;
   const list = box.querySelector('.lang-list');
   list.replaceChildren(...LANGS.map(l => {

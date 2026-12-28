@@ -54,7 +54,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <!-- The two soft dice of "הפתיעו אותי" (22.12.2026). Drawn here once, used three times below. -->
+  <!-- The two soft dice of "הפתיעו אותי" (22.12.2026). Drawn here once, used twice below (the main button is a deck of cards since 28.12.2026). -->
   <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
       <g id="die-five">
@@ -71,7 +71,7 @@
     <h1 class="logo" dir="ltr" lang="en" aria-label="Tov Hayom"><span class="logo-tov">Tov</span><img class="logo-icon" src="img/logo.svg" alt="" width="32" height="32"><span>Hayom</span></h1>
     <p class="tagline">כל יום מקום אחד שבדקנו בשבילכם</p>
     <!-- Regions (23.12.2026): shown only when more than one region is live -->
-    <button type="button" id="region-btn" class="region-btn" aria-haspopup="dialog" hidden><span aria-hidden="true">📍</span><span class="region-btn__verb">מטיילים</span><span class="region-btn__text"></span><span class="region-btn__arrow" aria-hidden="true"></span></button>
+    <button type="button" id="region-btn" class="region-btn" aria-haspopup="dialog" hidden><span aria-hidden="true">📍</span><span class="region-btn__verb">מטיילים</span> <span class="region-btn__text"></span><span class="region-btn__arrow" aria-hidden="true"></span></button>
     <!-- Language (25.12.2026): Hebrew and Russian -->
     <button type="button" id="lang-btn" class="region-btn lang-btn" aria-haspopup="dialog" aria-label="שפה" hidden><svg class="lang-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-btn__text"></span></button>
   </header>
@@ -84,11 +84,12 @@
     <section id="shelf-section" aria-labelledby="shelf-title" hidden>
       <div class="shelf-head">
         <h2 id="shelf-title" class="section-title">מקומות נוספים</h2>
-        <button type="button" id="surprise" class="surprise-btn" aria-haspopup="dialog"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> הפתיעו אותי</button>
       </div>
       <!-- Favorites (22.12.2026, F41): shown only after the first saved place -->
       <button type="button" id="favs-row" class="favs-row" aria-pressed="false" hidden><span class="favs-row__text">המועדפים שלי</span><span id="favs-count"></span></button>
       <!-- One row above the shelf (22.12.2026, milestone 10d, Max chose direction א): the cities moved into "סינון" -->
+      <!-- "הפתיעו אותי" as a deck of cards (28.12.2026, stage 1 of the new look, Max chose direction 1) -->
+      <button type="button" id="surprise" class="surprise-btn surprise-deck" aria-haspopup="dialog"><span class="deck" aria-hidden="true"><span class="deck__card"></span><span class="deck__card"></span><span class="deck__card deck__q">?</span></span><span class="deck__text"><span class="deck__title">לא יודעים לאן?</span><span class="deck__sub">הופכים קלף ומקבלים מקום מאומת</span></span></button>
       <div class="shelf-tools">
         <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
           <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true" aria-label="לבקר, מקומות לבקר">לבקר</button>
