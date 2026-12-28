@@ -30,11 +30,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://tov-hayom.vercel.app/api/:path*"
-    }
   ]
 }
