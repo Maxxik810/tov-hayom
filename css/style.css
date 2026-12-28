@@ -1077,3 +1077,16 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 .deck__title { font-size: 17px; font-weight: 700; }
 .deck__sub { font-size: 14px; font-weight: 400; color: #C9D3E3; }
 @media (max-width: 319px) { .hero { margin-inline: -10px; } .hero .card--hero .card__title { font-size: 26px; } }
+
+/* New look, stage 2 (28.12.2026): place details in a calm magazine style. Photo first and wide, a big name,
+   no motion added. The X stays sticky on top of the photo. */
+#details .gallery { margin-top: 4px; margin-bottom: 16px; }
+#details .gallery .card__media { flex-basis: 92%; aspect-ratio: 4 / 3; border-radius: 20px; }
+#details .gallery--one .card__media { flex-basis: 100%; }
+#details .sheet__title { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+#details .gallery + .sheet__head .sheet__title { padding-inline-end: 0; }
+#details .info-rows { border-top: 1px solid var(--border); padding-top: 8px; }
+@media (min-width: 720px) { #details.sheet { max-width: 560px; } }
+/* The X sits at the top corner, so on the details photo the heart moves to the bottom corner */
+#details .gallery .heart { top: auto; bottom: 10px; inset-inline-end: calc(8% + 10px); }
+#details .gallery--one .heart { inset-inline-end: 10px; }

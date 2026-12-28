@@ -203,7 +203,8 @@ export function openDetails(place, from) {
   const photoRow = photos.length ? gallery(place, photos) : null;
   // The heart sits on the photo, as on the cards. No photo: next to the badge.
   (photoRow ?? check).append(heartButton(place));
-  const details = [head, photoRow, rows, trust, nav].filter(Boolean);
+  // New look, stage 2 (28.12.2026, DESIGN.md "המראה החדש"): calm magazine order, the photo first, then the name.
+  const details = [photoRow, head, rows, trust, nav].filter(Boolean);
   // "And then, to eat" (15.12.2026): follows the place the user opened now
   const food = foodNear(place);
   if (food) {
