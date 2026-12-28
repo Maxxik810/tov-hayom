@@ -84,12 +84,11 @@
     <section id="shelf-section" aria-labelledby="shelf-title" hidden>
       <div class="shelf-head">
         <h2 id="shelf-title" class="section-title">מקומות נוספים</h2>
+        <button type="button" id="surprise" class="surprise-btn" aria-haspopup="dialog"><span aria-hidden="true" class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span> הפתיעו אותי</button>
       </div>
       <!-- Favorites (22.12.2026, F41): shown only after the first saved place -->
       <button type="button" id="favs-row" class="favs-row" aria-pressed="false" hidden><span class="favs-row__text">המועדפים שלי</span><span id="favs-count"></span></button>
       <!-- One row above the shelf (22.12.2026, milestone 10d, Max chose direction א): the cities moved into "סינון" -->
-      <!-- "הפתיעו אותי" as a deck of cards (28.12.2026, stage 1 of the new look, Max chose direction 1) -->
-      <button type="button" id="surprise" class="surprise-btn surprise-deck" aria-haspopup="dialog"><span class="deck" aria-hidden="true"><span class="deck__card"></span><span class="deck__card"></span><span class="deck__card deck__q"><span class="dice"><svg viewBox="0 0 46 32" focusable="false"><g transform="translate(33 13) rotate(16)"><use href="#die-five" class="die"/></g><g transform="translate(12.5 18.5) rotate(-18)"><use href="#die-three" class="die"/></g></svg></span></span></span><span class="deck__text"><span class="deck__title">לא יודעים לאן?</span><span class="deck__sub">הופכים קלף ומקבלים מקום מאומת</span></span></button>
       <div class="shelf-tools">
         <div id="shelf-filter" class="shelf-filter" role="group" aria-label="מה להציג במדף" hidden>
           <button type="button" class="filter-btn" data-filter="visit" aria-pressed="true" aria-label="לבקר, מקומות לבקר">לבקר</button>

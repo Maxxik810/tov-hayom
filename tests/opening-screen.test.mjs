@@ -25,7 +25,7 @@ test('trust strip: the source shows only when it is recorded, and the full date 
 });
 
 test('dice: every dice on the page is drawn, and both dice exist', () => {
-  // The main button is a deck of cards (28.12.2026); its yellow card carries the dice again (Max, 28.12), plus the surprise window
+  // Back to the original "הפתיעו אותי" button with the dice (Max, 28.12.2026), plus the surprise window
   // The main button became a deck of cards (28.12.2026, new look stage 1): the dice stay in the surprise window
   assert.equal(html.match(/href="#die-five"/g).length, 3);
   assert.equal(html.match(/href="#die-three"/g).length, 3);

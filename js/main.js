@@ -274,11 +274,6 @@ function refreshShelf() {
   shelfTitle.textContent = nearOrigin && !favsOnly ? t('הכי קרובים אליך') : shelfTitleText;
   shownPlaces = list;
   surpriseBtn.disabled = surpriseCandidates(list, getTodayDate()).length === 0;
-  // The two cards behind the "?" show photos of places from the shelf as it is now
-  const photos = list.filter(p => imageCredit(p.image_file)).slice(0, 2);
-  surpriseBtn.querySelectorAll('.deck__card:not(.deck__q)').forEach((c, i) => {
-    c.style.backgroundImage = photos[i] ? `url("img/places/320/${photos[i].image_file.replace(/\.(jpg|webp)$/, '')}.webp")` : '';
-  });
   shelfEmpty.textContent = filterShelf(source, { kind }).length === 0 ? NO_FOOD : NO_MATCH;
   renderShelf(list);
 }
