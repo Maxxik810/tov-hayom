@@ -2,11 +2,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RU } from '../js/lang-ru.js';
+import { EN } from '../js/lang-en.js';
 import { allKeys } from './i18n-keys.mjs';
 
 test('every visitor line has a Russian translation', () => {
   const missing = [...allKeys()].filter(k => !(k in RU));
   assert.deepEqual(missing, []);
+});
+
+test('every visitor line has an English translation, and no English line is left in Hebrew', () => {
+  assert.deepEqual([...allKeys()].filter(k => !(k in EN)), []);
+  assert.deepEqual(Object.entries(EN).filter(([, v]) => typeof v === 'string' && /[\u0590-\u05FF]/.test(v)).map(([k]) => k), []);
+  assert.equal(EN['{n} מקומות']({ n: 1 }), '1 place');
+  assert.equal(EN['{n} מקומות']({ n: 4 }), '4 places');
+});
+
+test('Russian and English have the same lines', () => {
+  assert.deepEqual(Object.keys(EN).sort(), Object.keys(RU).sort());
 });
 
 test('no Russian line is left in Hebrew', () => {
@@ -29,6 +41,6 @@ test('the date for the screen reader uses the month form "25 декабря"', (
 
 test('placeholders in a Russian line match the Hebrew key', () => {
   const names = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
-  const wrong = Object.entries(RU).filter(([k, v]) => typeof v === 'string' && names(k) !== names(v)).map(([k]) => k);
+  const wrong = [...Object.entries(RU), ...Object.entries(EN)].filter(([k, v]) => typeof v === 'string' && names(k) !== names(v)).map(([k]) => k);
   assert.deepEqual(wrong, []);
 });

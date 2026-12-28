@@ -2,7 +2,7 @@
 // A window on the first visit, then a small button next to the logo. The choice is a display preference:
 // only the id of the region, only in this browser. It is not sent to the server.
 import { sortByDistance } from './near.js';
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
 
 export const REGION_KEY = 'tov-hayom-region';
 export const ALL = 'all';
@@ -58,9 +58,12 @@ export function setupRegion({ regions, places, regionOf, onChange }) {
     const where = labelOf(current ?? fallback);
     // The button is narrow, so a long name has a short form there. On a very narrow phone the verb is hidden too (CSS).
     const shown = regions.find(r => r.id === (current ?? fallback))?.short ?? where;
-    button.querySelector('.region-btn__text').textContent = shown;
+    // English (28.12.2026): "in the South" does not fit the button, so it shows the bare name, "South"
+    const bare = (current ?? fallback) === ALL ? t('כל הארץ') : shown.replace(/^in (the )?/, '').replace(/^./, c => c.toUpperCase());
+    const onButton = lang === 'en' ? bare : shown;
+    button.querySelector('.region-btn__text').textContent = onButton;
     // The spoken name repeats the visible words first (accessibility: label in name).
-    button.setAttribute('aria-label', t('מטיילים {where}. שינוי אזור', { where: shown }));
+    button.setAttribute('aria-label', t('מטיילים {where}. שינוי אזור', { where: onButton }));
     for (const b of list.querySelectorAll('[data-region]')) b.setAttribute('aria-pressed', String(b.dataset.region === current));
   };
   const choose = id => { current = id; write(id); mark(); if (box.open) box.close(); onChange(id); };

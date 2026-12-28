@@ -36,10 +36,10 @@ if (count) {
   // Our own writes come back to the observer later, so they are known by their text
   let mine = '';
   const read = text => {
-    // Hebrew and Russian (js/lang-ru.js): "3 מתוך 20" / "3 из 20", "5 מקומות" / "5 мест", "מקום אחד" / "Одно место"
-    const m = /(\d+)\s*(?:מתוך|из)\s*(\d+)/.exec(text) ?? /^(\d+)\s*(?:מקומות|мест)/.exec(text);
+    // Hebrew, Russian and English: "3 מתוך 20" / "3 из 20" / "3 of 20", "5 מקומות" / "5 мест" / "5 places", and one place
+    const m = /(\d+)\s*(?:מתוך|из|of)\s*(\d+)/.exec(text) ?? /^(\d+)\s*(?:מקומות|мест|places)/.exec(text);
     if (m) return Number(m[2] ?? m[1]);
-    return /מקום אחד|Одно место/.test(text) ? 1 : null;
+    return /מקום אחד|Одно место|One place/.test(text) ? 1 : null;
   };
   const step = (from, start) => t => {
     const k = Math.min(1, (t - start) / 500);

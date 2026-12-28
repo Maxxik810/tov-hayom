@@ -2,11 +2,13 @@
 // and the same Hebrew line otherwise. A missing line falls back to Hebrew, and tests/i18n.test.js fails on it.
 // {name} in a line is filled from vars. A Russian value can be a function of vars, for plural forms.
 import { RU } from './lang-ru.js';
+import { EN } from './lang-en.js';
 
-const DICTS = { ru: RU };
+const DICTS = { ru: RU, en: EN };
 export const LANGS = [
   { id: 'he', name: 'עברית', short: 'עב' },
-  { id: 'ru', name: 'Русский', short: 'RU' }
+  { id: 'ru', name: 'Русский', short: 'RU' },
+  { id: 'en', name: 'English', short: 'EN' }
 ];
 // Node (tests) has no page: Hebrew
 const pageLang = typeof document === 'undefined' ? 'he' : document.documentElement.lang;
@@ -45,10 +47,11 @@ export function setupLangButton() {
   const button = document.getElementById('lang-btn');
   const box = document.getElementById('lang-ask');
   if (!button || !box) return;
-  const other = LANGS.find(l => l.id !== lang);
-  button.querySelector('.lang-btn__text').textContent = other.short;
+  // Hebrew page: the two other languages, so a visitor finds theirs. Another language: the way back to Hebrew.
+  const shownText = lang === 'he' ? 'EN · RU' : 'עב';
+  button.querySelector('.lang-btn__text').textContent = shownText;
   // The spoken name starts with the visible letters, so voice control finds the button (accessibility).
-  button.setAttribute('aria-label', `${other.short} · ${t('שפה')}`);
+  button.setAttribute('aria-label', `${shownText} · ${t('שפה')}`);
   button.hidden = false;
   const list = box.querySelector('.lang-list');
   list.replaceChildren(...LANGS.map(l => {
