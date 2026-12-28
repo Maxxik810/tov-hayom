@@ -1,0 +1,7 @@
+[
+  { "id": "nature",  "label": "טבע ונוף",            "categories": ["nature_parks"] },
+  { "id": "history", "label": "היסטוריה שאפשר לגעת בה", "categories": ["heritage_sites"] },
+  { "id": "culture", "label": "תרבות ובמה",           "categories": ["museums", "theaters"] },
+  { "id": "kids",    "label": "יוצאים עם הילדים",      "tag": "family" },
+  { "id": "fun",     "label": "בילוי וכיף",           "categories": ["leisure"] }
+]

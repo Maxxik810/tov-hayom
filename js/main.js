@@ -14,6 +14,9 @@ import { foodRow } from './card.js';
 import { t, lang, translatePage, setupLangButton } from './i18n.js';
 import { loadPlaceTexts, localPlace } from './places-i18n.js';
 import { templateSentence } from './sentence-local.js';
+import { setPickPlaces } from './swipe.js';
+import { setTripPlaces } from './trip.js';
+import { goTab } from './tabs.js';
 
 translatePage();
 setupLangButton();
@@ -562,6 +565,9 @@ function showRegion(region) {
   // The chat follows the region too: its examples, its day plan and its general answers
   const here = [...placesById.values()].filter(p => region === ALL || regionOf(p) === region);
   setKnownPlaces(here, liveRegions().length > 1 && region !== ALL ? region : null);
+  // "שלי": the deck shows the places of this region; the trip may hold places from anywhere
+  setPickPlaces(here);
+  setTripPlaces(placesById, () => goTab('pick'));
   shelf.scrollTo({ left: 0 });
   setCredits([...(today ? [today.place] : []), ...rest]);
 }

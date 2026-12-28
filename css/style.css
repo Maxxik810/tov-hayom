@@ -1090,3 +1090,105 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 /* The X sits at the top corner, so on the details photo the heart moves to the bottom corner */
 #details .gallery .heart { top: auto; bottom: 10px; inset-inline-end: calc(8% + 10px); }
 #details .gallery--one .heart { inset-inline-end: 10px; }
+
+/* ---------- "שלי", stages 3-4 (28.12.2026): bottom bar, the deck by mood, my trip ---------- */
+#pick-screen, #trip-screen { display: none; }
+main[data-tab="pick"] > :not(#pick-screen), main[data-tab="trip"] > :not(#trip-screen) { display: none; }
+main[data-tab="pick"] #pick-screen, main[data-tab="trip"] #trip-screen { display: block; }
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+.tabbar {
+  position: fixed; z-index: 7; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 24px);
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 4px; padding: 6px; border-radius: 999px;
+  background: rgba(11, 20, 38, .94); box-shadow: var(--shadow-lg);
+}
+.tabbar__tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 72px; min-height: 52px; padding: 4px 12px; border: 0; border-radius: 999px;
+  background: none; color: #DCE4F2; font: inherit; font-size: 13px; cursor: pointer;
+}
+.tabbar__tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar__tab[aria-current="page"] { background: #fff; color: #0B1426; font-weight: 700; }
+.tabbar__tab:focus-visible { outline: 3px solid #FFD84D; outline-offset: 2px; }
+.tabbar__count {
+  position: absolute; top: 2px; inset-inline-end: 8px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #C2410C; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
+}
+.tabbar__count.is-pop { animation: count-pop .4s ease-out; }
+@keyframes count-pop { 40% { transform: scale(1.35); } }
+/* The chat button moves up, so it never sits on the bar */
+.chat-fab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+.pick, .trip { padding-top: 8px; }
+.pick__title, .trip__title { font-size: 26px; font-weight: 700; margin: 4px 0 10px; }
+.pick__title:focus, .trip__title:focus { outline: none; }
+.pick__moods { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.pick__mood {
+  flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 15px; cursor: pointer;
+}
+.pick__mood[aria-pressed="true"] { background: #0A57D0; border-color: #0A57D0; color: #fff; font-weight: 700; }
+.deck-pick { position: relative; height: min(62svh, 520px); margin: 12px 0 14px; }
+.deck-pick__card {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 24px; background: #0B1426; box-shadow: var(--shadow-md);
+  touch-action: none; user-select: none;
+}
+.deck-pick__card:not(.is-top) { transform: scale(.95) translateY(14px); }
+.deck-pick__card:not(.is-top):first-child { transform: scale(.9) translateY(28px); }
+.deck-pick__card .card__media { position: absolute; inset: 0; aspect-ratio: auto; }
+.deck-pick__card .card__img { pointer-events: none; }
+.deck-pick__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 20, 38, .92) 0%, rgba(11, 20, 38, .55) 35%, rgba(11, 20, 38, 0) 60%); pointer-events: none; }
+.deck-pick__body { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; padding: 18px; color: #fff; }
+.deck-pick__name { display: block; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 28px; font-weight: 700; line-height: 1.15; text-align: start; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.deck-pick__meta { margin: 6px 0 0; color: #E6EBF4; font-size: 15px; }
+.deck-pick__lab { position: absolute; z-index: 3; top: 22px; padding: 6px 14px; border-radius: 10px; border: 3px solid; font-size: 18px; font-weight: 800; background: rgba(255,255,255,.95); opacity: 0; transition: opacity .1s; }
+.deck-pick__lab--trip { left: 18px; color: #127A36; transform: rotate(-10deg); }
+.deck-pick__lab--skip { right: 18px; color: #3F4654; transform: rotate(10deg); }
+.deck-pick__lab--want { left: 50%; translate: -50% 0; color: #C2410C; }
+.deck-pick__card[data-hint="trip"] .deck-pick__lab--trip, .deck-pick__card[data-hint="skip"] .deck-pick__lab--skip, .deck-pick__card[data-hint="want"] .deck-pick__lab--want { opacity: 1; }
+.deck-pick__end { display: grid; place-items: center; height: 100%; padding: 24px; text-align: center; border: 2px dashed var(--border); border-radius: 24px; color: var(--text-2); }
+.deck-pick__end-title { font-size: 20px; font-weight: 700; color: var(--text); margin: 0 0 6px; }
+.pick__actions { display: flex; align-items: center; gap: 10px; }
+.pick__actions .btn { flex: 1 1 0; }
+.pick__actions .heart { position: static; flex: none; width: 52px; height: 52px; border: 1px solid var(--border); box-shadow: none; }
+.pick__hint { margin: 10px 0 0; font-size: 13px; color: var(--text-2); text-align: center; }
+
+.trip__sub { margin: 0 0 12px; color: var(--text-2); }
+.trip__empty { padding: 24px; border: 2px dashed var(--border); border-radius: 24px; text-align: center; color: var(--text-2); }
+.trip__empty .btn { margin-top: 12px; }
+.route { list-style: none; margin: 8px 0 16px; padding: 0; position: relative; }
+.route::before { content: ''; position: absolute; top: 30px; bottom: 30px; inset-inline-start: 39px; border-inline-start: 4px dashed #F2B705; }
+.route__stop { position: relative; margin-bottom: 14px; }
+.route__stop:nth-child(even) { padding-inline-start: 28px; }
+.route__btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px 8px 8px; min-height: 76px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
+  font: inherit; text-align: start; cursor: pointer; box-shadow: var(--shadow-sm); position: relative;
+}
+.route__pic { flex: none; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--muted-bg); border: 3px solid #fff; box-shadow: 0 0 0 2px #F2B705; }
+.route__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.route__num { position: absolute; top: 2px; inset-inline-start: 50px; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; font-weight: 700; display: grid; place-items: center; }
+.route__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.route__name { font-size: 17px; font-weight: 700; }
+.route__km { font-size: 13px; color: var(--text-2); }
+.route__end { display: flex; align-items: center; gap: 10px; padding-inline-start: 18px; font-weight: 700; position: relative; }
+.route__flag { width: 48px; height: 48px; border-radius: 50%; background: #FFF1DC; display: grid; place-items: center; font-size: 22px; }
+.trip__more { width: 100%; }
+.trip__note { margin-top: 12px; text-align: center; }
+.trip-add { align-self: stretch; margin-top: 8px; }
+.stop__acts { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; }
+.stop__sub { font-size: 16px; margin: 0 0 8px; }
+.stop__alts { display: flex; flex-direction: column; gap: 8px; }
+.stop__alt { display: flex; align-items: center; gap: 10px; padding: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.stop__alt .route__pic { width: 48px; height: 48px; box-shadow: none; border: 0; }
+.stop__alt-name { flex: 1; font-weight: 700; }
+.stop__alt-km { font-size: 13px; color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) { .tabbar__count.is-pop { animation: none; } }
+/* The deck, its buttons and the bar fit one phone screen; the chat button stays on "היום" only */
+.deck-pick { height: clamp(280px, calc(100svh - 380px), 520px); }
+.pick__actions .btn { font-size: 15px; padding-inline: 10px; }
+body:has(main[data-tab="pick"]) .chat-fab, body:has(main[data-tab="trip"]) .chat-fab { display: none; }
+.trip__wipe { display: block; margin: 8px auto 0; min-height: 44px; padding: 0 12px; border: 0; background: none; color: #A32020; font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.trip__wipe[data-sure="1"] { font-weight: 700; }
+@media (prefers-color-scheme: dark) { .trip__wipe { color: #FF9C9C; } }

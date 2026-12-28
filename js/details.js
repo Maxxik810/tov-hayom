@@ -9,6 +9,7 @@ import { metaText, foodRow, tagsEl, openEl } from './card.js';
 import { foodNear } from './pair.js';
 import { renderReportForm } from './report.js';
 import { t } from './i18n.js';
+import { addToTrip, inTrip, MAX_STOPS } from './mine.js';
 
 const dialog = document.getElementById('details');
 const body = dialog.querySelector('.sheet__body');
@@ -165,6 +166,23 @@ async function loadRating(place, valueBox, id) {
   if (id === openId && dialog.open) valueBox.replaceChildren(view);
 }
 
+function tripButton(place) {
+  const b = el('button', 'btn btn--primary trip-add');
+  b.type = 'button';
+  const mark = () => {
+    const on = inTrip(place.id);
+    b.textContent = on ? t('בטיול שלי ✓') : t('+ לטיול שלי');
+    b.setAttribute('aria-pressed', String(on));
+  };
+  mark();
+  b.addEventListener('click', () => {
+    if (inTrip(place.id)) return;
+    if (addToTrip(place.id, b) === 'full') b.textContent = t('בטיול יש כבר {n} תחנות', { n: MAX_STOPS });
+    else mark();
+  });
+  return b;
+}
+
 export function openDetails(place, from) {
   openId += 1;
   opener = from ?? document.activeElement;
@@ -181,6 +199,8 @@ export function openDetails(place, from) {
   if (open) check.append(open);
   const tags = tagsEl(place, { full: true });
   if (tags) head.append(tags);
+  // "+ לטיול שלי" (28.12.2026, F56): the one main action of the window. Food places are not trip stops.
+  if (place.category !== 'food') head.append(tripButton(place));
 
   const rows = el('ul', 'info-rows');
   const hours = infoRow('clock', t('שעות פתיחה'), place.opening_hours ? place.opening_hours : noInfo());
