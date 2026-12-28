@@ -33,7 +33,7 @@ function showCount() {
   // The spoken name keeps the visible words: "הטיול 3 תחנות" (accessibility: label in name)
   const word = document.createElement('span');
   word.className = 'sr-only';
-  word.textContent = ` ${t('תחנות')}`;
+  word.textContent = ` ${t('תחנות', { n })}`;
   count.replaceChildren(String(n), word);
   if (main.dataset.tab === 'trip') renderTrip();
   if (main.dataset.tab === 'map') renderMap();
