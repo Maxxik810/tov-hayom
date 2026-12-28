@@ -29,33 +29,44 @@ if (group) {
 // 2. "3 מתוך 20": when the total changes, it counts up or down for half a second
 const count = document.getElementById('shelf-count');
 if (count) {
-  let total = null;
+  let target = null; // the real total
+  let shown = null; // the number on the screen now
+  let finalText = '';
   let frame = 0;
-  let writing = false;
+  // Our own writes come back to the observer later, so they are known by their text
+  let mine = '';
   const read = text => {
     const m = /(\d+)\s*מתוך\s*(\d+)/.exec(text) ?? /^(\d+)\s*מקומות/.exec(text);
-    if (m) return { total: Number(m[2] ?? m[1]), text };
-    return /מקום אחד/.test(text) ? { total: 1, text } : null;
+    if (m) return Number(m[2] ?? m[1]);
+    return /מקום אחד/.test(text) ? 1 : null;
+  };
+  const step = (from, start) => t => {
+    const k = Math.min(1, (t - start) / 500);
+    shown = Math.round(from + (target - from) * (1 - (1 - k) ** 3));
+    if (k < 1) {
+      const next = finalText.replace(/\d+(?!.*\d)/, String(shown));
+      if (next !== count.textContent) { mine = next; count.textContent = next; }
+      frame = requestAnimationFrame(step(from, start));
+    } else {
+      frame = 0;
+      mine = '';
+      count.textContent = finalText;
+    }
   };
   new MutationObserver(() => {
-    if (writing) return;
-    const now = read(count.textContent);
-    if (!now) { total = null; return; }
-    const from = total;
-    total = now.total;
-    if (from === null || from === now.total || reduce()) return;
+    const text = count.textContent;
+    if (text === mine) return;
+    const total = read(text);
+    if (total === null) return;
+    finalText = text;
+    // The page wrote again with the same total (a scroll, a second pass): keep counting toward it
+    if (total === target) return;
+    const from = shown;
+    target = total;
     cancelAnimationFrame(frame);
-    const finalText = now.text;
-    const start = performance.now();
-    const step = t => {
-      const k = Math.min(1, (t - start) / 500);
-      const n = Math.round(from + (now.total - from) * (1 - (1 - k) ** 3));
-      writing = true;
-      count.textContent = k < 1 ? finalText.replace(/\d+(?!.*\d)/, String(n)) : finalText;
-      writing = false;
-      if (k < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
+    frame = 0;
+    if (from === null || reduce()) { shown = total; return; }
+    frame = requestAnimationFrame(step(from, performance.now()));
   }).observe(count, { childList: true, characterData: true, subtree: true });
 }
 
