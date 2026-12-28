@@ -301,5 +301,15 @@ export const EN = {
   'מוזיאון בחיפה': 'A museum in Haifa',
   'איפה אוכלים בחיפה?': 'Where to eat in Haifa?',
   'משהו בטבע בכרמל': 'Something in nature in the Carmel',
-  'אתר מורשת בחוף הכרמל': 'A heritage site on the Carmel Coast'
+  'אתר מורשת בחוף הכרמל': 'A heritage site on the Carmel Coast',
+
+  // The new home (28.12.2026, stage 1 of the new look)
+  'קרוסלה': 'carousel',
+  'טיול היום לפי אזור': "Today's pick by region",
+  'שקופית': 'slide',
+  '{region}, {n} מתוך {all}': '{region}, {n} of {all}',
+  'החליקו הצידה לאזור אחר': 'Swipe sideways for another region',
+  'ההמלצה של היום': "Today's pick",
+  'לא יודעים לאן?': 'Not sure where to go?',
+  'הופכים קלף ומקבלים מקום מאומת': 'Turn a card and get a verified place'
 };
