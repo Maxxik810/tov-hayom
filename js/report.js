@@ -166,7 +166,7 @@ export function renderReportForm(body, place, onBack) {
     if (status === 'ok' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       send.classList.add('is-sent');
       send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-      send.append('נשלח');
+      send.append(t('נשלח'));
       await new Promise(r => setTimeout(r, 700));
       if (!form.isConnected) return;
     }
