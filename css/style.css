@@ -1259,3 +1259,5 @@ body:has(main:not([data-tab="today"])) .chat-fab { display: none; }
 .passport__name { font-weight: 700; }
 .passport__state { font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .way__stamp { animation: none; } .way__hold.is-holding .way__ring { animation: none; } .polaroid { rotate: none; } }
+/* The dice are back on the yellow card (28.12.2026, Max). They roll on the press, as since 18.12. */
+.deck__q .dice svg { width: 40px; height: 28px; }
