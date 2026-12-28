@@ -1,0 +1,8 @@
+[
+  { "id": "nature",  "label": "טבע ונוף",  "categories": ["nature_parks"] },
+  { "id": "history", "label": "היסטוריה",  "categories": ["heritage_sites"] },
+  { "id": "culture", "label": "תרבות",     "categories": ["museums", "theaters"] },
+  { "id": "kids",    "label": "לילדים",     "tag": "family" },
+  { "id": "fun",     "label": "בילוי",      "categories": ["leisure"] },
+  { "id": "food",    "label": "אוכל",      "categories": ["food"] }
+]

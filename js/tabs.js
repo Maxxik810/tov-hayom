@@ -3,6 +3,8 @@
 import { getTrip } from './mine.js';
 import { showPick } from './swipe.js';
 import { renderTrip } from './trip.js';
+import { renderWay } from './way.js';
+import { renderMap } from './mymap.js';
 import { t } from './i18n.js';
 
 const main = document.getElementById('main');
@@ -18,6 +20,8 @@ export function goTab(name, { focus = true } = {}) {
   }
   if (name === 'pick') showPick();
   if (name === 'trip') renderTrip();
+  if (name === 'way') renderWay();
+  if (name === 'map') renderMap();
   window.scrollTo({ top: 0 });
   // The new screen's heading gets the focus, so a screen reader hears where it is. "היום" keeps it on the tab.
   if (focus && name !== 'today') main.querySelector(`#${name}-screen h2`)?.focus({ preventScroll: true });
@@ -32,6 +36,8 @@ function showCount() {
   word.textContent = ` ${t('תחנות')}`;
   count.replaceChildren(String(n), word);
   if (main.dataset.tab === 'trip') renderTrip();
+  if (main.dataset.tab === 'map') renderMap();
+  // "בדרך" draws itself again when its window closes, so the polaroid is not cut in the middle
   if (n && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     count.classList.remove('is-pop');
     void count.offsetWidth;

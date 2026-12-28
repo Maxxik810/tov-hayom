@@ -7,8 +7,8 @@ import { nearAlternatives } from '../js/trip.js';
 
 test('nothing stored = no consent; damaged text = consent with an empty trip', () => {
   assert.equal(readMine(null), null);
-  assert.deepEqual(readMine('{bad'), { trip: [] });
-  assert.deepEqual(readMine(JSON.stringify({ trip: ['a', 'a', 3, 'b'] })), { trip: ['a', 'b'] });
+  assert.deepEqual(readMine("{bad"), { trip: [], been: [] });
+  assert.deepEqual(readMine(JSON.stringify({ trip: ["a", "a", 3, "b"] })), { trip: ["a", "b"], been: [] });
 });
 
 test('the trip holds each place once, and at most MAX_STOPS', () => {
@@ -53,4 +53,31 @@ test('near swaps: verified places to visit, not in the trip, nearest first', () 
     { id: 'in', lat: 32.002, lng: 35, category: 'museums', verification_level: 'verified' }
   ];
   assert.deepEqual(nearAlternatives(stop, places, ['s', 'in']).map(a => a.place.id), ['near', 'far']);
+});
+
+test('"הייתי כאן" entries: one per place, a short sentence only', async () => {
+  const { cleanBeen, NOTE_MAX } = await import('../js/mine.js');
+  const out = cleanBeen([{ id: 'a', note: 'x'.repeat(500), likes: ['nature', 3] }, { id: 'a' }, { nope: 1 }]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].note.length, NOTE_MAX);
+  assert.deepEqual(out[0].likes, ['nature']);
+});
+
+test('a similar place follows the chosen like, else the same category; never one already used', async () => {
+  const { similarPlace } = await import('../js/way.js');
+  const likes = [{ id: 'kids', label: 'לילדים', tag: 'family' }];
+  const at = { id: 'a', category: 'museums', lat: 32, lng: 35 };
+  const places = [at,
+    { id: 'm', category: 'museums', verification_level: 'verified', lat: 32.1, lng: 35 },
+    { id: 'k', category: 'leisure', tags: ['family'], verification_level: 'verified', lat: 32.5, lng: 35 },
+    { id: 'k2', category: 'leisure', tags: ['family'], verification_level: 'checked', lat: 32.01, lng: 35 }];
+  assert.equal(similarPlace(at, ['kids'], likes, places, new Set()).place.id, 'k');
+  assert.equal(similarPlace(at, [], likes, places, new Set()).place.id, 'm');
+  assert.equal(similarPlace(at, [], likes, places, new Set(['m'])), null);
+});
+
+test('a passport stamp is on only for a region I was at', async () => {
+  const { stamps } = await import('../js/mymap.js');
+  const out = stamps([{ id: 'north' }, { id: 'south' }], [{ r: 'south' }], p => p.r);
+  assert.deepEqual(out.map(s => s.on), [false, true]);
 });

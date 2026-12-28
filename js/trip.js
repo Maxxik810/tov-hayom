@@ -103,7 +103,7 @@ export function renderTrip() {
   more.type = 'button';
   more.addEventListener('click', () => toPick());
   // Delete everything (product-10 "אזור שלי"): two presses, so one slip never deletes the trip
-  const wipe = el('button', 'trip__wipe', t('מחיקת הטיול מהדפדפן'));
+  const wipe = el('button', 'trip__wipe', t('מחיקת כל המידע שלי'));
   wipe.type = 'button';
   wipe.addEventListener('click', () => {
     if (wipe.dataset.sure !== '1') { wipe.dataset.sure = '1'; wipe.textContent = t('בטוחים? לוחצים שוב כדי למחוק'); return; }
@@ -116,10 +116,7 @@ export function renderTrip() {
 
 function openStop(place, from) {
   const trip = getTrip();
-  const body = stopBox.querySelector('.sheet__body');
   const title = el('h2', 'sheet__title', place.name);
-  title.id = 'trip-stop-title';
-  title.tabIndex = -1;
   const acts = el('div', 'stop__acts');
   const add = (text, fn, cls = 'btn btn--secondary') => {
     const b = el('button', cls, text);
@@ -144,18 +141,30 @@ function openStop(place, from) {
     }
     parts.push(list);
   }
-  body.replaceChildren(...parts);
-  stopBox.returnTo = from;
-  stopBox.showModal();
-  title.focus();
+  openSheet(parts, from);
 }
+
+// One small window for the "שלי" screens (a stop, a memory, "הייתי כאן"). The first heading gets the focus.
+export function openSheet(parts, from) {
+  stopBox.querySelector('.sheet__body').replaceChildren(...parts);
+  const title = stopBox.querySelector('.sheet__body h2');
+  if (title) { title.id = 'trip-stop-title'; title.tabIndex = -1; }
+  stopBox.returnTo = from;
+  if (!stopBox.open) stopBox.showModal();
+  title?.focus();
+}
+export const closeSheet = () => stopBox.close();
 
 if (stopBox) {
   stopBox.querySelector('.close-btn').addEventListener('click', () => stopBox.close());
   stopBox.addEventListener('click', e => { if (e.target === stopBox) stopBox.close(); });
   stopBox.addEventListener('close', () => {
-    const id = stopBox.returnTo?.dataset?.id;
-    const again = id && box.querySelector(`.route__btn[data-id="${CSS.escape(id)}"]`);
-    (again ?? box.querySelector('.route__btn') ?? box.querySelector('button'))?.focus();
+    const from = stopBox.returnTo;
+    // The button that opened the window, or the same stop drawn again, or the first button of the screen
+    if (from?.isConnected && from.offsetParent) { from.focus(); return; }
+    const id = from?.dataset?.id;
+    const scr = document.querySelector('main [id$="-screen"]:not([style*="none"])');
+    const again = id && document.querySelector(`main [data-id="${CSS.escape(id)}"]`);
+    (again ?? box.querySelector('.route__btn') ?? scr?.querySelector('button'))?.focus();
   });
 }

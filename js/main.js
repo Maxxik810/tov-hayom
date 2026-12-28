@@ -16,7 +16,11 @@ import { loadPlaceTexts, localPlace } from './places-i18n.js';
 import { templateSentence } from './sentence-local.js';
 import { setPickPlaces } from './swipe.js';
 import { setTripPlaces } from './trip.js';
+import { getTrip } from './mine.js';
+const getTripLength = () => getTrip().length;
 import { goTab } from './tabs.js';
+import { setWayPlaces } from './way.js';
+import { setMapPlaces } from './mymap.js';
 
 translatePage();
 setupLangButton();
@@ -568,6 +572,8 @@ function showRegion(region) {
   // "שלי": the deck shows the places of this region; the trip may hold places from anywhere
   setPickPlaces(here);
   setTripPlaces(placesById, () => goTab('pick'));
+  setWayPlaces(placesById, () => goTab(getTripLength() ? 'trip' : 'pick'));
+  setMapPlaces(placesById);
   shelf.scrollTo({ left: 0 });
   setCredits([...(today ? [today.place] : []), ...rest]);
 }

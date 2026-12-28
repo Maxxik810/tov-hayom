@@ -2,6 +2,7 @@
 // Same rule as the favorites: nothing is stored before a yes, and the key itself is the consent.
 // Without a yes the trip lives only until the page closes. Nothing is sent to a server, to AI or to n8n.
 import { t } from './i18n.js';
+import { clearPhotos } from './photos.js';
 export const KEY = 'tov-hayom-mine';
 export const MAX_STOPS = 6;
 
@@ -9,12 +10,28 @@ export const MAX_STOPS = 6;
 export function readMine(raw) {
   if (raw === null || raw === undefined) return null;
   try {
-    const trip = JSON.parse(raw)?.trip;
-    return { trip: Array.isArray(trip) ? [...new Set(trip.filter(id => typeof id === 'string'))].slice(0, MAX_STOPS) : [] };
+    const data = JSON.parse(raw);
+    const trip = data?.trip;
+    return {
+      trip: Array.isArray(trip) ? [...new Set(trip.filter(id => typeof id === 'string'))].slice(0, MAX_STOPS) : [],
+      been: cleanBeen(data?.been)
+    };
   } catch {
-    return { trip: [] };
+    return { trip: [], been: [] };
   }
 }
+// "הייתי כאן" entries: place id, date, the chosen likes and a short sentence. One entry per place.
+export function cleanBeen(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  return list.filter(b => b && typeof b.id === 'string' && !seen.has(b.id) && seen.add(b.id)).map(b => ({
+    id: b.id,
+    at: typeof b.at === 'string' ? b.at.slice(0, 10) : '',
+    likes: Array.isArray(b.likes) ? b.likes.filter(x => typeof x === 'string').slice(0, 6) : [],
+    note: typeof b.note === 'string' ? b.note.slice(0, NOTE_MAX) : ''
+  }));
+}
+export const NOTE_MAX = 120;
 
 // Pure list moves, used by the trip screen and tested on their own
 export const withStop = (trip, id) => (trip.includes(id) || trip.length >= MAX_STOPS ? trip : [...trip, id]);
@@ -33,19 +50,30 @@ function load() {
 }
 let saved = load();               // null = no yes yet
 let memory = saved?.trip ?? [];   // the trip right now, saved or not
+let been = saved?.been ?? [];     // the "הייתי כאן" entries right now
 
 export const getTrip = () => memory;
 export const inTrip = id => memory.includes(id);
 export const isSaved = () => saved !== null;
+export const getBeen = () => been;
+export const beenAt = id => been.find(b => b.id === id) ?? null;
 
 function changed() {
   document.dispatchEvent(new CustomEvent('mine-changed'));
 }
+function persist() {
+  if (saved === null) return;
+  try { localStorage.setItem(KEY, JSON.stringify({ trip: memory, been })); saved = { trip: memory, been }; } catch { /* stays in memory */ }
+}
 function write(next) {
   memory = next;
-  if (saved !== null) {
-    try { localStorage.setItem(KEY, JSON.stringify({ trip: next })); saved = { trip: next }; } catch { /* stays in memory */ }
-  }
+  persist();
+  changed();
+}
+// "הייתי כאן" (stage 5): kept the same way as the trip, after the same yes
+export function markBeen(id, { likes = [], note = '' } = {}, today = new Date().toISOString()) {
+  been = cleanBeen([{ id, at: beenAt(id)?.at || today, likes, note }, ...been.filter(b => b.id !== id)]);
+  persist();
   changed();
 }
 
@@ -73,9 +101,11 @@ export const replaceStop = (id, to) => write(swapped(memory, id, to));
 
 export function clearMine() {
   try { localStorage.removeItem(KEY); } catch { /* nothing was stored */ }
+  clearPhotos();
   saved = null;
   askedThisVisit = false;
   memory = [];
+  been = [];
   changed();
 }
 
@@ -84,8 +114,8 @@ function setup() {
   if (!matchMedia('(pointer: coarse)').matches) box.querySelector('h2').textContent = t('לשמור את הטיול במחשב הזה?');
   box.querySelector('[data-mine-yes]').addEventListener('click', () => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ trip: memory }));
-      saved = { trip: memory };
+      localStorage.setItem(KEY, JSON.stringify({ trip: memory, been }));
+      saved = { trip: memory, been };
     } catch { /* blocked: the trip stays for this visit */ }
     box.close();
   });
@@ -100,6 +130,7 @@ function setup() {
     if (e.key !== KEY && e.key !== null) return;
     saved = load();
     memory = saved?.trip ?? memory;
+    been = saved?.been ?? been;
     changed();
   });
 }
