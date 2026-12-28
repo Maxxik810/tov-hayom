@@ -161,6 +161,14 @@ export function renderReportForm(body, place, onBack) {
       update();
       return;
     }
+    // "שליחה" becomes "נשלח" with a check (28.12.2026), then the thanks screen
+    if (status === 'ok' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      send.classList.add('is-sent');
+      send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      send.append('נשלח');
+      await new Promise(r => setTimeout(r, 700));
+      if (!form.isConnected) return;
+    }
     renderDone(body, place, status === 'limited', onBack);
   });
 
