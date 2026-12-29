@@ -1351,5 +1351,102 @@
     "author": "צלם ב-Pexels",
     "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
     "source_url": "https://www.pexels.com/photo/12738458/"
+  },
+  "nitzanim-beach.jpg": {
+    "author": "Rafi hirschler",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:חוף_ניצנים_-_מבט_צפונה_לכיוון_אשדוד_-_27.2.2016.jpg",
+    "edited": true
+  },
+  "nitzanim-dunes-reserve.jpg": {
+    "author": "אריאל מדינה",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nitzanim_nature_reserve,_September_2017,_Ariel_Medina_-1.jpg",
+    "edited": true
+  },
+  "ashkelon-marina.jpg": {
+    "author": "ישראל זלר",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:148129_ashkelon_marina_PikiWiki_Israel.jpg",
+    "edited": true
+  },
+  "beer-sheva-old-city.jpg": {
+    "author": "ד\"ר אבישי טייכר",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_10341_smilansky_pedestrian_mall_in_beer_sheva.jpg",
+    "edited": true
+  },
+  "midbarium-beer-sheva.jpg": {
+    "author": "Eddau",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Negev_Zoo_Beersheva_Israel_IMG_0681.JPG",
+    "edited": true
+  },
+  "gedera-biluim-street.jpg": {
+    "author": "זאב שטיין",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:131175_billoyim_street_-_gedera_PikiWiki_Israel.jpg",
+    "edited": true
+  },
+  "netivot-lake-park.jpg": {
+    "author": "איל תגר",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:פארק_אגם_נתיבות.jpg",
+    "edited": true
+  },
+  "ofakim-park.jpg": {
+    "author": "Bukvoed",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ofakim-patish-179.jpg",
+    "edited": true
+  },
+  "arad-view-trail-gorni.jpg": {
+    "author": "Rob Bye",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arad,_em_Israel.jpg",
+    "edited": true
+  },
+  "eden-bakery-ashkelon-food.jpg": {
+    "stock": true,
+    "author": "צלם ב-Pexels",
+    "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
+    "source_url": "https://www.pexels.com/photo/30926139/"
+  },
+  "nikos-greek-ashkelon-food.jpg": {
+    "stock": true,
+    "author": "צלם ב-Pexels",
+    "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
+    "source_url": "https://www.pexels.com/photo/29906167/"
+  },
+  "saba-jebeto-beer-sheva-food.jpg": {
+    "stock": true,
+    "author": "צלם ב-Pexels",
+    "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
+    "source_url": "https://www.pexels.com/photo/11308562/"
+  },
+  "habayit-hateimani-gedera-food.jpg": {
+    "stock": true,
+    "author": "Eli Shany",
+    "license": "CC BY-SA 3.0, תמונה להמחשה ולא צילום של המקום",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yemenite_beef_leg_soup.jpg",
+    "edited": true
+  },
+  "cafe-bahava-zimrat-food.jpg": {
+    "stock": true,
+    "author": "צלם ב-Pexels",
+    "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
+    "source_url": "https://www.pexels.com/photo/8675532/"
+  },
+  "ashkelon-sea-park.jpg": {
+    "stock": true,
+    "author": "צלם ב-Pexels",
+    "license": "Pexels License, תמונה להמחשה ולא צילום של המקום",
+    "source_url": "https://www.pexels.com/photo/34260717/"
+  },
+  "ashkelon-migdal-midrachov.jpg": {
+    "author": "Danny Gershoni",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Migdal_water_tower_-_Ashkelon_4.jpg",
+    "edited": true
   }
 }
