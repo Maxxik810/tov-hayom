@@ -2854,5 +2854,229 @@
    "he": "האתר הרשמי של המסעדה",
    "text": "Official restaurant website"
   }
+ },
+ "e73e70bc-0162-524e-8362-7bb1698f2b6b": {
+  "name": {
+   "he": "חוף ניצנים",
+   "text": "Nitzanim Beach"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח. מצילים מ-1 באפריל עד 10 באוקטובר, כל יום 09:00-18:00",
+   "text": "Open area. Lifeguards from April 1 to October 10, daily 09:00–18:00"
+  },
+  "verification_source": {
+   "he": "אתר המועצה האזורית חוף אשקלון",
+   "text": "Hof Ashkelon Regional Council website"
+  }
+ },
+ "4053c69f-892e-556d-8879-f04c6f61f044": {
+  "name": {
+   "he": "שמורת טבע חולות ניצנים",
+   "text": "Nitzanim Sand Dunes Nature Reserve"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר רשות הטבע והגנים",
+   "text": "Israel Nature and Parks Authority website"
+  }
+ },
+ "227b44c2-93a4-5646-b919-4e117e83b840": {
+  "name": {
+   "he": "סי פארק, חוף דלילה",
+   "text": "Sea Park, Delila Beach"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח. מתקני האקסטרים בתשלום",
+   "text": "Open area. The extreme rides are paid"
+  },
+  "verification_source": {
+   "he": "אתר עיריית אשקלון",
+   "text": "Ashkelon Municipality website"
+  }
+ },
+ "64c0a70d-42f5-5504-accb-51798e091f25": {
+  "name": {
+   "he": "מרינה אשקלון והטיילת",
+   "text": "Ashkelon Marina and Promenade"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית אשקלון",
+   "text": "Ashkelon Municipality website"
+  }
+ },
+ "2d1e33ce-28dc-56f5-8962-9718ceee78f1": {
+  "name": {
+   "he": "מדרחוב מגדל, אשקלון",
+   "text": "Migdal Pedestrian Mall, Ashkelon"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית אשקלון",
+   "text": "Ashkelon Municipality website"
+  }
+ },
+ "804eee64-b7a3-548b-833d-69eccabb090d": {
+  "name": {
+   "he": "העיר העתיקה, באר שבע",
+   "text": "Beer Sheva Old City"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית באר שבע",
+   "text": "Beer Sheva Municipality website"
+  }
+ },
+ "a651e65e-fe77-5892-a079-68c4d53b35b3": {
+  "name": {
+   "he": "מדבריום, פארק חיות הבר",
+   "text": "Midbarium, Beer Sheva wildlife park"
+  },
+  "opening_hours": {
+   "he": "א'-ה' ושבת 09:00-16:00, ו' 09:00-14:00. הקופות נסגרות שעה לפני הסגירה",
+   "text": "Sun–Thu and Sat 09:00–16:00, Fri 09:00–14:00. Ticket desks close an hour before closing"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המקום",
+   "text": "Official website of the place"
+  }
+ },
+ "ab154365-6d0a-50cd-bb5d-54fb6eb13e93": {
+  "name": {
+   "he": "רחוב הביל\"ויים, גדרה",
+   "text": "HaBiluim Street, Gedera"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית גדרה",
+   "text": "Gedera Municipality website"
+  }
+ },
+ "12921286-f00e-53e8-9200-aaff63ee56b8": {
+  "name": {
+   "he": "פארק האגם וטיילת נחל בוהו, נתיבות",
+   "text": "Lake Park and Nahal Bohu Promenade, Netivot"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 11:00-20:45, ו' 10:00-14:45, שבת סגור",
+   "text": "Sun–Thu 11:00–20:45, Fri 10:00–14:45, closed Sat"
+  },
+  "verification_source": {
+   "he": "אתר עיריית נתיבות",
+   "text": "Netivot Municipality website"
+  }
+ },
+ "66dac6b2-b58c-5c8d-8c53-1d06de6d5ec7": {
+  "name": {
+   "he": "פארק אופקים ומבצר פטיש",
+   "text": "Ofakim Park and Patish Fortress"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר קק\"ל",
+   "text": "KKL-JNF website"
+  }
+ },
+ "f7d3f45f-32da-5d6b-88a9-68813a9b6dfd": {
+  "name": {
+   "he": "שביל הנוף ומצפה עופר גורני, ערד",
+   "text": "Arad View Trail and Ofer Gorni Lookout"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר התיירות של ערד",
+   "text": "Arad tourism website"
+  }
+ },
+ "ea7ad212-bcc0-56b7-bef2-c9628d8597e1": {
+  "name": {
+   "he": "קונדיטוריית עדן, אשקלון",
+   "text": "Eden Bakery, Ashkelon"
+  },
+  "opening_hours": {
+   "he": "א', ב', ד', ה' 07:00-20:00, ג' 07:00-15:00, ו' 06:00-14:30, שבת סגור",
+   "text": "Sun, Mon, Wed, Thu 07:00–20:00, Tue 07:00–15:00, Fri 06:00–14:30, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המאפייה",
+   "text": "Official bakery website"
+  }
+ },
+ "27b69356-b09e-51bd-9fd0-6b905aadac36": {
+  "name": {
+   "he": "ניקוס, טברנה יוונית",
+   "text": "Niko's Greek Taverna"
+  },
+  "opening_hours": {
+   "he": "א'-ב' 18:00-23:00, ג'-ד' 18:00-00:00, ה' 18:00-01:30, ו' 09:00-16:00, מוצאי שבת משעה אחרי צאת השבת עד 01:00",
+   "text": "Sun–Mon 18:00–23:00, Tue–Wed 18:00–00:00, Thu 18:00–01:30, Fri 09:00–16:00, Sat night from an hour after Shabbat ends until 01:00"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "821f810b-ea15-5cd4-b65f-21b927810eca": {
+  "name": {
+   "he": "סבא ג'בטו",
+   "text": "Saba Jebeto"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 11:30-23:00, ו' 12:30-16:00, מוצאי שבת משעה אחרי צאת השבת",
+   "text": "Sun–Thu 11:30–23:00, Fri 12:30–16:00, Sat night from an hour after Shabbat ends"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "6013cac3-8e98-569d-886e-5ef9869db70c": {
+  "name": {
+   "he": "הבית התימני, גדרה",
+   "text": "HaBayit HaTeimani, Gedera"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 10:00-17:30, ו' 09:00-15:00, שבת סגור",
+   "text": "Sun–Thu 10:00–17:30, Fri 09:00–15:00, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "5cde5551-fde6-5977-8409-a6aa9b6f0ec4": {
+  "name": {
+   "he": "קפה בחווה, מושב זמרת",
+   "text": "Cafe BaHava, Moshav Zimrat"
+  },
+  "opening_hours": {
+   "he": "ב'-ה' 09:30-14:30, ו' 08:30-15:00, א' ושבת סגור",
+   "text": "Mon–Thu 09:30–14:30, Fri 08:30–15:00, closed Sun and Sat"
+  },
+  "verification_source": {
+   "he": "אתר איגוד התיירות שקמה בשור",
+   "text": "Shikma-Besor tourism association website"
+  }
  }
 }
