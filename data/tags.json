@@ -7,5 +7,6 @@
   { "id": "food_cafe",    "label": "בית קפה ומתוק",   "short": "בית קפה ומתוק",   "icon": "☕", "group": "food" },
   { "id": "food_world",   "label": "מטבחים מהעולם",   "short": "מטבחים מהעולם",   "icon": "🍜", "group": "food" },
   { "id": "food_special", "label": "מקום מיוחד",      "short": "מקום מיוחד",      "icon": "✨", "group": "food" },
-  { "id": "kosher",       "label": "כשר, לפי האתר הרשמי", "short": "כשר",         "icon": "✓",  "group": "kosher" }
+  { "id": "kosher",       "label": "כשר, לפי האתר הרשמי", "short": "כשר",         "icon": "✓",  "group": "kosher" },
+  { "id": "takeaway",     "label": "טייק אוויי, לפי המקור הרשמי", "short": "טייק אוויי", "icon": "🥡", "group": "takeaway" }
 ]

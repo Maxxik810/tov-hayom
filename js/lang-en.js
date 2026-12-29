@@ -204,6 +204,10 @@ export const EN = {
   'מטבחים מהעולם': 'World cuisines',
   'מקום מיוחד': 'Special place',
   'כשר, לפי האתר הרשמי': 'Kosher, according to the official website',
+  'טייק אוויי, לפי המקור הרשמי': 'Takeaway, according to the official source',
+  'טייק אוויי': 'Takeaway',
+  'לקחת איתכם': 'To take with you',
+  'לפי המקור הרשמי של המקום.': "According to the place's official source.",
   'כשר': 'Kosher',
 
   // ---------- Regions ----------
@@ -226,6 +230,7 @@ export const EN = {
   'הכנרת והגולן': 'Sea of Galilee and Golan', 'בכנרת ובגולן': 'at the Sea of Galilee and the Golan',
   'הגליל העליון': 'Upper Galilee', 'בגליל העליון': 'in the Upper Galilee',
   'העמקים והגליל התחתון': 'Valleys and Lower Galilee', 'בעמקים ובגליל התחתון': 'in the Valleys and Lower Galilee',
+  'הגליל המערבי': 'Western Galilee', 'בגליל המערבי': 'in the Western Galilee',
   'תל אביב וגוש דן': 'Tel Aviv and Gush Dan', 'בתל אביב ובגוש דן': 'in Tel Aviv and Gush Dan',
   'השרון': 'Sharon', 'בשרון': 'in the Sharon',
   'רחובות והסביבה': 'Rehovot area', 'ברחובות ובסביבה': 'in the Rehovot area',

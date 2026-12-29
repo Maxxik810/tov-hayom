@@ -13,7 +13,7 @@ export const RAINY = 'rainy';
 const matchesCategory = (p, category, indoor) =>
   category === 'all' || (category === RAINY ? indoor.has(p.category) : p.category === category);
 
-export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all', saturday = false, food = 'all', kosher = false } = {}) {
+export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all', saturday = false, food = 'all', kosher = false, takeaway = false } = {}) {
   return places.filter(p =>
     matchesKind(p, kind) &&
     (area === 'all' || p.area === area) &&
@@ -21,6 +21,7 @@ export function filterShelf(places, { kind = 'visit', area = 'all', category = '
     (tag === 'all' || (p.tags ?? []).includes(tag)) &&
     (food === 'all' || (p.tags ?? []).includes(food)) &&
     (!kosher || isKosher(p)) &&
+    (!takeaway || isTakeaway(p)) &&
     (!saturday || openOnSaturday(p)));
 }
 
@@ -30,6 +31,9 @@ export const openOnSaturday = p => hasOpenDays(p) && p.open_days.includes(6);
 
 // "כשר" (24.12.2026, F52): only when the official site says so. No tag means that we found no information.
 export const isKosher = p => (p.tags ?? []).includes('kosher');
+
+// "טייק אוויי" (29.12.2026): only when the official source says you can buy and take away. No tag, no claim.
+export const isTakeaway = p => (p.tags ?? []).includes('takeaway');
 
 // "מה בא לכם לאכול?" (24.12.2026, F52): only after "אוכל", and only types that a place in this city has.
 export function foodChips(places, { kind, area, order }) {

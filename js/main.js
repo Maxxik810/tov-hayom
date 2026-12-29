@@ -2,7 +2,7 @@
 import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, foodOrder, tagInfo, liveRegions, regionOf } from './lists.js';
 import { setupRegion, cardFor, ALL, pickRegion } from './region.js';
 import { renderHero } from './hero.js';
-import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, foodChips, isKosher, RAINY } from './shelf-filter.js';
+import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, foodChips, isKosher, isTakeaway, RAINY } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
 import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
 import { openSurprise } from './surprise.js';
@@ -120,6 +120,9 @@ const foodsBox = document.getElementById('shelf-foods');
 const kosherBtn = document.getElementById('only-kosher');
 let shelfFood = 'all';
 let shelfKosher = false;
+// "טייק אוויי" (29.12.2026), only while "אוכל" is chosen
+const takeawayBtn = document.getElementById('only-takeaway');
+let shelfTakeaway = false;
 // "סינון": every row opens on demand, the cities too since 22.12.2026
 const moreBtn = document.getElementById('more-filters');
 const moreBox = document.getElementById('more-filters-box');
@@ -196,7 +199,7 @@ function showFavsRow() {
 favsRow.addEventListener('click', () => {
   favsOnly = !favsOnly;
   // Start with the whole list, so the number on the row is the number on the shelf
-  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfFood = 'all'; shelfKosher = false; shelfSaturday = false; shelfRange = 'all'; }
+  if (favsOnly) { shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfFood = 'all'; shelfKosher = false; shelfTakeaway = false; shelfSaturday = false; shelfRange = 'all'; }
   showFavsRow();
   refreshShelf();
   shelf.scrollTo({ left: 0 });
@@ -236,7 +239,10 @@ function refreshShelf() {
   const openPool = shelfSaturday ? source.filter(openOnSaturday) : source;
   // The same with "כשר"
   if (shelfKosher && !openPool.some(p => kind === FOOD && matchesKind(p, kind) && isKosher(p))) shelfKosher = false;
-  const pool = shelfKosher ? openPool.filter(isKosher) : openPool;
+  const kosherPool = shelfKosher ? openPool.filter(isKosher) : openPool;
+  // The same with "טייק אוויי"
+  if (shelfTakeaway && !kosherPool.some(p => kind === FOOD && matchesKind(p, kind) && isTakeaway(p))) shelfTakeaway = false;
+  const pool = shelfTakeaway ? kosherPool.filter(isTakeaway) : kosherPool;
   const areas = chipValues(pool, kind, 'area', areaOrder());
   if (!areas.includes(shelfArea)) shelfArea = 'all';
   chipRow(areasBox, areas, shelfArea, areaLabel, 'area');
@@ -252,19 +258,22 @@ function refreshShelf() {
   const foods = foodChips(pool, { kind, area: shelfArea, order: foodOrder() });
   if (!foods.includes(shelfFood)) shelfFood = 'all';
   chipRow(foodsBox, foods, shelfFood, id => { const t = tagInfo(id); return [t.icon, t.short]; }, 'food');
-  const chosen = { kind, area: shelfArea, category: shelfCat, indoor, tag: shelfTag, food: shelfFood, kosher: shelfKosher };
+  const chosen = { kind, area: shelfArea, category: shelfCat, indoor, tag: shelfTag, food: shelfFood, kosher: shelfKosher, takeaway: shelfTakeaway };
   const hasKosher = kind === FOOD && filterShelf(source, { ...chosen, saturday: shelfSaturday }).some(isKosher);
   showRow(kosherBtn, hasKosher);
   kosherBtn.setAttribute('aria-pressed', String(shelfKosher));
+  const hasTakeaway = kind === FOOD && filterShelf(source, { ...chosen, saturday: shelfSaturday }).some(isTakeaway);
+  showRow(takeawayBtn, hasTakeaway);
+  takeawayBtn.setAttribute('aria-pressed', String(shelfTakeaway));
   // Shown only when a place in this choice is open on Saturday
   const hasSaturday = filterShelf(source, chosen).some(openOnSaturday);
   showRow(saturdayBtn, hasSaturday);
   saturdayBtn.setAttribute('aria-pressed', String(shelfSaturday));
-  const hasMore = [areasBox, catsBox, foodsBox, kosherBtn, tagsBox, saturdayBtn].some(box => !rowOf(box).hidden);
+  const hasMore = [areasBox, catsBox, foodsBox, kosherBtn, takeawayBtn, tagsBox, saturdayBtn].some(box => !rowOf(box).hidden);
   moreBtn.hidden = !hasMore;
   moreBox.hidden = !hasMore || moreBtn.getAttribute('aria-expanded') !== 'true';
   // How many of these filters are on, so a closed box still shows that the shelf is filtered
-  const active = [shelfArea !== 'all', shelfCat !== 'all', shelfTag !== 'all', shelfFood !== 'all', shelfKosher, shelfSaturday].filter(Boolean).length;
+  const active = [shelfArea !== 'all', shelfCat !== 'all', shelfTag !== 'all', shelfFood !== 'all', shelfKosher, shelfTakeaway, shelfSaturday].filter(Boolean).length;
   moreCount.textContent = active ? ` (${active})` : '';
   moreBtn.classList.toggle('is-on', active > 0);
   const filtered = filterShelf(source, { ...chosen, saturday: shelfSaturday });
@@ -335,6 +344,11 @@ onChip(tagsBox, 'tag', v => { shelfTag = v; });
 onChip(foodsBox, 'food', v => { shelfFood = v; });
 kosherBtn.addEventListener('click', () => {
   shelfKosher = !shelfKosher;
+  refreshShelf();
+  shelf.scrollTo({ left: 0 });
+});
+takeawayBtn.addEventListener('click', () => {
+  shelfTakeaway = !shelfTakeaway;
   refreshShelf();
   shelf.scrollTo({ left: 0 });
 });
@@ -559,7 +573,7 @@ function showRegion(region) {
   const rest = [...placesById.values()].filter(p => p.id !== today?.place.id);
   countryPlaces = rest;
   // A city, a type or a distance of another region means nothing here
-  shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfFood = 'all'; shelfKosher = false; shelfRange = 'all'; shelfSaturday = false;
+  shelfArea = 'all'; shelfCat = 'all'; shelfTag = 'all'; shelfFood = 'all'; shelfKosher = false; shelfTakeaway = false; shelfRange = 'all'; shelfSaturday = false;
   setShelfPlaces(region === ALL ? rest : rest.filter(p => regionOf(p) === region));
   // The chat follows the region too: its examples, its day plan and its general answers
   const here = [...placesById.values()].filter(p => region === ALL || regionOf(p) === region);

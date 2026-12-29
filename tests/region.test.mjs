@@ -77,3 +77,15 @@ test('regions: daily makes a card only for a live region that has none', async (
   const db = { from: () => { const q = { select: () => q, eq: () => q, lt: () => q, then: (ok, no) => Promise.resolve({ data: liveRegions().map(region => ({ region, place_id: `p-${region}` })), error: null }).then(ok, no) }; return q; } };
   assert.deepEqual(await runDaily({ date: '2026-12-24' }, { db }), { date: '2026-12-24', place_id: 'p-south', created: false });
 });
+
+// הגליל המערבי (29.12.2026, F63): a new area in the north, allowed by the database check
+test('western galilee is a north area and the database allows it', async () => {
+  const { readFileSync } = await import('node:fs');
+  const areas = JSON.parse(readFileSync(new URL('../data/areas.json', import.meta.url), 'utf8'));
+  const wg = areas.find(a => a.id === 'western_galilee');
+  assert.equal(wg.region, 'north');
+  assert.equal(wg.label, 'הגליל המערבי');
+  for (const f of ['supabase/schema.sql', 'supabase/north-haifa-2026-12-29.sql']) {
+    assert.match(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), /'western_galilee'/, f);
+  }
+});

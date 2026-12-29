@@ -39,7 +39,8 @@ test('the types appear only after "אוכל", and only with a place in the city'
 
 test('the server sends the new tags, and the table allows exactly the known ones', () => {
   assert.deepEqual(knownTags(['kosher', 'food_fish', 'x']), ['food_fish', 'kosher']);
-  for (const f of ['supabase/schema.sql', 'supabase/food-tags-2026-12-24.sql']) {
+  // The newest change of the check (29.12.2026: takeaway) must match the list too
+  for (const f of ['supabase/schema.sql', 'supabase/north-haifa-2026-12-29.sql']) {
     const list = read(f).match(/tags <@ array\[([\s\S]*?)\]/)[1].match(/[a-z_]+/g);
     assert.deepEqual(list, all.map(t => t.id), f);
   }
@@ -62,4 +63,27 @@ test('the page says that the type is not kosher information', () => {
   const html = read('index.html');
   assert.ok(html.includes('סוג האוכל לא אומר אם המקום כשר.'));
   assert.ok(html.includes('לפי האתר הרשמי של המקום. את התעודה לא בדקנו.'));
+});
+
+// "טייק אוויי" (29.12.2026): a tag only when the official source says so, and its own filter
+test('takeaway filter: only places with the tag, together with kosher and type', async () => {
+  const { filterShelf, isTakeaway } = await import('../js/shelf-filter.js');
+  const places = [
+    { id: 't1', category: 'food', area: 'western_galilee', tags: ['food_cafe', 'takeaway', 'kosher'] },
+    { id: 't2', category: 'food', area: 'western_galilee', tags: ['food_meat'] },
+    { id: 't3', category: 'nature_parks', area: 'western_galilee', tags: ['takeaway'] },
+  ];
+  const ids = o => filterShelf(places, { kind: 'food', ...o }).map(p => p.id);
+  assert.deepEqual(ids({ takeaway: true }), ['t1']);
+  assert.deepEqual(ids({ takeaway: true, kosher: true, food: 'food_cafe' }), ['t1']);
+  assert.deepEqual(ids({ takeaway: true, food: 'food_meat' }), []);
+  assert.equal(isTakeaway({ tags: [] }), false);
+  assert.equal(isTakeaway({}), false);
+});
+
+test('the takeaway button exists, starts off, and says where the information comes from', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="only-takeaway"[^>]*aria-pressed="false"/);
+  assert.match(html, /לפי המקור הרשמי של המקום\./);
 });
