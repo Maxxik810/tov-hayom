@@ -2546,5 +2546,313 @@
    "he": "אתר עמותת התיירות חיפה",
    "text": "Haifa Tourism Association website"
   }
+ },
+ "2215ab44-3342-579e-a6b5-b1decd103386": {
+  "name": {
+   "he": "גן לאומי חוף השרון",
+   "text": "Hof HaSharon National Park"
+  },
+  "opening_hours": {
+   "he": "כל השבוע, מהזריחה עד השקיעה",
+   "text": "Daily, sunrise to sunset"
+  },
+  "verification_source": {
+   "he": "אתר רשות הטבע והגנים",
+   "text": "Israel Nature and Parks Authority website"
+  }
+ },
+ "437df644-6b5d-5607-a895-25f9f217746e": {
+  "name": {
+   "he": "פארק אוטופיה, פארק הסחלבים",
+   "text": "Utopia Orchid Park"
+  },
+  "opening_hours": {
+   "he": "א'-ה' ושבת 09:00-17:00 (כניסה אחרונה 15:30), ו' וערבי חג 09:00-15:00 (כניסה אחרונה 13:30)",
+   "text": "Sun–Thu and Sat 09:00–17:00 (last entry 15:30), Fri and holiday eves 09:00–15:00 (last entry 13:30)"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המקום",
+   "text": "Official website of the place"
+  }
+ },
+ "6e13839a-9b75-50fe-ab8f-0244c4dbd250": {
+  "name": {
+   "he": "המעלית לים וטיילת נתניה",
+   "text": "Netanya Sea Elevator and Promenade"
+  },
+  "opening_hours": {
+   "he": "המעלית בדצמבר עד פברואר 07:00-17:00 (בקיץ עד 21:00). הטיילת שטח פתוח",
+   "text": "Elevator Dec–Feb 07:00–17:00 (in summer until 21:00). The promenade is an open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית נתניה",
+   "text": "Netanya Municipality website"
+  }
+ },
+ "558ee17b-dd07-5c11-a1ad-9265ea928d79": {
+  "name": {
+   "he": "שמורת אירוס הארגמן, נתניה",
+   "text": "Netanya Purple Iris Reserve"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח. הפריחה בפברואר ובמרץ",
+   "text": "Open area. Blooms in February and March"
+  },
+  "verification_source": {
+   "he": "אתר המורשת של עיריית נתניה",
+   "text": "Netanya Municipality heritage website"
+  }
+ },
+ "889c1d71-8c3b-587a-a670-81ec0c79b352": {
+  "name": {
+   "he": "יער אילנות, הגן הבוטני",
+   "text": "Ilanot Forest Arboretum"
+  },
+  "opening_hours": {
+   "he": "שעון חורף 08:00-17:00, שעון קיץ 08:00-19:00",
+   "text": "Winter 08:00–17:00, summer 08:00–19:00"
+  },
+  "verification_source": {
+   "he": "אתר קק\"ל",
+   "text": "KKL-JNF website"
+  }
+ },
+ "5690f7b4-51f5-5ea4-ae06-4a6f2c9449c4": {
+  "name": {
+   "he": "שוק נתניה",
+   "text": "Netanya Market"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 07:00-20:30, ו' 07:00-15:00, שבת סגור",
+   "text": "Sun–Thu 07:00–20:30, Fri 07:00–15:00, closed Sat"
+  },
+  "verification_source": {
+   "he": "אתר עיריית נתניה",
+   "text": "Netanya Municipality website"
+  }
+ },
+ "83932302-f651-5717-914e-c36ddbe89f08": {
+  "name": {
+   "he": "חי כיף, גן החיות של ראשון לציון",
+   "text": "Hai Kef Zoo, Rishon LeZion"
+  },
+  "opening_hours": {
+   "he": "א'-ה' ושבת 09:00-17:00, ו' וערבי חג 09:00-15:00. הקופות נסגרות שעתיים לפני הסגירה",
+   "text": "Sun–Thu and Sat 09:00–17:00, Fri and holiday eves 09:00–15:00. Ticket desks close 2 hours before closing"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המקום",
+   "text": "Official website of the place"
+  }
+ },
+ "eaa8c556-8e20-5972-b5ae-5b8079f0891b": {
+  "name": {
+   "he": "טיילת החוף של ראשון לציון",
+   "text": "Rishon LeZion Beach Promenade"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית ראשון לציון",
+   "text": "Rishon LeZion Municipality website"
+  }
+ },
+ "670caf50-0138-59a1-9f95-8b235ab40a87": {
+  "name": {
+   "he": "פארק השרון, יבנה",
+   "text": "HaSharon Park, Yavne"
+  },
+  "opening_hours": {
+   "he": "כל השבוע 08:00-22:00 (בשישי השערים המשניים נפתחים ב-13:00)",
+   "text": "Daily 08:00–22:00 (on Fridays the side gates open at 13:00)"
+  },
+  "verification_source": {
+   "he": "אתר עיריית יבנה",
+   "text": "Yavne Municipality website"
+  }
+ },
+ "75c3d225-a677-55b1-9d80-39d1538563b3": {
+  "name": {
+   "he": "פארק ההדרים, רחובות",
+   "text": "Hadarim Park, Rehovot"
+  },
+  "opening_hours": {
+   "he": "כל יום 08:00-20:00",
+   "text": "Daily 08:00–20:00"
+  },
+  "verification_source": {
+   "he": "אתר עיריית רחובות",
+   "text": "Rehovot Municipality website"
+  }
+ },
+ "6416e6d9-d235-58be-a9e6-c1d5f78b9bc8": {
+  "name": {
+   "he": "הפארק הלאומי רמת גן",
+   "text": "Ramat Gan National Park"
+  },
+  "opening_hours": {
+   "he": "פתוח 24 שעות, כל השנה",
+   "text": "Open 24 hours, all year"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של הפארק",
+   "text": "Official park website"
+  }
+ },
+ "5694f412-9ea0-51e5-8f98-d5b4b3da6c65": {
+  "name": {
+   "he": "גבינות משק יעקבס, אגדת לחם",
+   "text": "Jacobs Dairy & Agadat Lechem"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 07:00-18:00, ו' 07:00-14:00, שבת סגור",
+   "text": "Sun–Thu 07:00–18:00, Fri 07:00–14:00, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המקום",
+   "text": "Official website of the place"
+  }
+ },
+ "a0704d5c-0680-5c40-88e7-8f51b4c7cb52": {
+  "name": {
+   "he": "לחם שחר, מאפיית מחמצת",
+   "text": "Lehem Shahar Sourdough Bakery"
+  },
+  "opening_hours": {
+   "he": "א'-ב' 07:00-19:00, ג'-ה' 07:00-22:00, ו'-שבת 07:00-15:00",
+   "text": "Sun–Mon 07:00–19:00, Tue–Thu 07:00–22:00, Fri–Sat 07:00–15:00"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המאפייה",
+   "text": "Official bakery website"
+  }
+ },
+ "66762eee-ba21-5e5c-abc4-d7deee21ea36": {
+  "name": {
+   "he": "עדן, הבית התימני",
+   "text": "Eden Yemenite House"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 09:00-16:00, ו' וערבי חג 09:00-15:00, שבת סגור",
+   "text": "Sun–Thu 09:00–16:00, Fri and holiday eves 09:00–15:00, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "933583db-53df-5267-8407-e0003aa73e8a": {
+  "name": {
+   "he": "התימניה, רעננה",
+   "text": "HaTemaniya, Ra'anana"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 10:00-16:00, ו' 07:00-14:00, שבת סגור",
+   "text": "Sun–Thu 10:00–16:00, Fri 07:00–14:00, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "6ad18d22-865f-5df1-85a2-949642e8def1": {
+  "name": {
+   "he": "מאפיית תל-חי, כפר סבא",
+   "text": "Tel-Hai Bakery, Kfar Saba"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 06:00-20:30, ו' 06:00-15:30, שבת סגור",
+   "text": "Sun–Thu 06:00–20:30, Fri 06:00–15:30, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המאפייה",
+   "text": "Official bakery website"
+  }
+ },
+ "0a276c56-063f-53cb-b66a-27e65abf75be": {
+  "name": {
+   "he": "גוג'ו, מסעדה אתיופית",
+   "text": "Gojo Ethiopian Restaurant"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 11:00-21:30, ו' 11:00-14:00, שבת סגור",
+   "text": "Sun–Thu 11:00–21:30, Fri 11:00–14:00, closed Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "2a303871-9392-5657-bc2d-bc355e768b1a": {
+  "name": {
+   "he": "טורו גריל, מטבח בוכרי",
+   "text": "Toro Grill, Bukharian kitchen"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 11:00-23:00, ו' 11:00-15:00, מוצאי שבת 19:00-23:00",
+   "text": "Sun–Thu 11:00–23:00, Fri 11:00–15:00, Sat night 19:00–23:00"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "5c106259-7048-5e5b-ac32-c3711057b3ef": {
+  "name": {
+   "he": "פארק מדרון יפו",
+   "text": "Jaffa Slope Park"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "אתר עיריית תל אביב-יפו",
+   "text": "Tel Aviv-Yafo Municipality website"
+  }
+ },
+ "65ba959e-10e8-5206-8ca8-8492a729cd6b": {
+  "name": {
+   "he": "פארק שרונה",
+   "text": "Sarona Park"
+  },
+  "opening_hours": {
+   "he": "שטח פתוח",
+   "text": "Open area"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של הפארק",
+   "text": "Official park website"
+  }
+ },
+ "381285c1-e6e3-5026-b29f-0feda14d6b55": {
+  "name": {
+   "he": "פמילי בוטיק, מטבח קווקזי",
+   "text": "Family Boutique, Caucasian kitchen"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 11:00-22:00, ו'-שבת סגור",
+   "text": "Sun–Thu 11:00–22:00, closed Fri–Sat"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
+ },
+ "0a6deef7-a423-5932-8e23-07561b307bc4": {
+  "name": {
+   "he": "שיפודי רחמים שמחה",
+   "text": "Shipudei Rahamim Simha"
+  },
+  "opening_hours": {
+   "he": "א'-ה' 11:45-23:00, ו' סגור, מוצאי שבת משעה אחרי צאת השבת עד 23:00",
+   "text": "Sun–Thu 11:45–23:00, closed Fri, Sat night from an hour after Shabbat ends until 23:00"
+  },
+  "verification_source": {
+   "he": "האתר הרשמי של המסעדה",
+   "text": "Official restaurant website"
+  }
  }
 }
