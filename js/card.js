@@ -97,8 +97,16 @@ export function foodRow(food, after = null) {
   row.type = 'button';
   row.dataset.details = '';
   row.dataset.foodId = food.id;
-  const icon = el('span', 'food-next__icon', '🍽️');
+  // A fork and knife drawn as a line icon (29.12.2026, Max): it takes the text colour, so it fits on the photo too
+  const icon = el('span', 'food-next__icon');
   icon.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 3-3 6v3h3v9');
+  svg.append(path);
+  icon.append(svg);
   const text = el('span', 'food-next__text');
   const name = el('span', 'food-next__name', food.name);
   const km = Number.isFinite(after?.lat) && Number.isFinite(food.lat) ? distanceKm(after, food) : 0;
