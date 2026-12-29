@@ -1045,8 +1045,7 @@ button:active:not(:disabled), .nav-btn:active, .site-links a:active, summary:act
 .hero .card--hero .strip .badge { color: #127A36; }
 .hero .card--hero .cal__weekday { color: #4A5160; }
 .hero .card--hero .link-btn { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.hero .card--hero .today__foot .food-next { background: #fff; border-color: #fff; color: #14161A; }
-.hero .card--hero .today__foot .food-next__label, .hero .card--hero .today__foot .food-next__name { color: #14161A; }
+/* The white pill was replaced by a see-through button on 29.12.2026: see the end of this file */
 .hero .card--hero .open-pill, .hero .card--hero .tag-pill { background: rgba(255, 255, 255, .92); color: #14161A; }
 .hero .state-box { margin: auto 16px 40px; flex: 1; align-self: flex-end; background: rgba(255, 255, 255, .95); color: #14161A; }
 @media (min-width: 900px) {
@@ -1269,3 +1268,16 @@ body:has(main[data-tab="today"]) { padding-bottom: calc(144px + env(safe-area-in
 @media (max-width: 520px) {
   .hero .today__foot { padding-inline-end: 56px; }
 }
+
+/* 29.12.2026 (Max chose "כפתור שקוף"): "ואחרי זה לאכול" on today's photo is a see-through button
+   with a thin frame, like the region buttons at the top of the card. Same button elsewhere, line icon everywhere. */
+.food-next__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.hero .today__foot .food-next {
+  min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .38); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hero .today__foot .food-next__label, .hero .today__foot .food-next__name { color: #fff; font-weight: 500; }
+.hero .today__foot .food-next__icon svg { width: 16px; height: 16px; }
+.hero .today__foot .food-next .badge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (hover: hover) and (pointer: fine) { .hero .today__foot .food-next:hover { background: rgba(255, 255, 255, .24); border-color: #fff; } }
