@@ -1261,3 +1261,11 @@ body:has(main:not([data-tab="today"])) .chat-fab { display: none; }
 @media (prefers-reduced-motion: reduce) { .way__stamp { animation: none; } .way__hold.is-holding .way__ring { animation: none; } .polaroid { rotate: none; } }
 /* The dice are back on the yellow card (28.12.2026, Max). They roll on the press, as since 18.12. */
 .deck__q .dice svg { width: 40px; height: 28px; }
+
+/* 29.12.2026 (Max, UX rec 1): nothing hides behind the chat button or the bar.
+   On "היום" the page ends above the chat button too, and on a phone the bottom row of today's card
+   leaves room on the chat button's side, so "ואחרי זה לאכול" is never under it. */
+body:has(main[data-tab="today"]) { padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 520px) {
+  .hero .today__foot { padding-inline-end: 56px; }
+}
