@@ -3,6 +3,7 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 import { loadLists, categoryLabel, areaLabel, formatDate } from './lists.js';
 import { renderBadge } from './badge.js';
+import { eventDatesError } from './events.js';
 
 // Read the link from the email before the client clears it from the address
 const linkParams = new URLSearchParams(location.hash.slice(1));
@@ -354,6 +355,9 @@ function clearErrors() {
   setFieldError($('f-coords'), 'f-coords-error', '');
   setFieldError($('f-image'), 'f-image-error', '');
   setFieldError($('f-url'), 'f-url-error', '');
+  setFieldError($('f-starts'), 'f-event-error', '');
+  $('f-ends').classList.remove('is-invalid');
+  $('f-ends').setAttribute('aria-invalid', 'false');
   $('edit-error').textContent = '';
 }
 
@@ -379,6 +383,8 @@ function openEdit(id) {
   $('f-gplace').value = place.google_place_id ?? '';
   $('f-image').value = place.image_file ?? '';
   $('f-url').value = place.source_url ?? '';
+  $('f-starts').value = place.starts_on ?? '';
+  $('f-ends').value = place.ends_on ?? '';
   renderTagChecks(place.tags ?? [], place.category);
   renderDayChecks(place.open_days);
   // "נבדק היום" needs the date from admin_list. Without it: disabled, type the date by hand.
@@ -452,7 +458,9 @@ function readForm() {
     image_file: textOrNull($('f-image').value),
     source_url: textOrNull($('f-url').value),
     tags: [...$('f-tags').querySelectorAll('input:checked')].map(i => i.value),
-    open_days: readDays()
+    open_days: readDays(),
+    starts_on: $('f-starts').value || null,
+    ends_on: $('f-ends').value || null
   };
 
   if (!fields.name) {
@@ -492,6 +500,14 @@ function readForm() {
     setFieldError($('f-url'), 'f-url-error', 'הקישור חייב להתחיל ב-https://');
     ok = false;
   }
+  // Temporary event (F64): both dates or neither, and the end not before the start
+  const eventErr = eventDatesError(fields.starts_on, fields.ends_on);
+  if (eventErr) {
+    setFieldError($('f-starts'), 'f-event-error', eventErr);
+    $('f-ends').classList.add('is-invalid');
+    $('f-ends').setAttribute('aria-invalid', 'true');
+    ok = false;
+  }
   if (!ok) {
     editForm.querySelector('[aria-invalid="true"]')?.focus();
     return null;
@@ -503,7 +519,13 @@ function readForm() {
 function changedFields(place, fields) {
   const same = (a, b) => (Array.isArray(a) || Array.isArray(b)) ? [...(a ?? [])].sort().join() === [...(b ?? [])].sort().join() : (a ?? null) === (b ?? null) ||
     (typeof a === 'number' || typeof b === 'number' ? Number(a) === Number(b) && a != null && b != null : false);
-  return Object.fromEntries(Object.entries(fields).filter(([k, v]) => !same(place[k], v)));
+  const changes = Object.fromEntries(Object.entries(fields).filter(([k, v]) => !same(place[k], v)));
+  // The two event dates are checked as a pair, so a change in one sends both
+  if ('starts_on' in changes || 'ends_on' in changes) {
+    changes.starts_on = fields.starts_on;
+    changes.ends_on = fields.ends_on;
+  }
+  return changes;
 }
 
 editForm.addEventListener('submit', async e => {

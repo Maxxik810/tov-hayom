@@ -5,6 +5,7 @@ import { categoryLabel, categoryFallback, areaLabel, areaInLabel, formatDate, im
 import { renderBadge } from './badge.js';
 import { openState, weekday } from './open-days.js';
 import { t } from './i18n.js';
+import { eventTag, fullDate } from './events.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -184,6 +185,35 @@ export function openEl(place) {
   return el('span', `open-pill open-pill--${state}`, state === 'open' ? t('פתוח היום') : t('סגור היום'));
 }
 
+// Temporary event (F64, DESIGN.md): "עד 15.2", and in the last 3 days a countdown in the dark look.
+// A regular place: null. The date is the same Israel date as "פתוח היום".
+const SVG_NS = 'http://www.w3.org/2000/svg';
+export function calendarIcon() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const d of ['M4 6h16v15H4z', 'M4 10h16', 'M8 3v4', 'M16 3v4']) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+export function eventEl(place) {
+  const tag = eventTag(place, todayDate);
+  if (!tag) return null;
+  const pill = el('span', `event-pill${tag.hot ? ' event-pill--hot' : ''}`);
+  pill.dataset.left = String(tag.left);
+  // The screen reader hears the whole fact, also in the countdown days
+  pill.setAttribute('aria-label', t('אירוע זמני, עד {date}', { date: fullDate(place.ends_on) }));
+  pill.setAttribute('role', 'note');
+  const text = el('span', 'event-pill__text', t(tag.key, tag.vars));
+  text.setAttribute('aria-hidden', 'true');
+  pill.append(calendarIcon(), text);
+  return pill;
+}
+
 export const metaText = place => `${categoryLabel(place.category)} · ${areaLabel(place.area)}`;
 
 // The fixed sentences from lib/template.js, new and old form. They are not written by AI, so they get no AI note.
@@ -253,6 +283,8 @@ export function renderCard(place, { variant, sentence = '', distance = '' }) {
   );
   // "קרוב אליי" (15.12.2026): distance only when the user asked for it
   if (distance) label.append(el('span', 'near-dist', distance));
+  const ev = eventEl(place);
+  if (ev) label.append(ev);
   const open = openEl(place);
   if (open) label.append(open);
   const tags = tagsEl(place);

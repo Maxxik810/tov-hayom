@@ -751,6 +751,20 @@ footer.site-links { max-width: 480px; margin: 0 auto; padding: 8px 16px 32px; }
 .open-pill--open { background: var(--success-bg); color: #127A36; }
 .open-pill--closed { background: #ECEDF0; color: #4B5260; }
 
+/* Temporary event (F64, DESIGN.md): sun colors. The last 3 days: Sun Dark behind white (contrast 7.9:1). */
+.event-pill {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content; overflow: hidden;
+  padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.6;
+  background: #FFF1DC; border: 1px solid #F3C98B; color: #7A4500;
+}
+.event-pill svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.event-pill__text { display: inline-block; }
+.event-pill--hot { background: #7A4500; border-color: #7A4500; color: #FFFFFF; }
+/* The countdown rolls down once when the card comes into view (js/motion.js), under half a second */
+.event-pill.is-rolling .event-pill__text { animation: event-roll .4s ease-out; }
+@keyframes event-roll { from { transform: translateY(-110%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .event-pill.is-rolling .event-pill__text { animation: none; } }
+
 /* "קרוב אליי" (15.12.2026) */
 .near-btn[aria-pressed="true"] { background: #E8F2FE; border-color: #0A57D0; color: #0A57D0; }
 /* While the phone looks for the location: the button is marked, and the pin moves */

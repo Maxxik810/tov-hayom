@@ -5,7 +5,8 @@ import { areaLabel, formatDate, placePhotos } from './lists.js';
 import { gallery } from './gallery.js';
 import { heartButton } from './favs.js';
 import { renderBadge } from './badge.js';
-import { metaText, foodRow, tagsEl, openEl } from './card.js';
+import { metaText, foodRow, tagsEl, openEl, eventEl } from './card.js';
+import { isEvent, fullDate } from './events.js';
 import { foodNear } from './pair.js';
 import { renderReportForm } from './report.js';
 import { t } from './i18n.js';
@@ -30,6 +31,7 @@ const ICONS = {
   flag: [['path', { d: 'M5 21V4' }], ['path', { d: 'M5 4h11l-2 4 2 4H5' }]],
   pin: [['path', { d: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' }], ['circle', { cx: 12, cy: 9.5, r: 2.5 }]],
   nav: [['path', { d: 'M3 11 21 3l-8 18-2-8z' }]],
+  calendar: [['path', { d: 'M4 6h16v15H4z' }], ['path', { d: 'M4 10h16' }], ['path', { d: 'M8 3v4' }], ['path', { d: 'M16 3v4' }]],
   shield: [['path', { d: 'M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z' }], ['path', { d: 'm9 12 2 2 4-4' }]]
 };
 function icon(name) {
@@ -142,6 +144,12 @@ export function trustBox(place) {
   const date = el('p', 'trust__line', t('שעות הפתיחה הושוו למקור ב-'));
   date.append(place.last_verified_at ? formatDate(place.last_verified_at) : noInfo());
   box.append(source, date);
+  // Temporary event (F64): the dates were compared with the official page on the same check
+  if (isEvent(place)) {
+    const dates = el('p', 'trust__line', t('התאריכים הושוו לעמוד הרשמי ב-'));
+    dates.append(place.last_verified_at ? formatDate(place.last_verified_at) : noInfo());
+    box.append(dates);
+  }
 
   if (place.source_url) {
     const a = el('a', 'trust__link', t('לאתר הרשמי'));
@@ -195,6 +203,8 @@ export function openDetails(place, from) {
   check.append(renderBadge(place.verification_level, { interactive: true }),
     el('span', 'caption', t('נבדק לאחרונה: {date}', { date: formatDate(place.last_verified_at) })));
   head.append(title, el('p', 'card__meta', metaText(place)), check);
+  const ev = eventEl(place);
+  if (ev) check.append(ev);
   const open = openEl(place);
   if (open) check.append(open);
   const tags = tagsEl(place, { full: true });
@@ -209,7 +219,9 @@ export function openDetails(place, from) {
   const rating = place.has_rating ? infoRow('star', t('דירוג'), t('טוען...')) : null;
   if (rating) rating.valueBox.setAttribute('aria-live', 'polite');
   const area = infoRow('pin', t('אזור'), areaLabel(place.area));
-  rows.append(...[hours.li, rating?.li, area.li].filter(Boolean));
+  // Temporary event (F64): "מ-1.8.2026 עד 27.2.2027", next to the opening hours
+  const when = isEvent(place) ? infoRow('calendar', t('תאריכים'), t('מ-{start} עד {end}', { start: fullDate(place.starts_on), end: fullDate(place.ends_on) })) : null;
+  rows.append(...[when?.li, hours.li, rating?.li, area.li].filter(Boolean));
 
   const report = el('button', 'report-link');
   report.type = 'button';

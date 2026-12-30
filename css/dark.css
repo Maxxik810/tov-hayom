@@ -27,6 +27,8 @@
 .badge--verified, .open-pill--open, .trust__title { color: #7AD79A; }
 .trust__head svg { stroke: #7AD79A; }
 .open-pill--closed { background: #30343C; color: #C3C9D4; }
+.event-pill { background: #3A2A12; border-color: #6B4A1C; color: #FFD9A0; }
+.event-pill--hot { background: #FFD9A0; border-color: #FFD9A0; color: #2A1A00; }
 .badge--unsafe, .error-text, .field-error, .form-error { color: #FF9D92; }
 .badge--checked svg circle { stroke: #8FB9FF; }
 .strip--verified, .trust { border-color: #2C5A3C; }

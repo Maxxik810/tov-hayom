@@ -97,3 +97,19 @@ if (chat && fab) {
     else replay(fab, 'is-turning');
   }).observe(chat, { attributes: true, attributeFilter: ['open'] });
 }
+
+// 5. Temporary events (F64, DESIGN.md): in the last 3 days the countdown on the tag rolls down once,
+// when the card comes into view. Under "reduce motion" nothing moves.
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      seen.unobserve(e.target);
+      if (!reduce()) e.target.classList.add('is-rolling');
+    }
+  }, { threshold: 0.6 });
+  const watch = root => root.querySelectorAll?.('.event-pill--hot:not(.is-rolling)').forEach(p => seen.observe(p));
+  watch(document);
+  const added = new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(watch)));
+  added.observe(document.body, { childList: true, subtree: true });
+}

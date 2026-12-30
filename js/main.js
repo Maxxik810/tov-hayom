@@ -2,7 +2,7 @@
 import { loadLists, imageCredit, placePhotos, areaLabel, categoryShort, areaOrder, categoryOrder, indoorCategories, tagOrder, foodOrder, tagInfo, liveRegions, regionOf } from './lists.js';
 import { setupRegion, cardFor, ALL, pickRegion } from './region.js';
 import { renderHero } from './hero.js';
-import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, foodChips, isKosher, isTakeaway, RAINY } from './shelf-filter.js';
+import { filterShelf, matchesKind, chipValues, typeChips, tagChips, surpriseCandidates, countText, openOnSaturday, foodChips, isKosher, isTakeaway, RAINY, EVENTS } from './shelf-filter.js';
 import { setKnownPlaces } from './plan.js';
 import { isFavorite, clearFavorites, heartButton, heartIcon } from './favs.js';
 import { openSurprise } from './surprise.js';
@@ -249,7 +249,7 @@ function refreshShelf() {
   const indoor = indoorCategories();
   const cats = typeChips(pool, { kind, area: shelfArea, order: categoryOrder(), indoor });
   if (!cats.includes(shelfCat)) shelfCat = 'all';
-  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', t('יום גשום')] : categoryShort(id)), 'cat');
+  chipRow(catsBox, cats, shelfCat, id => (id === RAINY ? ['☔', t('יום גשום')] : id === EVENTS ? ['📅', t('אירועים')] : categoryShort(id)), 'cat');
   // "מתאים ל" (15.12.2026): only tags that a place in this city and type has
   const tags = tagChips(pool, { kind, area: shelfArea, category: shelfCat, indoor, order: tagOrder() });
   if (!tags.includes(shelfTag)) shelfTag = 'all';

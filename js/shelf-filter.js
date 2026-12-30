@@ -1,6 +1,7 @@
 // Shelf filter by city and type (15.12.2026). Pure functions, so tests run them without a browser.
 import { isOpenOn, hasOpenDays } from './open-days.js';
 import { t } from './i18n.js';
+import { isEvent } from './events.js';
 // kind: 'visit' | 'food' | 'all' (favorites, 22.12.2026). area / category: an id, or 'all'.
 // category 'rainy' ("יום גשום", 15.12.2026): only places whose type is indoor (data/categories.json "indoor").
 // It is a choice the user makes. By default nothing is hidden.
@@ -9,9 +10,11 @@ const FOOD = 'food';
 export const matchesKind = (p, kind) => kind === 'all' || (kind === 'food') === (p.category === FOOD);
 
 export const RAINY = 'rainy';
+// "אירועים" (F64, 29.12.2026): only temporary events. Shown only when the city has one.
+export const EVENTS = 'events';
 
 const matchesCategory = (p, category, indoor) =>
-  category === 'all' || (category === RAINY ? indoor.has(p.category) : p.category === category);
+  category === 'all' || (category === RAINY ? indoor.has(p.category) : category === EVENTS ? isEvent(p) : p.category === category);
 
 export function filterShelf(places, { kind = 'visit', area = 'all', category = 'all', indoor = new Set(), tag = 'all', saturday = false, food = 'all', kosher = false, takeaway = false } = {}) {
   return places.filter(p =>
@@ -67,7 +70,8 @@ export function typeChips(places, { kind, area, order, indoor }) {
   const types = chipValues(here, kind, 'category', order);
   const hasIn = here.some(p => indoor.has(p.category));
   const hasOut = here.some(p => !indoor.has(p.category));
-  return hasIn && hasOut ? [...types, RAINY] : types;
+  const withRain = hasIn && hasOut ? [...types, RAINY] : types;
+  return here.some(isEvent) ? [...withRain, EVENTS] : withRain;
 }
 
 // The chips to show: only values that have at least one place in the chosen kind, in a fixed order.

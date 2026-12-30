@@ -408,4 +408,14 @@ export const EN = {
   "המפה": "Map",
   "היסטוריה": "History",
   "תרבות": "Culture",
+  // Temporary events (F64, 30.12.2026)
+  "יום אחרון": "Last day",
+  "מחר נגמר": "Ends tomorrow",
+  "עוד {n} ימים": "{n} days left",
+  "עד {date}": "Until {date}",
+  "אירוע זמני, עד {date}": "Temporary event, until {date}",
+  "אירועים": "Events",
+  "תאריכים": "Dates",
+  "מ-{start} עד {end}": "{start} to {end}",
+  "התאריכים הושוו לעמוד הרשמי ב-": "Dates compared with the official page on ",
 };
