@@ -3078,5 +3078,103 @@
    "he": "אתר איגוד התיירות שקמה בשור",
    "text": "Shikma-Besor tourism association website"
   }
+ },
+ "29239cd7-b83d-5a75-9048-ab212361b9c7": {
+  "name": {
+   "he": "מוזיאון חיפה לאמנות: לחצות את הקווים",
+   "text": "Haifa Museum of Art: Crossing the Lines"
+  },
+  "opening_hours": {
+   "he": "א', ג', ד' ושבת 10:00-16:00, ה' 10:00-18:00, ו' 10:00-14:00, ב' סגור",
+   "text": "Sun, Tue, Wed & Sat 10:00–16:00, Thu 10:00–18:00, Fri 10:00–14:00, closed Mon"
+  },
+  "verification_source": {
+   "he": "אתר מוזיאוני חיפה",
+   "text": "Haifa Museums website"
+  }
+ },
+ "caefef72-1d0d-5815-94f8-e41ec01bffb5": {
+  "name": {
+   "he": "מוזיאון חיפה לאמנות: קו היוצא לטיול",
+   "text": "Haifa Museum of Art: A Line Goes for a Walk"
+  },
+  "opening_hours": {
+   "he": "א', ג', ד' ושבת 10:00-16:00, ה' 10:00-18:00, ו' 10:00-14:00, ב' סגור",
+   "text": "Sun, Tue, Wed & Sat 10:00–16:00, Thu 10:00–18:00, Fri 10:00–14:00, closed Mon"
+  },
+  "verification_source": {
+   "he": "אתר מוזיאוני חיפה",
+   "text": "Haifa Museums website"
+  }
+ },
+ "e4928132-7d0d-5f94-8967-5491a5ed35f3": {
+  "name": {
+   "he": "מוזיאון פתח תקווה לאמנות: אביבה אורי, האמת כולה",
+   "text": "Petach Tikva Museum of Art: Aviva Uri, The Whole Truth"
+  },
+  "opening_hours": {
+   "he": "ב', ד' ו-ו' 09:00-13:00, ג' ו-ה' 16:00-20:00, שבת 09:00-14:00, א' סגור",
+   "text": "Mon, Wed & Fri 09:00–13:00, Tue & Thu 16:00–20:00, Sat 09:00–14:00, closed Sun"
+  },
+  "verification_source": {
+   "he": "אתר מוזיאון פתח תקווה לאמנות",
+   "text": "Petach Tikva Museum of Art website"
+  }
+ },
+ "ef230cac-41ef-5f10-a003-cf0ad720d34e": {
+  "name": {
+   "he": "מוז\"א: עדות מקומית 2026",
+   "text": "MUZA: Local Testimony 2026"
+  },
+  "opening_hours": {
+   "he": "ב' ו-ד' 10:00-16:00, ג' ו-ה' 10:00-21:00, ו' 10:00-14:00, שבת 10:00-16:00, א' סגור",
+   "text": "Mon & Wed 10:00–16:00, Tue & Thu 10:00–21:00, Fri 10:00–14:00, Sat 10:00–16:00, closed Sun"
+  },
+  "verification_source": {
+   "he": "אתר מוז\"א",
+   "text": "MUZA website"
+  }
+ },
+ "f77b3d19-6717-5ab5-bc5f-f9dfec60fa04": {
+  "name": {
+   "he": "מוז\"א: אלכס פרפורי, זמן רחוב",
+   "text": "MUZA: Alex Perpori, Street Time"
+  },
+  "opening_hours": {
+   "he": "ב' ו-ד' 10:00-16:00, ג' ו-ה' 10:00-21:00, ו' 10:00-14:00, שבת 10:00-16:00, א' סגור",
+   "text": "Mon & Wed 10:00–16:00, Tue & Thu 10:00–21:00, Fri 10:00–14:00, Sat 10:00–16:00, closed Sun"
+  },
+  "verification_source": {
+   "he": "אתר מוז\"א",
+   "text": "MUZA website"
+  }
+ },
+ "ab7c95f2-37ea-5acf-9a18-5490ee9183cc": {
+  "name": {
+   "he": "מוזיאון תל אביב לאמנות: רגע של הולדת, 120 שנה לבצלאל",
+   "text": "Tel Aviv Museum of Art: A Moment of Birth, 120 Years of Bezalel"
+  },
+  "opening_hours": {
+   "he": "ב' ו-ד' 10:00-18:00, ג' ו-ה' 10:00-21:00, ו' 10:00-14:00, שבת 10:00-18:00, א' סגור",
+   "text": "Mon & Wed 10:00–18:00, Tue & Thu 10:00–21:00, Fri 10:00–14:00, Sat 10:00–18:00, closed Sun"
+  },
+  "verification_source": {
+   "he": "אתר מוזיאון תל אביב לאמנות",
+   "text": "Tel Aviv Museum of Art website"
+  }
+ },
+ "b02a148f-a4dd-5b9e-bb95-b5b8484449be": {
+  "name": {
+   "he": "פסטיבל RECHARGE ים המלח, חוף עין בוקק",
+   "text": "RECHARGE Dead Sea Festival, Ein Bokek Beach"
+  },
+  "opening_hours": {
+   "he": "ב'-ד' 08:00-12:30, רק ב-15 עד 17.2 וב-22 עד 24.2.2027. כניסה חופשית",
+   "text": "Mon–Wed 08:00–12:30, only on 15–17 Feb and 22–24 Feb 2027. Free entry"
+  },
+  "verification_source": {
+   "he": "אתר רשות התיירות ים המלח",
+   "text": "Dead Sea Tourism Authority website"
+  }
  }
 }
