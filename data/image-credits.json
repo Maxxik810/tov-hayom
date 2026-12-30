@@ -1448,5 +1448,17 @@
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Migdal_water_tower_-_Ashkelon_4.jpg",
     "edited": true
+  },
+  "haifa-museum-of-art.jpg": {
+    "author": "Talmoryair",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Haifa_Museum_of_Art.JPG",
+    "edited": true
+  },
+  "petah-tikva-museum-of-art.jpg": {
+    "author": "דוידי ורדי",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:95926_petah_tikva_museum_of_art_PikiWiki_Israel.jpg",
+    "edited": true
   }
 }
