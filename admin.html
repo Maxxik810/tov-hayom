@@ -160,12 +160,13 @@
         </div>
         <fieldset class="field field--wide tags-field">
           <legend>אירוע זמני: רק לאירוע זמני. במקום רגיל משאירים ריק</legend>
-          <div class="field-row">
+          <div class="event-dates">
             <label for="f-starts">תאריך התחלה</label>
             <input id="f-starts" name="starts_on" type="date" aria-describedby="f-event-error">
             <label for="f-ends">תאריך סיום</label>
             <input id="f-ends" name="ends_on" type="date" aria-describedby="f-event-error">
           </div>
+          <button id="f-clear-dates" class="btn btn--secondary btn--sm" type="button">ניקוי התאריכים</button>
           <p id="f-event-error" class="field-error"></p>
         </fieldset>
         <fieldset class="field field--wide tags-field">

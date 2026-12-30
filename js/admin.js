@@ -396,6 +396,18 @@ function openEdit(id) {
 }
 
 // Only fills the field. Nothing is saved until "שמירה".
+// A phone date picker cannot empty a date field, so one button empties both (turns an event back into a place)
+$('f-clear-dates').addEventListener('click', () => {
+  $('f-starts').value = '';
+  $('f-ends').value = '';
+  for (const id of ['f-starts', 'f-ends']) {
+    $(id).classList.remove('is-invalid');
+    $(id).removeAttribute('aria-invalid');
+  }
+  $('f-event-error').textContent = '';
+  $('f-starts').focus();
+});
+
 $('f-today').addEventListener('click', () => {
   if (state.date) $('f-date').value = state.date;
 });

@@ -603,6 +603,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .field input.is-invalid { border: 2px solid var(--error); }
 .field-row { display: flex; gap: 8px; }
 .field-row input { flex: 1; }
+/* Event dates in the admin form (F64): label and field side by side, one date per line, so a phone has room */
+.event-dates { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin-block-end: 8px; }
+.event-dates input { min-width: 0; }
 .field-error { color: var(--error); font-size: 13px; font-weight: 700; min-height: 0; }
 .field-error:empty { display: none; }
 .form-error { color: var(--error); font-weight: 700; font-size: 14px; margin-top: 12px; }
